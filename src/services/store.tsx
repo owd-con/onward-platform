@@ -1,0 +1,41 @@
+import { servicesApi } from "./services/api";
+import { locationApi } from "./location/api";
+
+import { configureStore, type Middleware } from "@reduxjs/toolkit";
+import { persistStore, persistReducer } from "redux-persist";
+import storage from "redux-persist/lib/storage";
+import rootReducer from "./reducer";
+
+import { tableApi } from "./table/api";
+
+const persistConfig = {
+  key: "root",
+  storage,
+  blacklist: ["_persist", "tableApi"],
+  debug: true,
+};
+
+const persistedReducer = persistReducer(persistConfig, rootReducer);
+
+const apiMiddleware: Middleware[] = [
+  tableApi.middleware,
+  locationApi.middleware,
+  servicesApi.middleware,
+];
+
+const store = configureStore({
+  reducer: persistedReducer,
+  devTools: import.meta.env.DEV,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      immutableCheck: false,
+      serializableCheck: false,
+    }).concat(apiMiddleware),
+});
+
+const persistor = persistStore(store);
+
+export { store, persistor };
+
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;

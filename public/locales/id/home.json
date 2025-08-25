@@ -1,0 +1,95 @@
+{
+  "hero": {
+    "tagline": "Pengiriman Terpercaya",
+    "headline": "Menghubungkan Shipper dengan Carrier Terpercaya di Seluruh Indonesia",
+    "subtext": "Onward adalah marketplace logistik yang membuat pengiriman menjadi lebih mudah. Bandingkan harga secara instan, pilih opsi terbaik, dan pesan pengiriman Anda dengan percaya diri — baik melalui laut, udara, maupun darat.",
+    "ctaPrimary": "Dapatkan Penawaran",
+    "ctaSecondary": "Gabung sebagai Carrier"
+  },
+
+  "howItWorks": {
+    "tagline": "Cara Kerja",
+    "headline": "Tiga langkah mudah untuk mengirimkan barang Anda.",
+    "steps": [
+      {
+        "title": "Masukkan Detail Pengiriman",
+        "desc": "Ceritakan apa yang akan Anda kirim, dari mana, dan ke mana tujuannya."
+      },
+      {
+        "title": "Bandingkan Harga & Opsi",
+        "desc": "Dapatkan penawaran instan dari berbagai carrier terpercaya."
+      },
+      {
+        "title": "Pesan & Lacak Secara Instan",
+        "desc": "Amankan pemesanan Anda secara online dan pantau pengiriman dalam waktu nyata."
+      }
+    ]
+  },
+
+  "whyOnward": {
+    "tagline": "Kirim lebih cerdas, lebih cepat, dan dengan percaya diri.",
+    "paragraph": "Kami membuat proses pengiriman menjadi sederhana dan transparan. Dapatkan harga instan, pesan dengan carrier terverifikasi, lacak barang Anda secara real-time, dan nikmati biaya yang jelas tanpa ada biaya tersembunyi — semuanya dalam satu platform.",
+    "features": [
+       {
+        "title": "Harga Instan & Perbandingan",
+        "desc": "Tidak perlu lagi menunggu penawaran manual."
+      },
+      {
+        "title": "Carrier Terverifikasi",
+        "desc": "Hanya bekerja sama dengan mitra terpercaya dan andal."
+      },
+      {
+        "title": "Pelacakan Real-Time",
+        "desc": "Ketahui posisi pengiriman Anda kapan saja."
+      },
+      {
+        "title": "Biaya Transparan",
+        "desc": "Harga jelas, tanpa biaya tersembunyi."
+      },
+      {
+        "title": "Cakupan Nasional",
+        "desc": "Dari kota besar hingga daerah terpencil, kami menjangkau seluruh Indonesia."
+      },
+      {
+        "title": "Solusi Fleksibel",
+        "desc": "Mulai dari paket kecil hingga kontainer penuh, sesuai dengan kebutuhan pengiriman Anda."
+      }
+    ]
+  },
+
+  "trustedCarriers": {
+    "tagline": "Mitra Carrier Terpercaya di Seluruh Indonesia",
+    "headline": "Jaringan mitra logistik terpercaya yang terkurasi.",
+    "paragraph": "Onward hanya bermitra dengan carrier yang telah diverifikasi dan terpercaya di seluruh Indonesia. Setiap carrier melewati proses seleksi ketat untuk memastikan keandalan, keamanan, dan harga yang adil. Dari perusahaan trucking lokal hingga penyedia layanan laut dan udara skala besar, jaringan kami mencakup seluruh rute dan hub utama di Indonesia.\n\nBaik itu FTL, LTL, FCL, LCL, pengiriman udara domestik, maupun multimoda, Onward menghubungkan Anda dengan mitra yang memahami rute, regulasi, dan pasar dengan baik.",
+    "coverage": [
+      "🚚 Trucking – FTL, LTL, Last mile",
+      "🚢 Sea Freight – FCL, LCL",
+      "✈️ Air Freight – Domestik & Internasional",
+      "🚉 Multimodal – Jalan Raya, Rel, dan Laut"
+    ]
+  },
+
+  "forShippers": {
+    "headline": "Dapatkan Harga Terbaik untuk Pengiriman Anda",
+    "paragraph": "Temukan opsi paling hemat biaya hanya dalam hitungan menit. Bandingkan berbagai carrier, pesan secara instan, dan lacak barang Anda di setiap tahap perjalanan. Hemat waktu, kurangi biaya, dan kirim dengan percaya diri.",
+    "cta": "Mulai Kirim"
+  },
+
+  "forCarriers": {
+    "headline": "Kembangkan Bisnis Anda bersama Onward",
+    "paragraph": "Terhubung dengan lebih banyak shipper, terima pemesanan digital, dan dapatkan pembayaran lebih cepat. Kelola armada Anda dengan mudah dan bangun reputasi di komunitas logistik Indonesia yang terus berkembang.",
+    "cta": "Gabung sebagai Carrier"
+  },
+
+  "connect": {
+    "headline": "Operasional logistik gratis & open-source — segera hadir.",
+    "paragraph": "Connect adalah platform gratis dan open-source untuk operasional logistik sehari-hari yang terhubung langsung dengan marketplace Onward.",
+    "features": [
+      "Gudang, Armada, Transportasi, Order & Pengiriman",
+      "Dispatch multi-hub & multi-moda",
+      "Pelacakan real-time dengan aplikasi driver & operasional"
+    ],
+    "ctaExplore": "Pelajari Connect",
+    "ctaWaitlist": "Gabung ke Daftar Tunggu"
+  }
+}

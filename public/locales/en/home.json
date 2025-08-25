@@ -1,0 +1,95 @@
+{
+  "hero": {
+    "tagline": "Trusted Shipping",
+    "headline": "Connecting Shippers with Trusted Carriers Across Indonesia",
+    "subtext": "Onward is a logistics marketplace that makes shipping simple. Instantly compare prices, choose the best option, and book your shipment with confidence — whether it’s sea, air, or land transport.",
+    "ctaPrimary": "Start Shipping",
+    "ctaSecondary": "Learn More"
+  },
+
+  "howItWorks": {
+    "tagline": "How It Works",
+    "headline": "Three simple steps to move your shipment.",
+    "steps": [
+      {
+        "title": "Enter Your Shipment Details",
+        "desc": "Tell us what you’re shipping, from where, and to where."
+      },
+      {
+        "title": "Compare Prices & Options",
+        "desc": "Get instant quotes from multiple trusted carriers."
+      },
+      {
+        "title": "Book & Track Instantly",
+        "desc": "Secure your booking online and track your shipment in real time."
+      }
+    ]
+  },
+
+  "whyOnward": {
+    "tagline": "Ship smarter, faster, and with confidence.",
+    "paragraph": "We make shipping simple and transparent. Get instant quotes, book with verified carriers, track your goods in real time, and enjoy clear pricing with no hidden fees — all in one platform.",
+    "features": [
+       {
+        "title": "Instant Pricing & Comparison",
+        "desc": "No more waiting for manual quotes."
+      },
+      {
+        "title": "Verified Carriers",
+        "desc": "Work only with trusted and reliable partners."
+      },
+      {
+        "title": "Real-Time Tracking",
+        "desc": "Know exactly where your shipment is."
+      },
+      {
+        "title": "Transparent Costs",
+        "desc": "Clear pricing, no hidden fees."
+      },
+      {
+        "title": "Nationwide Coverage",
+        "desc": "From major cities to remote regions, we’ve got Indonesia covered."
+      },
+      {
+        "title": "Flexible Solutions",
+        "desc": "Suitable for small parcels to full-container loads, tailored to your shipping needs."
+      }
+    ]
+  },
+
+  "trustedCarriers": {
+    "tagline": "Trusted Carriers Across Indonesia",
+    "headline": "A curated network of reliable logistics partners.",
+    "paragraph": "Onward partners only with verified and trusted carriers across Indonesia. Each carrier goes through a strict vetting process to ensure reliability, safety, and fair pricing. From local trucking companies to major sea and air freight providers, our curated network covers every major route and hub in the country.\n\nWhether it’s FTL, LTL, FCL, LCL, domestic air freight, or multimodal solutions, Onward connects you with partners who know the routes, regulations, and market best.",
+    "coverage": [
+      "🚚 Trucking – FTL, LTL, Last mile",
+      "🚢 Sea Freight – FCL, LCL",
+      "✈️ Air Freight – Domestic & International",
+      "🚉 Multimodal – Road, Rail, Sea integration"
+    ]
+  },
+
+  "forShippers": {
+    "headline": "Get the Best Price for Your Shipment",
+    "paragraph": "Find the most cost-effective option in minutes. Compare multiple carriers, book instantly, and track your goods every step of the way. Save time, reduce costs, and deliver with confidence.",
+    "cta": "Start Shipping"
+  },
+
+  "forCarriers": {
+    "headline": "Grow Your Business with Onward",
+    "paragraph": "Connect with more shippers, receive digital bookings, and get paid faster. Manage your fleet with ease and build your reputation in Indonesia’s growing logistics community.",
+    "cta": "Join as Carrier"
+  },
+
+  "connect": {
+    "headline": "Free, open-source ops for logistics — coming soon.",
+    "paragraph": "Connect is our upcoming free, open-source platform that powers day-to-day logistics operations and plugs directly into the Onward marketplace.",
+    "features": [
+      "Warehouse, Fleet, Transportation, Orders & Shipments",
+      "Multi-hub & multi-modal dispatching",
+      "Real-time tracking with driver & ops apps"
+    ],
+    "ctaExplore": "Explore Connect",
+    "ctaWaitlist": "Join the Waiting List"
+  }
+}

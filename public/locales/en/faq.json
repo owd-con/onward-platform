@@ -1,0 +1,109 @@
+{
+  "general": {
+    "title": "General",
+    "items": [
+      {
+        "q": "What is Onward?",
+        "a": "Onward is a logistics marketplace that connects shippers with trusted, verified carriers across Indonesia. We make shipping simple by providing instant quotes, transparent pricing, and real-time tracking."
+      },
+      {
+        "q": "Who can use Onward?",
+        "a": "Both shippers (businesses or individuals who need to send goods) and carriers (logistics providers offering trucking, sea, air, or multimodal services) can use the platform."
+      },
+      {
+        "q": "Is Onward available across Indonesia?",
+        "a": "Yes. Our curated carrier network covers major routes and hubs throughout Indonesia, including trucking, sea freight, and air freight."
+      }
+    ]
+  },
+
+  "shippers": {
+    "title": "For Shippers",
+    "items": [
+      {
+        "q": "How do I get a shipping quote?",
+        "a": "Simply enter your shipment details — origin, destination, cargo type — and Onward will instantly provide pricing from multiple verified carriers."
+      },
+      {
+        "q": "How do I track my shipment?",
+        "a": "Every shipment booked through Onward includes real-time tracking, accessible from your dashboard or mobile device."
+      },
+      {
+        "q": "Is there a minimum shipment size?",
+        "a": "No. Onward supports everything from small parcels (LTL) to full truckloads, containers (FCL/LCL), and larger multimodal shipments."
+      }
+    ]
+  },
+
+  "carriers": {
+    "title": "For Carriers",
+    "items": [
+      {
+        "q": "Why should carriers join Onward?",
+        "a": "By joining Onward, carriers gain access to more shippers, receive digital bookings, get paid faster, and build visibility in the logistics marketplace."
+      },
+      {
+        "q": "How do carriers get verified?",
+        "a": "Every carrier undergoes a strict vetting process, including company validation, safety checks, and service reliability. This ensures only trusted providers operate in our network."
+      },
+      {
+        "q": "What does it cost for carriers to join?",
+        "a": "Signing up is free. Carriers only pay a small commission fee per successful booking."
+      }
+    ]
+  },
+
+  "connect": {
+    "title": "Connect Platform",
+    "items": [
+      {
+        "q": "What is Connect?",
+        "a": "Connect is Onward’s free, open-source logistics operations platform. It helps carriers manage warehouses, fleets, shipments, dispatching, and tracking — without heavy IT investment."
+      },
+      {
+        "q": "Why is Connect free?",
+        "a": "Our mission is to empower Indonesia’s logistics community. By making Connect free and open-source, we lower the barrier to technology adoption and allow carriers of all sizes to grow."
+      },
+      {
+        "q": "What technology powers Connect?",
+        "a": "Connect is built with Kubernetes, Golang, React, Flutter, and microservices — ensuring scalability, security, and flexibility."
+      },
+      {
+        "q": "When will Connect be available?",
+        "a": "Connect is currently in development. Carriers can join the waiting list to get early access and help shape the platform."
+      }
+    ]
+  },
+
+  "securityPayments": {
+    "title": "Security & Payments",
+    "items": [
+      {
+        "q": "Is my data safe with Onward?",
+        "a": "Yes. We use modern encryption and security practices to protect shipment and company data."
+      },
+      {
+        "q": "How are payments handled?",
+        "a": "Payments are processed securely through our platform. Shippers pay upon booking, and carriers receive payments promptly after delivery confirmation."
+      }
+    ]
+  },
+
+  "gettingStarted": {
+    "title": "Getting Started",
+    "items": [
+      {
+        "q": "How do I sign up as a shipper?",
+        "a": "Click Start Shipping on our homepage, create an account, and you can request quotes immediately."
+      },
+      {
+        "q": "How do I join as a carrier?",
+        "a": "Click Join as Carrier, complete the registration, and we’ll guide you through the verification process."
+      },
+      {
+        "q": "Who do I contact for support?",
+        "a": "You can reach us anytime via [Email] or [WhatsApp]. Our support team will be happy to help."
+      }
+    ]
+  }
+}

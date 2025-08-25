@@ -1,0 +1,29 @@
+{
+  "title": "Kebijakan Privasi Onward",
+  "intro": {
+    "p1": "PT Enigma Venture Nusantara (“Onward”, “kami”, atau “perusahaan”) adalah pemilik dan pengelola portal website dan/atau aplikasi Onward.",
+    "p2": "Kebijakan ini menjelaskan bagaimana kami mengumpulkan, menggunakan, menyingkapkan, memproses, dan melindungi Data Pribadi Anda ketika menggunakan layanan Onward.",
+    "p3": "Dengan menggunakan Onward, Anda menyetujui pengumpulan dan pemrosesan Data Pribadi sesuai kebijakan ini."
+  },
+  "sections": {
+    "collect": {
+      "title": "1. Informasi yang Dikumpulkan",
+      "list": [
+        "Data identitas pribadi (nama, alamat, nomor telepon, email, dll.)",
+        "Data perusahaan/bisnis (nama perusahaan, dokumen legalitas, NPWP, data armada).",
+        "Data layanan & transaksi (riwayat pemesanan, preferensi, pelacakan, ulasan).",
+        "Data teknis (alamat IP, perangkat, sistem operasi, perilaku penggunaan)."
+      ]
+    },
+    "usage": {
+      "title": "2. Penggunaan dan Pemrosesan Data",
+      "list": [
+        "Pengelolaan layanan (registrasi, login, komunikasi).",
+        "Pengembangan & peningkatan layanan.",
+        "Penyelesaian transaksi & sengketa.",
+        "Promosi & tujuan komersial.",
+        "Kepatuhan hukum & perlindungan hak."
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+@layer utilities {
+  .grid-background {
+    background-image:
+      linear-gradient(to right, white 0%, transparent 10%),
+      linear-gradient(to left, white 0%, transparent 10%),
+      linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      55px 55px,
+      55px 55px;
+    background-repeat: no-repeat, no-repeat, repeat, repeat;
+  }
+
+  .grid-background-footer {
+    background-image:
+      linear-gradient(to top, var(--color-secondary) 0%, transparent 70%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      55px 55px,
+      55px 55px;
+  }
+
+  .card-cut {
+    -webkit-mask: radial-gradient(38px at calc(100% - 30px) 30px, transparent 99%, black 100%);
+    mask: radial-gradient(38px at calc(100% - 30px) 30px, transparent 99%, black 100%);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+  }
+
+}

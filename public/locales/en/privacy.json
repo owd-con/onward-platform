@@ -1,0 +1,29 @@
+{
+  "title": "Onward Privacy Policy",
+  "intro": {
+    "p1": "PT Enigma Venture Nusantara (“Onward”, “we”, or “the company”) is the owner and operator of the Onward website and/or application.",
+    "p2": "This policy explains how we collect, use, disclose, process, and protect your Personal Data when using Onward services.",
+    "p3": "By using Onward, you agree to the collection and processing of Personal Data in accordance with this policy."
+  },
+  "sections": {
+    "collect": {
+      "title": "1. Information Collected",
+      "list": [
+        "Personal identity data (name, address, phone number, email, etc.)",
+        "Company/business data (company name, legal documents, tax ID, fleet data).",
+        "Service & transaction data (booking history, preferences, tracking, reviews).",
+        "Technical data (IP address, device, operating system, usage behavior)."
+      ]
+    },
+    "usage": {
+      "title": "2. Use and Processing of Data",
+      "list": [
+        "Service management (registration, login, communication).",
+        "Service development & improvement.",
+        "Transaction processing & dispute resolution.",
+        "Promotional & commercial purposes.",
+        "Legal compliance & rights protection."
+      ]
+    }
+  }
+}

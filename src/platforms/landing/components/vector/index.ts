@@ -1,0 +1,11 @@
+export { default as Line1 } from "./line-1.svg?react";
+export { default as Line2 } from "./line-2.svg?react";
+export { default as Line3 } from "./line-3.svg?react";
+export { default as Line4 } from "./line-4.svg?react";
+export { default as Line5 } from "./line-5.svg?react";
+export { default as Polygon } from "./polygon-1.svg?react";
+export { default as Vector1 } from "./vector-1.svg?react";
+export { default as Vector2 } from "./vector-2.svg?react";
+export { default as Vector3 } from "./vector-3.svg?react";
+export { default as Arrow1 } from "./arrow-1.svg?react";
+export { default as RestApi } from "./api.svg?react";

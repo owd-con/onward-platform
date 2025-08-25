@@ -1,0 +1,37 @@
+import { useTranslation } from "react-i18next";
+
+import { Button } from "@/components";
+
+const ContactSection = () => {
+  const { t } = useTranslation("about");
+
+  return (
+    <div className="grid-background-footer min-h-[500px] bg-secondary flex place-items-center place-content-center">
+      <div className="space-y-5 mx-auto w-full lg:w-6xl h-full flex flex-col place-items-center place-content-center">
+        <div className="text-white text-3xl lg:text-5xl font-semibold text-center">
+          {t("join.title")}
+        </div>
+        <div className="text-base lg:text-lg font-normal w-xs lg:w-3xl mx-auto text-center text-white mb-10">
+          {t("join.paragraph")}
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <Button
+            size="lg"
+            className="text-primary text-base leading-7 font-normal"
+          >
+            {t("join.ctaPrimary")}
+          </Button>
+          <Button
+            size="lg"
+            variant="primary"
+            className="text-base leading-7 font-normal"
+          >
+            {t("join.ctaSecondary")}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ContactSection;

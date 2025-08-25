@@ -1,0 +1,38 @@
+{
+  "hero": {
+    "headline": "Connect – Platform Operasional Logistik Gratis",
+    "subtext": "Onward sedang membangun Connect, sebuah platform gratis dan open-source yang dirancang untuk perusahaan logistik di Indonesia. Dari gudang hingga armada sampai ke last-mile delivery, Connect mencakup seluruh alur operasional — terintegrasi secara mulus dengan marketplace logistik kami.",
+    "cta": "Gabung ke Daftar Tunggu"
+  },
+
+  "whatIs": {
+    "title": "Apa itu Connect?",
+    "tagline": "Platform berbasis komunitas untuk menggerakkan operasional logistik — secara gratis.",
+    "paragraph": "Connect adalah platform end-to-end untuk operasional logistik, dibuat untuk memberdayakan carrier tanpa perlu investasi IT yang besar. Sebagai inisiatif open-source, Connect akan tumbuh bersama komunitas logistik Indonesia — menghadirkan teknologi, transparansi, dan efisiensi ke dalam setiap pengiriman."
+  },
+
+  "keyFeature": {
+    "title": "Fitur Utama",
+    "tagline": "Alat Canggih untuk Logistik yang Lebih Cerdas.",
+    "paragraph": "Connect menyatukan semua yang dibutuhkan perusahaan logistik untuk menjalankan operasional dalam satu platform — gudang, transportasi, armada, dan pengiriman. Dengan teknologi modern berbasis open-source, Connect menyederhanakan proses yang kompleks, memberikan kendali penuh, serta membantu penyedia jasa angkutan berkembang lebih cepat tanpa biaya IT yang besar."
+  },
+
+
+  "tech": {
+    "title": "Didukung Teknologi Modern",
+    "tagline": "Kubernetes. Golang. React. Flutter. Microservices.",
+    "paragraph": "Connect dibangun dengan teknologi terbaru yang dipercaya oleh pemimpin global. Dirancang dengan fokus pada skalabilitas, keamanan, dan performa, Connect memastikan keandalan untuk operasional logistik dalam skala apa pun. Arsitektur berbasis microservices memungkinkan fleksibilitas, pertumbuhan modular, dan inovasi berkelanjutan."
+  },
+
+  "whyOpen": {
+    "title": "Mengapa Gratis & Open Source?",
+    "tagline": "Teknologi logistik yang dibangun oleh komunitas, untuk komunitas.",
+    "paragraph": "Banyak perusahaan logistik enggan berinvestasi di teknologi karena biaya tinggi dan kompleksitas. Connect menghapus hambatan itu. Dengan menjadikannya gratis dan open-source, semua carrier — dari operator kecil hingga armada besar — bisa mengakses alat yang kuat untuk tumbuh dan bersaing. Terintegrasi dengan marketplace Onward, Connect juga memudahkan pencarian order, vendor, dan mitra dalam satu ekosistem logistik yang terhubung."
+  },
+
+  "join": {
+    "title": "Jadilah Bagian dari Masa Depan Logistik",
+    "paragraph": "Connect masih dalam tahap pengembangan, dan kami mengundang carrier di seluruh Indonesia untuk membangunnya bersama. Dengan bergabung ke daftar tunggu, Anda akan menjadi yang pertama mendapatkan akses ke platform, mencoba fitur baru, dan ikut serta membentuk masa depan teknologi logistik berbasis komunitas.",
+    "cta": "Gabung ke Daftar Tunggu"
+  }
+}

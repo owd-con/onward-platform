@@ -1,0 +1,109 @@
+{
+  "general": {
+    "title": "Umum",
+    "items": [
+      {
+        "q": "Apa itu Onward?",
+        "a": "Onward adalah marketplace logistik yang menghubungkan shipper dengan carrier terpercaya dan terverifikasi di seluruh Indonesia. Kami membuat pengiriman lebih mudah dengan menyediakan harga instan, biaya transparan, dan pelacakan real-time."
+      },
+      {
+        "q": "Siapa yang bisa menggunakan Onward?",
+        "a": "Baik shipper (perusahaan atau individu yang ingin mengirim barang) maupun carrier (penyedia jasa logistik seperti trucking, laut, udara, atau multimoda) dapat menggunakan platform ini."
+      },
+      {
+        "q": "Apakah Onward tersedia di seluruh Indonesia?",
+        "a": "Ya. Jaringan carrier kami yang terkurasi mencakup rute dan hub utama di seluruh Indonesia, termasuk trucking, pengiriman laut, dan pengiriman udara."
+      }
+    ]
+  },
+
+  "shippers": {
+    "title": "Untuk Shipper",
+    "items": [
+      {
+        "q": "Bagaimana cara mendapatkan penawaran harga pengiriman?",
+        "a": "Cukup masukkan detail pengiriman Anda — asal, tujuan, dan jenis kargo — lalu Onward akan langsung menampilkan harga dari berbagai carrier terverifikasi."
+      },
+      {
+        "q": "Bagaimana cara melacak pengiriman saya?",
+        "a": "Setiap pengiriman yang dipesan melalui Onward sudah dilengkapi pelacakan real-time, yang bisa diakses melalui dashboard atau perangkat mobile Anda."
+      },
+      {
+        "q": "Apakah ada ukuran minimum untuk pengiriman?",
+        "a": "Tidak ada. Onward mendukung mulai dari paket kecil (LTL) hingga full truckload, kontainer (FCL/LCL), dan pengiriman multimoda yang lebih besar."
+      }
+    ]
+  },
+
+  "carriers": {
+    "title": "Untuk Carrier",
+    "items": [
+      {
+        "q": "Mengapa carrier harus bergabung dengan Onward?",
+        "a": "Dengan bergabung di Onward, carrier bisa mendapatkan lebih banyak shipper, menerima pemesanan digital, memperoleh pembayaran lebih cepat, dan meningkatkan visibilitas di marketplace logistik."
+      },
+      {
+        "q": "Bagaimana proses verifikasi carrier?",
+        "a": "Setiap carrier menjalani proses verifikasi ketat, termasuk validasi perusahaan, pengecekan keamanan, dan evaluasi keandalan layanan. Hal ini memastikan hanya penyedia terpercaya yang ada di jaringan kami."
+      },
+      {
+        "q": "Berapa biaya untuk carrier yang bergabung?",
+        "a": "Pendaftaran gratis. Carrier hanya membayar biaya komisi kecil untuk setiap pemesanan yang berhasil."
+      }
+    ]
+  },
+
+  "connect": {
+    "title": "Connect Platform",
+    "items": [
+      {
+        "q": "Apa itu Connect?",
+        "a": "Connect adalah platform operasional logistik gratis dan open-source dari Onward. Connect membantu carrier mengelola gudang, armada, pengiriman, dispatching, dan pelacakan — tanpa perlu investasi IT yang mahal."
+      },
+      {
+        "q": "Mengapa Connect gratis?",
+        "a": "Misi kami adalah memberdayakan komunitas logistik Indonesia. Dengan membuat Connect gratis dan open-source, kami menurunkan hambatan adopsi teknologi dan memungkinkan carrier dari berbagai skala untuk tumbuh."
+      },
+      {
+        "q": "Teknologi apa yang digunakan Connect?",
+        "a": "Connect dibangun dengan Kubernetes, Golang, React, Flutter, dan arsitektur microservices — menjamin skalabilitas, keamanan, dan fleksibilitas."
+      },
+      {
+        "q": "Kapan Connect tersedia?",
+        "a": "Connect saat ini masih dalam tahap pengembangan. Carrier dapat bergabung ke daftar tunggu untuk mendapatkan akses lebih awal dan ikut berkontribusi membentuk platform ini."
+      }
+    ]
+  },
+
+  "securityPayments": {
+    "title": "Keamanan & Pembayaran",
+    "items": [
+      {
+        "q": "Apakah data saya aman di Onward?",
+        "a": "Ya. Kami menggunakan enkripsi modern dan praktik keamanan terkini untuk melindungi data pengiriman dan data perusahaan Anda."
+      },
+      {
+        "q": "Bagaimana sistem pembayaran di Onward?",
+        "a": "Pembayaran diproses secara aman melalui platform kami. Shipper membayar saat pemesanan, dan carrier menerima pembayaran segera setelah pengiriman terkonfirmasi."
+      }
+    ]
+  },
+
+  "gettingStarted": {
+    "title": "Memulai",
+    "items": [
+      {
+        "q": "Bagaimana cara daftar sebagai shipper?",
+        "a": "Klik tombol Mulai Kirim di homepage kami, buat akun, dan Anda bisa langsung meminta penawaran harga."
+      },
+      {
+        "q": "Bagaimana cara bergabung sebagai carrier?",
+        "a": "Klik tombol Gabung sebagai Carrier, lengkapi pendaftaran, dan kami akan memandu Anda melalui proses verifikasi."
+      },
+      {
+        "q": "Siapa yang bisa saya hubungi untuk dukungan?",
+        "a": "Anda dapat menghubungi kami kapan saja melalui [Email] atau [WhatsApp]. Tim support kami siap membantu Anda."
+      }
+    ]
+  }
+}

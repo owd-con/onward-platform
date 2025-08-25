@@ -1,0 +1,37 @@
+{
+  "hero": {
+    "headline": "Connect – The Free Logistics Operations Platform",
+    "subtext": "Onward is building Connect, a free, open-source platform designed for logistics company operations in Indonesia. From warehouse to fleet to last-mile delivery, Connect covers the entire operations flow — integrated seamlessly with our logistics marketplace.",
+    "cta": "Join the Waiting List"
+  },
+
+  "whatIs": {
+    "title": "What is Connect?",
+    "tagline": "A community-based platform to power logistics operations — for free.",
+    "paragraph": "Connect is a full end-to-end logistics operations platform, built to empower carriers without the need for heavy IT investments. As an open-source initiative, Connect will grow together with Indonesia’s logistics community — integrating technology, transparency, and efficiency into every shipment."
+  },
+
+  "keyFeature": {
+    "title": "Key Features",
+    "tagline": "Powerful Tools for Smarter Logistics.",
+    "paragraph": "Connect brings together everything logistics companies need to run operations in one platform — warehouse, transportation, fleet, and shipments. With modern, open-source technology, it simplifies complex processes, gives full control, and helps carriers scale faster without heavy IT costs."
+  },
+
+  "tech": {
+    "title": "Powered by Modern Technology",
+    "tagline": "Kubernetes. Golang. React. Flutter. Microservices.",
+    "paragraph": "Connect is built with the latest technologies trusted by global leaders. Designed with a focus on scalability, security, and performance, Connect ensures reliability for logistics operations of any size. Its microservices-based architecture enables flexibility, modular growth, and continuous innovation."
+  },
+
+  "whyOpen": {
+    "title": "Why Free & Open Source?",
+    "tagline": "Logistics technology built by the community, for the community.",
+    "paragraph": "Most logistics companies hesitate to invest in technology due to high costs and complexity. Connect removes that barrier. By making the platform free and open-source, every carrier — from small operators to large fleets — can access powerful tools to grow and compete. Integrated with the Onward marketplace, Connect also makes it easy to find shipments, vendors, and partners in one connected ecosystem."
+  },
+
+  "join": {
+    "title": "Be Part of the Future of Logistics",
+    "paragraph": "Connect is still in development, and we’re inviting carriers across Indonesia to shape it together. By joining the waiting list, you’ll be among the first to access the platform, test new features, and help us co-create the future of community-based logistics technology.",
+    "cta": "Join the Waiting List"
+  }
+}

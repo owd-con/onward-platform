@@ -1,0 +1,55 @@
+{
+  "hero": {
+    "headline": "Mendefinisikan Ulang Logistik di Indonesia",
+    "subtext": "Onward hadir untuk membuat pengiriman di Indonesia lebih efisien, transparan, dan mudah diakses. Kami menghubungkan shipper dengan carrier terpercaya yang terkurasi — didukung teknologi yang menyederhanakan setiap langkah dalam proses logistik.",
+    "ctaPrimary": "Mulai Kirim",
+    "ctaSecondary": "Gabung sebagai Carrier"
+  },
+
+  "story": {
+    "title": "Kisah Kami",
+    "paragraphs": "Onward dimulai dari keyakinan sederhana: logistik di Indonesia seharusnya lebih mudah. Terlalu sering, shipper harus menunggu berhari-hari hanya untuk mendapatkan penawaran, kesulitan membandingkan opsi, atau khawatir soal keandalan. Di sisi lain, banyak carrier yang kurang mendapatkan visibilitas dan akses ke pelanggan baru. Kami hadir untuk menyelesaikan kedua masalah tersebut. Dengan membangun marketplace digital yang disesuaikan untuk Indonesia, kami mempermudah shipper dalam mengirim barang dan membantu carrier mengembangkan bisnis mereka."
+  },
+
+  "visionMission": {
+    "visionTitle": "Visi Kami",
+    "vision": "Menjadikan logistik di Indonesia lebih efisien, transparan, dan mudah diakses oleh semua orang.",
+    "missionTitle": "Misi Kami",
+    "mission": "Memberdayakan shipper dan carrier melalui teknologi — mengurangi biaya, menyederhanakan operasional, dan memastikan pengiriman yang andal."
+  },
+
+  "values": {
+    "title": "Nilai-Nilai Kami",
+    "headline": "Menyediakan Solusi Logistik yang Dapat Anda Percaya",
+    "items": [
+      { "label": "Kepercayaan", "desc": "Setiap carrier di Onward telah diverifikasi untuk keandalan dan keamanan." },
+      { "label": "Transparansi", "desc": "Harga dan proses selalu jelas." },
+      { "label": "Efisiensi", "desc": "Teknologi yang menghemat waktu dan biaya logistik." },
+      { "label": "Kolaborasi", "desc": "Kami tumbuh dengan membantu shipper dan carrier sukses bersama." }
+    ]
+  },
+
+  "network": {
+    "title": "Jaringan Kami",
+    "intro": "Kami berfokus pada logistik di Indonesia, dengan jaringan carrier yang terus berkembang dan mencakup:",
+    "coverage": [
+      "Trucking (FTL, LTL)",
+      "Pengiriman Kontainer (FCL, LCL)",
+      "Pengiriman Udara ke berbagai kota besar",
+      "Multimoda yang menghubungkan darat, laut, dan udara"
+    ]
+  },
+
+  "team": {
+    "title": "Tim Kami",
+    "headline": "Tim di Balik Onward",
+    "paragraph": "Di balik platform ini ada tim yang terdiri dari para ahli logistik, teknolog, dan inovator yang penuh semangat. Kami berkomitmen untuk mentransformasi cara Indonesia mengelola pengiriman — satu kiriman demi satu kiriman."
+  },
+
+  "join": {
+    "title": "Mari Bersama Mendorong Logistik Indonesia ke Depan",
+    "paragraph": "Logistik adalah tulang punggung perekonomian, dan bersama-sama kita bisa membuatnya lebih baik. Baik Anda seorang shipper yang mencari efisiensi maupun carrier yang ingin berkembang, Onward adalah mitra terpercaya Anda dalam dunia logistik.",
+    "ctaPrimary": "Mulai Kirim",
+    "ctaSecondary": "Gabung sebagai Carrier"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "hero": {
+    "headline": "Redefining Logistics in Indonesia",
+    "subtext": "Onward was built to make shipping in Indonesia more efficient, transparent, and accessible. We connect shippers with curated, trusted carriers — supported by technology that simplifies every step of logistics.",
+    "ctaPrimary": "Start Shipping",
+    "ctaSecondary": "Join as Carrier"
+  },
+
+  "story": {
+    "title": "Our Story",
+    "paragraphs": "Onward started with a simple belief: logistics in Indonesia should be easier. Too often, shippers spend days waiting for quotes, struggling to compare options, or worrying about reliability. At the same time, many carriers lack visibility and access to new customers.We set out to solve both problems. By building a digital marketplace tailored for Indonesia, we make it easier for shippers to move goods and for carriers to grow their business."
+  },
+
+  "visionMission": {
+    "visionTitle": "Our Vision",
+    "vision": "To make logistics in Indonesia more efficient, transparent, and accessible for everyone.",
+    "missionTitle": "Our Mission",
+    "mission": "Empowering shippers and carriers through technology — reducing costs, streamlining operations, and ensuring reliable deliveries."
+  },
+
+  "values": {
+    "title": "Our Values",
+    "headline": "Delivering Logistics Solutions You Can Trust",
+    "items": [
+      { "label": "Trust", "desc": "Every carrier on Onward is verified for reliability and safety." },
+      { "label": "Transparency", "desc": "Pricing and processes are always clear." },
+      { "label": "Efficiency", "desc": "Technology saves time and reduces logistics costs." },
+      { "label": "Collaboration", "desc": "We grow by helping shippers and carriers succeed together." }
+    ]
+  },
+
+  "network": {
+    "title": "Our Network",
+    "intro": "We are focused on Indonesian logistics, with a growing network of carriers that cover:",
+    "coverage": [
+      "Trucking (FTL, LTL)",
+      "Container shipping (FCL, LCL)",
+      "Air freight across major cities",
+      "Multimodal connections linking road, sea, and air"
+    ]
+  },
+
+  "team": {
+    "title": "Our Team",
+    "headline": "The Team Behind Onward",
+    "paragraph": "Behind the platform is a passionate team of logistics experts, technologists, and innovators. We’re dedicated to transforming the way Indonesia moves goods — one shipment at a time."
+  },
+
+  "join": {
+    "title": "Join Us in Moving Indonesia Forward",
+    "paragraph": "Logistics powers the economy, and together we can make it better. Whether you’re a shipper looking for efficiency or a carrier seeking growth, Onward is your trusted partner in logistics.",
+    "ctaPrimary": "Start Shipping",
+    "ctaSecondary": "Join as Carrier"
+  }
+}
