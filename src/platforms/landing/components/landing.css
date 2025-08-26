@@ -1,5 +1,6 @@
 @layer utilities {
   .grid-background {
+    --grid: 55px;
     background-image:
       linear-gradient(to right, white 0%, transparent 10%),
       linear-gradient(to left, white 0%, transparent 10%),
@@ -24,11 +25,125 @@
       55px 55px;
   }
 
-  .card-cut {
-    -webkit-mask: radial-gradient(38px at calc(100% - 30px) 30px, transparent 99%, black 100%);
-    mask: radial-gradient(38px at calc(100% - 30px) 30px, transparent 99%, black 100%);
-    -webkit-mask-composite: destination-out;
-    mask-composite: exclude;
+  .animate {
+    transition:
+      background-color 0.7s ease,
+      color 0.1s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease,
+      transform 0.3s ease;
   }
 
+  .orb {
+    --amp: 8px;
+    /* bob amplitude */
+    --driftX: 12px;
+    /* horizontal drift */
+    --driftY: 8px;
+    /* vertical drift */
+    --rot: 6deg;
+    /* rotation range */
+    --dur: 8s;
+    /* cycle */
+    --delay: 0s;
+    /* start offset */
+    --glow: var(--color-primary-shadow);
+    /* glow color fallback (tailwind primary-ish) */
+
+    animation: orbFloat var(--dur) ease-in-out var(--delay) infinite;
+    will-change: transform, filter, opacity;
+    filter:
+      drop-shadow(0 0 6px var(--glow)) drop-shadow(0 0 14px var(--glow));
+    transform: translateZ(0);
+    /* GPU nudge */
+  }
+
+  @keyframes orbFloat {
+    0% {
+      transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+
+    25% {
+      transform: translate(var(--driftX), calc(var(--amp) * 1)) rotate(calc(var(--rot) * 0.5)) scale(1.02);
+    }
+
+    50% {
+      transform: translate(0, calc(var(--driftY) * -1)) rotate(calc(var(--rot) * 1)) scale(1.01);
+    }
+
+    75% {
+      transform: translate(calc(var(--driftX) * -1), calc(var(--amp) * -1)) rotate(calc(var(--rot) * 0.5)) scale(1.02);
+    }
+
+    100% {
+      transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+  }
+
+  /* soft breathing halo */
+  .orb::after {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    border-radius: 9999px;
+    box-shadow: 0 0 30px 10px var(--glow);
+    opacity: .0;
+    animation: orbHalo calc(var(--dur) * 1.5) ease-in-out var(--delay) infinite;
+    pointer-events: none;
+  }
+
+  @keyframes orbHalo {
+
+    0%,
+    100% {
+      opacity: .15;
+    }
+
+    50% {
+      opacity: .35;
+    }
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .orb,
+    .orb::after {
+      animation: none !important;
+    }
+  }
+
+    .avatar-ball {
+      animation: riseBall var(--dur, 6s) cubic-bezier(0.3, 0.05, 0.2, 1) infinite;
+      will-change: transform, opacity;
+      opacity: 0;
+    }
+
+    @keyframes riseBall {
+      0% {
+        transform: translateY(80px) translateX(0) scale(0.95);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      40% {
+        transform: translateY(-40px) translateX(-6px) rotate(-2deg) scale(1.02);
+      }
+
+      60% {
+        transform: translateY(-80px) translateX(8px) rotate(2deg) scale(1.05);
+      }
+
+      80% {
+        transform: translateY(-120px) translateX(-4px) rotate(-1deg) scale(1.03);
+        opacity: 0.9;
+      }
+
+      100% {
+        transform: translateY(-160px) translateX(4px) scale(0.9);
+        opacity: 0;
+      }
+    }
 }
