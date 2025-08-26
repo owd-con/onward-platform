@@ -1,5 +1,23 @@
 import { useTranslation } from "react-i18next";
 
+export function floatingAvatarStyle(delays: number): React.CSSProperties {
+  const dur = 5 + Math.random() * 3; // 5s – 8s
+  const delay = Math.random() * delays; // 0s – 3s
+  const tx1 = -4 - Math.random() * 6; // -4px to -10px
+  const tx2 = 4 + Math.random() * 6; // +4px to +10px
+  const rot1 = -1 - Math.random() * 3; // -1deg to -4deg
+  const rot2 = 1 + Math.random() * 3; // +1deg to +4deg
+
+  return {
+    ["--dur" as any]: `${dur.toFixed(2)}s`,
+    ["--delay" as any]: `${delay.toFixed(2)}s`,
+    ["--tx1" as any]: `${tx1.toFixed(1)}px`,
+    ["--tx2" as any]: `${tx2.toFixed(1)}px`,
+    ["--rot1" as any]: `${rot1.toFixed(1)}deg`,
+    ["--rot2" as any]: `${rot2.toFixed(1)}deg`,
+  };
+}
+
 const WhyOpenSection = () => {
   const { t } = useTranslation("connect");
 
@@ -20,27 +38,45 @@ const WhyOpenSection = () => {
         <div className='flex items-center content-center relative'>
           <img src='/images/ufo.png' />
 
-          <div className='avatar-ball absolute h-10 w-10 lg:h-14 lg:w-14 bg-emerald-100 rounded-full p-1 border-2 border-base-100 lg:left-50 left-30'>
+          <div
+            className='avatar-ball absolute h-10 w-10 lg:h-14 lg:w-14 bg-emerald-100 rounded-full p-1 border-2 border-base-100 lg:left-50 left-30'
+            style={floatingAvatarStyle(2)}
+          >
             <img src='/images/avatar-yellow.png' />
           </div>
 
-          <div className='avatar-ball absolute h-8 w-8 lg:h-12 lg:w-12 bg-emerald-100 rounded-full p-1 border-2 border-base-100 lg:right-45 right-25'>
+          <div
+            className='avatar-ball absolute h-8 w-8 lg:h-12 lg:w-12 bg-emerald-100 rounded-full p-1 border-2 border-base-100 lg:right-45 right-25'
+            style={floatingAvatarStyle(10)}
+          >
             <img src='/images/avatar-red.png' />
           </div>
 
-          <div className='avatar-ball absolute h-8 w-8 lg:h-12 lg:w-12 bg-emerald-100 rounded-full p-1 border-2 border-base-100 lg:left-45 left-25'>
+          <div
+            className='avatar-ball absolute h-8 w-8 lg:h-12 lg:w-12 bg-emerald-100 rounded-full p-1 border-2 border-base-100 lg:left-45 left-25'
+            style={floatingAvatarStyle(12)}
+          >
             <img src='/images/avatar-blue.png' />
           </div>
 
-          <div className='avatar-ball absolute h-10 w-10 lg:h-14 lg:w-14 bg-emerald-100 rounded-full p-1 border-2 border-base-100 lg:right-60 right-35'>
+          <div
+            className='avatar-ball absolute h-10 w-10 lg:h-14 lg:w-14 bg-emerald-100 rounded-full p-1 border-2 border-base-100 lg:right-60 right-35'
+            style={floatingAvatarStyle(5)}
+          >
             <img src='/images/avatar-yellow.png' />
           </div>
 
-          <div className='avatar-ball absolute h-8 w-8 lg:h-12 lg:w-12 bg-emerald-100 rounded-full p-1 border-2 border-base-100 lg:left-50 left-30'>
+          <div
+            className='avatar-ball absolute h-8 w-8 lg:h-12 lg:w-12 bg-emerald-100 rounded-full p-1 border-2 border-base-100 lg:left-50 left-30'
+            style={floatingAvatarStyle(6)}
+          >
             <img src='/images/avatar-red.png' />
           </div>
 
-          <div className='avatar-ball absolute h-8 w-8 lg:h-12 lg:w-12 bg-emerald-100 rounded-full p-1 border-2 border-base-100 lg:right-50 right-30'>
+          <div
+            className='avatar-ball absolute h-8 w-8 lg:h-12 lg:w-12 bg-emerald-100 rounded-full p-1 border-2 border-base-100 lg:right-50 right-30'
+            style={floatingAvatarStyle(7)}
+          >
             <img src='/images/avatar-blue.png' />
           </div>
 
