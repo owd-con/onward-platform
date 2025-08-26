@@ -49,7 +49,6 @@ export const tableApi = createApi({
     }),
     downloadTableData: builder.query<any, { url: string; table: TableState }>({
       query: ({ url, table }) => {
-        console.log(table);
         return {
           url,
           method: "GET",

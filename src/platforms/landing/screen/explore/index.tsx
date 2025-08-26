@@ -6,7 +6,6 @@ import {
   IconSyncAll,
   IconTelegramAlt,
 } from "@/assets/icons";
-import LocationOptions from "../../components/ui/location";
 import { Button, Checkbox, Divider, Dropdown } from "@/components";
 import ServicesOptions from "../../components/ui/services";
 import VariantOptions from "../../components/ui/variant";
@@ -17,14 +16,13 @@ import { usePricing } from "@/services/pricing/hooks";
 import ResultCard from "./section/result";
 import type { Area, Pricing, ShippingType, ShippingVariant } from "../../types";
 import { DualHandleSlider } from "../../components/ui/input-slider";
+import { AreaOptions } from "../../components/ui/area";
 
 const ExploreScreen = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const [openOrigin, setOpenOrigin] = useState<boolean>(false);
   const [origin, setOrigin] = useState<Area | null>(null);
-  const [openDestination, setOpenDestination] = useState<boolean>(false);
   const [destination, setDestination] = useState<Area | null>(null);
 
   const [service, setService] = useState<ShippingType | null>(null);
@@ -67,23 +65,18 @@ const ExploreScreen = () => {
       <div className="mb-5 mx-auto w-full lg:w-5xl h-full flex flex-col place-items-center place-content-center gap-5">
         <div className="w-full flex lg:flex-row flex-col gap-2 place-items-center bg-base-100 p-4 rounded-sm shadow-md">
           <div className="flex w-full flex-1 place-items-center gap-2">
-            <LocationOptions
+            <AreaOptions
               placeholder="Pengambilan"
-              open={openOrigin}
-              setOpen={setOpenOrigin}
               value={origin}
               onChange={setOrigin}
-              suffix={<IconDot className="h-5 w-5 text-info" />}
+              prefix={<IconDot className="h-5 w-5 text-info" />}
             />
-
             <IconSyncAll className="h-4 w-4 text-base-300/50" />
-            <LocationOptions
+            <AreaOptions
               placeholder="Tujuan"
-              open={openDestination}
-              setOpen={setOpenDestination}
               value={destination}
               onChange={setDestination}
-              suffix={<IconLocation className="h-5 w-5 text-accent" />}
+              prefix={<IconLocation className="h-5 w-5 text-accent" />}
             />
           </div>
           <Divider direction="horizontal" className="m-0" />

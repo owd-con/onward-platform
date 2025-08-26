@@ -14,7 +14,6 @@ import {
 import { Button, Divider, RadioButtons } from "@/components";
 import { makeUrl } from "@/utils/url";
 
-import LocationOptions from "../../../components/ui/location";
 import ServicesOptions from "../../../components/ui/services";
 import VariantOptions from "../../../components/ui/variant";
 import GridFX from "../component/gridFx";
@@ -24,6 +23,7 @@ import type {
   ShippingType,
   ShippingVariant,
 } from "@/platforms/landing/types";
+import { AreaOptions } from "@/platforms/landing/components/ui/area";
 
 const HeroSection = () => {
   const { t } = useTranslation("home");
@@ -31,9 +31,7 @@ const HeroSection = () => {
 
   const [select, setSelected] = useState<string>("book");
 
-  const [openOrigin, setOpenOrigin] = useState<boolean>(false);
   const [origin, setOrigin] = useState<Area | null>(null);
-  const [openDestination, setOpenDestination] = useState<boolean>(false);
   const [destination, setDestination] = useState<Area | null>(null);
 
   const [service, setService] = useState<ShippingType | null>(null);
@@ -49,9 +47,9 @@ const HeroSection = () => {
       minSpeed={50} // dot speed in px/sec
       maxSpeed={500}
     >
-      <div className="h-screen lg:h-[calc(100vh-65px)] ">
-        <div className="bg-gradient-to-b from-base-100/20 to-primary/10 h-full ">
-          <div className="z-50 relative space-y-5 mx-auto w-full lg:w-4xl h-full flex flex-col place-items-center place-content-center">
+      <div className="min-h-screen ">
+        <div className="bg-gradient-to-b from-base-100/20 to-primary/10 min-h-screen py-20">
+          <div className="z-50 relative space-y-5 mx-auto w-full lg:w-4xl flex flex-col place-items-center place-content-center">
             <div className="bg-base-100 px-3 py-1 rounded-full shadow">
               <div className="flex gap-2 text-transparent bg-clip-text bg-gradient-to-b from-base-100 to-primary place-items-center">
                 <IconTruck className="h-6 w-6 [--color1:theme(colors.green.200)] [--color2:theme(colors.green.600)]" />
@@ -95,23 +93,18 @@ const HeroSection = () => {
                 </div>
                 <div className="relative flex px-4 lg:flex-row flex-col gap-2 place-items-center border-base-content/10 py-2 pt-3 mt-4 border-dashed border-t-2 before:h-4 before:w-2 before:bg-base-content/10 before:-top-2.5 before:-left-2 before:rounded-r-full before:absolute after:h-4 after:w-2 after:bg-base-content/10 after:-top-2.5 after:-right-2 after:rounded-l-full after:absolute">
                   <div className="flex w-full flex-1 place-items-center gap-2">
-                    <LocationOptions
+                    <AreaOptions
                       placeholder="Pengambilan"
-                      open={openOrigin}
-                      setOpen={setOpenOrigin}
                       value={origin}
                       onChange={setOrigin}
-                      suffix={<IconDot className="h-5 w-5 text-info" />}
+                      prefix={<IconDot className="h-5 w-5 text-info" />}
                     />
-
                     <IconSyncAll className="h-4 w-4 text-base-300/50" />
-                    <LocationOptions
+                    <AreaOptions
                       placeholder="Tujuan"
-                      open={openDestination}
-                      setOpen={setOpenDestination}
                       value={destination}
                       onChange={setDestination}
-                      suffix={<IconLocation className="h-5 w-5 text-accent" />}
+                      prefix={<IconLocation className="h-5 w-5 text-accent" />}
                     />
                   </div>
                   <Divider direction="horizontal" className="m-0" />

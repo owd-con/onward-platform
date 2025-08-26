@@ -29,8 +29,6 @@ const routes: RouteConfig[] = Object.values(pages).flatMap(
   (mod) => mod.default || []
 );
 
-console.log("[LandingRouter] Registered routes:", routes);
-
 const LandingRouter = () => {
   const navigation = useNavigate();
 
