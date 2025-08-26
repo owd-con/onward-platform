@@ -1,11 +1,4 @@
-import { Footer, Menu, Navbar, type MenuItem } from "@/components";
-import {
-  Routes,
-  Route,
-  Navigate,
-  useNavigate,
-  useMatch,
-} from "react-router-dom";
+import { Avatar, Footer, Menu, Navbar, type MenuItem } from "@/components";
 import {
   FaFacebook,
   FaInstagram,
@@ -13,7 +6,16 @@ import {
   FaXTwitter,
   FaYoutube,
 } from "react-icons/fa6";
+import {
+  Navigate,
+  Route,
+  Routes,
+  useMatch,
+  useNavigate,
+} from "react-router-dom";
 import { LanguageSwitch } from "./components/ui/languageSwitch";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/services/store";
 
 interface RouteConfig<T = unknown> {
   path: string;
@@ -31,6 +33,7 @@ const routes: RouteConfig[] = Object.values(pages).flatMap(
 
 const LandingRouter = () => {
   const navigation = useNavigate();
+  const AuthState = useSelector((state: RootState) => state.auth);
 
   const menuItems: MenuItem[] = [
     {
@@ -46,7 +49,7 @@ const LandingRouter = () => {
     {
       label: "Onward Connect",
       onClick: () => navigation("/connect"),
-      active: !!useMatch("/connect"),
+      active: !!useMatch("/connect/*"),
     },
     {
       label: "FAQ",
@@ -57,7 +60,7 @@ const LandingRouter = () => {
 
   return (
     <>
-      <Navbar className="z-20 relative">
+      <Navbar className="z-20 relative border-b border-base-100">
         <div className="mx-auto flex lg:w-6xl w-full items-center ">
           <Navbar.MobileToggle items={menuItems} />
           <Navbar.Brand>
@@ -66,13 +69,28 @@ const LandingRouter = () => {
           <Navbar.Navigation>
             <Menu
               horizontal
-              className="bg-transparent gap-5"
+              className="!bg-transparent gap-5 hover:!bg-transparent"
               items={menuItems}
-              activeClass="bg-neutral/20"
+              activeClass="bg-transparent relative before:absolute before:h-1 before:w-1/3 before:bg-primary before:bottom-0 before:left-3 before:rounded-full text-primary"
+              inactiveClass="hover:!bg-transparent relative "
             />
           </Navbar.Navigation>
-          <Navbar.Actions>
+          <Navbar.Actions className="gap-3">
             <LanguageSwitch />
+            {AuthState.authenticated ? (
+              <Avatar
+                status="online"
+                className="uppercase"
+                placeholder
+                size="xs"
+                mask="circle"
+                variant="primary"
+              >
+                {AuthState.session?.user?.username?.[0] ?? ""}
+              </Avatar>
+            ) : (
+              ""
+            )}
           </Navbar.Actions>
         </div>
       </Navbar>

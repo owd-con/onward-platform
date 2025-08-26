@@ -1,10 +1,16 @@
+import { useEffect } from "react";
+
+import ConnectSection from "./section/connect";
 import HeroSection from "./section/hero";
 import HowItWorksSection from "./section/howItWorks";
-import WhyOnwardSection from "./section/whyOnward";
 import TrustedCarrierSection from "./section/trustedCarriers";
-import ConnectSection from "./section/connect";
+import WhyOnwardSection from "./section/whyOnward";
 
 const LandingPage = () => {
+  useEffect(() => {
+    document.title = "Onward – Redefining Logistics in Indonesia";
+  }, []);
+
   return (
     <div>
       <HeroSection />

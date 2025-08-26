@@ -9,3 +9,5 @@ export { default as Vector2 } from "./vector-2.svg?react";
 export { default as Vector3 } from "./vector-3.svg?react";
 export { default as Arrow1 } from "./arrow-1.svg?react";
 export { default as RestApi } from "./api.svg?react";
+export { default as IDFlag } from "./id.svg?react";
+export { default as UKFlag } from "./uk.svg?react";

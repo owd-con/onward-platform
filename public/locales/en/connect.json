@@ -33,5 +33,12 @@
     "title": "Be Part of the Future of Logistics",
     "paragraph": "Connect is still in development, and we’re inviting carriers across Indonesia to shape it together. By joining the waiting list, you’ll be among the first to access the platform, test new features, and help us co-create the future of community-based logistics technology.",
     "cta": "Join the Waiting List"
+  },
+
+  "waitlistSuccess": {
+    "headline": "You're on the list!",
+    "subtext": "Thank you for joining the Onward waitlist.\nWe'll notify you as soon as we’re ready. In the meantime, explore more about our mission and services.",
+    "ctaPrimary": "Back to Home",
+    "ctaSecondary": "Learn More About Onward Connect"
   }
 }

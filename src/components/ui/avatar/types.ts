@@ -7,6 +7,17 @@ export type AvatarProps = {
   size?: "xs" | "sm" | "md" | "lg" | "xl";
   placeholder?: boolean;
   status?: "online" | "offline" | "none";
+  variant?: AvatarVariant;
   className?: string;
   children?: ReactNode;
 };
+
+export type AvatarVariant =
+  | "default"
+  | "primary"
+  | "secondary"
+  | "accent"
+  | "info"
+  | "success"
+  | "warning"
+  | "error";

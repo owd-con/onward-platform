@@ -34,5 +34,12 @@
     "title": "Jadilah Bagian dari Masa Depan Logistik",
     "paragraph": "Connect masih dalam tahap pengembangan, dan kami mengundang carrier di seluruh Indonesia untuk membangunnya bersama. Dengan bergabung ke daftar tunggu, Anda akan menjadi yang pertama mendapatkan akses ke platform, mencoba fitur baru, dan ikut serta membentuk masa depan teknologi logistik berbasis komunitas.",
     "cta": "Gabung ke Daftar Tunggu"
+  },
+  "waitlistSuccess": {
+    "headline": "Kamu sudah terdaftar!",
+    "subtext": "Terima kasih telah bergabung dalam daftar tunggu Onward.\nKami akan segera memberi kabar begitu layanan siap digunakan. Sambil menunggu, kamu bisa pelajari lebih lanjut tentang misi dan layanan kami.",
+    "ctaPrimary": "Kembali ke Beranda",
+    "ctaSecondary": "Pelajari Tentang Onward Connect"
   }
+
 }

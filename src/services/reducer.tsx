@@ -1,4 +1,8 @@
-import { pricingApi } from './pricing/api';
+import { subscribeReducer } from "./subscribe/slice";
+import { subscribeApi } from "./subscribe/api";
+import { authReducer } from "./auth/slice";
+import { authApi } from "./auth/api";
+import { pricingApi } from "./pricing/api";
 import { servicesApi } from "./services/api";
 import { locationApi } from "./location/api";
 import { combineReducers } from "@reduxjs/toolkit";
@@ -10,15 +14,19 @@ import { formReducer } from "./form/slice";
 
 // gabungkan semua API slice reducers
 const apiReducers = {
-[tableApi.reducerPath]: tableApi.reducer,
+  [tableApi.reducerPath]: tableApi.reducer,
   [locationApi.reducerPath]: locationApi.reducer,
   [servicesApi.reducerPath]: servicesApi.reducer,
-  [pricingApi.reducerPath]: pricingApi.reducer
+  [pricingApi.reducerPath]: pricingApi.reducer,
+  [authApi.reducerPath]: authApi.reducer,
+  [subscribeApi.reducerPath]: subscribeApi.reducer,
 };
 
 const sliceReducers = {
   form: formReducer,
   table: tableReducer,
+  auth: authReducer,
+  subscribe: subscribeReducer,
 };
 
 // gabungkan semua reducer

@@ -1,15 +1,27 @@
-import ExploreScreen from "./explore";
-import AboutUsScreen from "./about";
-import ConnectScreen from "./connect";
-import FAQScreen from "./faq";
 import LandingPage from "./home";
 
+import AboutUsScreen from "./about";
+
+import ConnectScreen from "./connect";
+import ConnectRequestScreen from "./connect/request";
+
+import FAQScreen from "./faq";
+
+import ExploreScreen from "./explore";
+import RequestScreen from "./explore/request";
+
+import { withGuard } from "@/utils/guard";
+
+const GuardedRequestScreen = withGuard(RequestScreen, "/login");
+
 const routes = [
-{ path: "/", element: LandingPage },
-{ path: "/faq", element: FAQScreen },
-{ path: "/connect", element: ConnectScreen },
-{ path: "/about-us", element: AboutUsScreen },
-{ path: "/explore", element: ExploreScreen }
+  { path: "/", element: LandingPage },
+  { path: "/faq", element: FAQScreen },
+  { path: "/connect", element: ConnectScreen },
+  { path: "/connect/request", element: ConnectRequestScreen },
+  { path: "/about-us", element: AboutUsScreen },
+  { path: "/explore", element: ExploreScreen },
+  { path: "/explore/request", element: GuardedRequestScreen },
 ];
 
 export default routes;

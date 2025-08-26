@@ -10,6 +10,7 @@ export const Avatar = ({
   status = "none",
   className,
   children,
+  variant = "default",
 }: AvatarProps) => {
   const sizeClass = {
     xs: "w-8 text-xs",
@@ -34,6 +35,17 @@ export const Avatar = ({
     offline: "avatar-offline",
   }[status];
 
+  const variantClass = {
+    default: "bg-neutral text-base-content",
+    primary: "bg-primary text-primary-content",
+    secondary: "bg-secondary",
+    accent: "bg-accent",
+    info: "bg-info",
+    success: "bg-success",
+    warning: "bg-warning",
+    error: "bg-error",
+  }[variant];
+
   return (
     <div
       className={clsx(
@@ -43,13 +55,7 @@ export const Avatar = ({
         className
       )}
     >
-      <div
-        className={clsx(
-          sizeClass,
-          maskClass,
-          placeholder && "bg-neutral text-neutral-content"
-        )}
-      >
+      <div className={clsx(sizeClass, maskClass, variantClass)}>
         {placeholder ? (
           <span>{children ?? "?"}</span>
         ) : (

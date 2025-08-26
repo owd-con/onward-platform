@@ -12,7 +12,7 @@ import ServicesOptions from "../../components/ui/services";
 import VariantOptions from "../../components/ui/variant";
 import { useEffect, useState } from "react";
 
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { usePricing } from "@/services/pricing/hooks";
 import ResultCard from "./section/result";
 import type { Area, Pricing, ShippingType, ShippingVariant } from "../../types";
@@ -20,6 +20,7 @@ import { DualHandleSlider } from "../../components/ui/input-slider";
 
 const ExploreScreen = () => {
   const location = useLocation();
+  const navigate = useNavigate();
 
   const [openOrigin, setOpenOrigin] = useState<boolean>(false);
   const [origin, setOrigin] = useState<Area | null>(null);
@@ -30,6 +31,8 @@ const ExploreScreen = () => {
   const [variant, setVariant] = useState<ShippingVariant | null>(null);
 
   const [selected, setSelected] = useState<string>("recommended");
+  const [priceRange, setPriceRange] = useState<number[]>([2000, 4000]);
+  const [trRange, setTrRange] = useState<number[]>([0, 0]);
 
   const { getPricing, getPricingResult } = usePricing();
 
@@ -123,7 +126,7 @@ const ExploreScreen = () => {
           </div>
         </div>
         <div className="flex w-full gap-5">
-          <aside className="bg-base-100 min-w-1/4 p-4 rounded-sm shadow-md h-fit">
+          <aside className="bg-base-100 w-full max-w-1/4 p-4 rounded-sm shadow-md h-fit">
             <div className="flex place-items-center place-content-between mb-3">
               <div className="font-bold text-sm leading-5">Filter</div>
               <Button size="xs" styleType="ghost">
@@ -168,10 +171,32 @@ const ExploreScreen = () => {
             </div>
             <Divider />
 
-            <div>
+            <div className="gap-2 flex flex-col">
               <div className="font-bold text-sm leading-5">Price</div>
-              <DualHandleSlider />
+              <DualHandleSlider
+                minValue={2000}
+                maxValue={8000}
+                step={1}
+                value={priceRange}
+                onChange={(v) => setPriceRange(v)}
+              />
             </div>
+            <Divider />
+
+            <div className="gap-2 flex flex-col">
+              <div className="font-bold text-sm leading-5">Transit time</div>
+              <DualHandleSlider
+                minValue={0}
+                maxValue={31}
+                step={1}
+                value={trRange}
+                onChange={(v) => setTrRange(v)}
+                suffix={
+                  <div className="text-xs text-base-content/60">days</div>
+                }
+              />
+            </div>
+            <Divider />
           </aside>
           <main className="w-full flex gap-2 flex-col">
             <div className="bg-base-100 w-full p-2 rounded-sm shadow-md flex place-items-center place-content-end gap-2 pe-4">
@@ -233,7 +258,12 @@ const ExploreScreen = () => {
                     </div>
                   </div>
                 </div>
-                <Button size="sm" variant="primary" styleType="outline">
+                <Button
+                  size="sm"
+                  variant="primary"
+                  styleType="outline"
+                  onClick={() => navigate("/explore/request")}
+                >
                   Quick request <IconChevronRight />
                 </Button>
               </div>

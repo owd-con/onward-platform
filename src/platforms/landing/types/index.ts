@@ -113,3 +113,14 @@ export interface Route {
   pricing_id?: string;
   area?: Area | null;
 }
+
+export interface User {
+  id?: string;
+  username?: string;
+  email?: string;
+  first_name?: string;
+  last_name?: string;
+  full_name?: string;
+  usergroup_name?: string;
+  permissions?: string[];
+}

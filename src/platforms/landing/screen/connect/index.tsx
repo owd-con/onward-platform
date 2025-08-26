@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 import HeroSection from "./section/hero";
 import JoinSection from "./section/join";
 import KeyFeatureSection from "./section/keyFeatures";
@@ -6,6 +8,10 @@ import WhatIsSection from "./section/whatIs";
 import WhyOpenSection from "./section/whyOpen";
 
 const ConnectScreen = () => {
+  useEffect(() => {
+    document.title = "Onward Connect – Free Smart Logistics Platform";
+  }, []);
+
   return (
     <div>
       <HeroSection />

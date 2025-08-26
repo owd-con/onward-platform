@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type {
   Area,
   Pricing,
@@ -34,4 +35,13 @@ export type ResultPricingProps = {
 
 export interface RouteLineProps {
   routes?: Route[];
+}
+
+export interface InputSliderProps {
+  value: number[];
+  onChange: (v: number[]) => void;
+  minValue: number;
+  maxValue: number;
+  step: number;
+  suffix?: ReactNode;
 }

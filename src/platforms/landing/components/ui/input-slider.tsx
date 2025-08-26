@@ -1,45 +1,58 @@
 import { Input } from "@/components";
-import { useState } from "react";
+import React from "react";
 import { Range } from "react-range";
+import type { InputSliderProps } from "./types";
 
-export const DualHandleSlider = () => {
-  const [values, setValues] = useState([20, 80]);
-
-  const STEP = 1;
-  const MIN = 0;
-  const MAX = 100;
-
+export const DualHandleSlider: React.FC<InputSliderProps> = ({
+  value,
+  onChange,
+  minValue,
+  maxValue,
+  step,
+  suffix,
+}) => {
   return (
     <div className="flex flex-col gap-3">
+      {/* Input number kiri-kanan */}
       <div className="grid grid-cols-2 justify-between gap-2">
         <Input
           className="text-center h-10"
           size="sm"
           type="number"
-          value={values[0]}
+          value={value[0]}
           onChange={(e) => {
-            const val = Math.min(Number(e.target.value), values[1]);
-            setValues([val, values[1]]);
+            const val = Math.min(
+              Math.max(Number(e.target.value), minValue),
+              value[1]
+            );
+            onChange([val, value[1]]);
           }}
+          suffix={suffix}
         />
 
         <Input
           className="text-center h-10"
+          size="sm"
           type="number"
-          value={values[1]}
+          value={value[1]}
           onChange={(e) => {
-            const val = Math.max(Number(e.target.value), values[0]);
-            setValues([values[0], val]);
+            const val = Math.max(
+              Math.min(Number(e.target.value), maxValue),
+              value[0]
+            );
+            onChange([value[0], val]);
           }}
+          suffix={suffix}
         />
       </div>
 
+      {/* Slider */}
       <Range
-        step={STEP}
-        min={MIN}
-        max={MAX}
-        values={values}
-        onChange={(vals) => setValues(vals)}
+        step={step}
+        min={minValue}
+        max={maxValue}
+        values={value}
+        onChange={onChange}
         renderTrack={({ props, children }) => (
           <div
             {...props}
@@ -48,24 +61,24 @@ export const DualHandleSlider = () => {
             <div
               className="absolute h-1 bg-base-content rounded-lg"
               style={{
-                left: `${((values[0] - MIN) / (MAX - MIN)) * 100}%`,
-                width: `${((values[1] - values[0]) / (MAX - MIN)) * 100}%`,
+                left: `${
+                  ((value[0] - minValue) / (maxValue - minValue)) * 100
+                }%`,
+                width: `${
+                  ((value[1] - value[0]) / (maxValue - minValue)) * 100
+                }%`,
               }}
             />
             {children}
           </div>
         )}
-        renderThumb={({ index, props }) => (
+        renderThumb={({ props }) => (
           <div
             {...props}
             className="h-4 w-4 border-2 bg-base-100 rounded-full shadow"
           />
         )}
       />
-
-      <div className="text-center text-sm">
-        Range: {values[0]} - {values[1]}
-      </div>
     </div>
   );
 };
