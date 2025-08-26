@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 export type TooltipPosition = "top" | "bottom" | "left" | "right";
 export type TooltipSize = "xs" | "sm" | "md" | "lg";
 export type TooltipVariant =
+  | "default"
   | "neutral"
   | "primary"
   | "secondary"
@@ -14,7 +15,7 @@ export type TooltipVariant =
 
 export interface TooltipProps {
   children: ReactNode;
-  label: string;
+  label: ReactNode;
   position?: TooltipPosition;
   size?: TooltipSize;
   variant?: TooltipVariant;

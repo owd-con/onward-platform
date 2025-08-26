@@ -1,3 +1,4 @@
+import { pricingApi } from './pricing/api';
 import { servicesApi } from "./services/api";
 import { locationApi } from "./location/api";
 
@@ -18,10 +19,11 @@ const persistConfig = {
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 const apiMiddleware: Middleware[] = [
-  tableApi.middleware,
+tableApi.middleware,
   locationApi.middleware,
   servicesApi.middleware,
-];
+  pricingApi.middleware
+]
 
 const store = configureStore({
   reducer: persistedReducer,

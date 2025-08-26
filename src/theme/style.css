@@ -22,7 +22,7 @@
   --color-base-200: oklch(96% 0.007 247.896);
   --color-base-300: oklch(92% 0.006 264.531);
   --color-base-300-shadow: oklch(92% 0.006 264.531);
-  --color-base-content: oklch(43% 0 0);
+  --color-base-content: oklch(0% 0 0);
   --color-primary: oklch(0.596 0.1274 163.23);
   --color-primary-content: oklch(100% 0 0);
   --color-primary-shadow: oklch(0.596 0.1274 163.23/.15);

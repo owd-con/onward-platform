@@ -54,7 +54,7 @@ const TableTool: React.FC<TableToolProps> = ({
           onClick={onDownload}
           size="sm"
           variant="accent"
-          className="text-white"
+          className="text-base-100"
         >
           <IoCloudDownload />
         </Button>

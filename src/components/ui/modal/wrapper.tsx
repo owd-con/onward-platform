@@ -62,7 +62,7 @@ const Wrapper = ({
         ref={ref}
         onAnimationEnd={handleAnimationEnd}
         className={clsx(
-          `relative bg-white p-6 rounded-xl shadow-xl max-w-lg w-full`,
+          `relative bg-base-100 p-6 rounded-xl shadow-xl max-w-lg w-full`,
           animationClass,
           className
         )}

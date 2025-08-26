@@ -5,7 +5,7 @@ const KeyFeatureSection = () => {
 
   return (
     <div className="grid-background min-h-screen lg:min-h-[500px]">
-      <div className="bg-gradient-to-b from-primary/15 via-white/70 to-primary/15 py-20">
+      <div className="bg-gradient-to-b from-primary/15 via-base-100/70 to-primary/15 py-20">
         <div className="mx-auto w-full lg:w-6xl h-full grid grid-cols-1 lg:grid-cols-2 items-center gap-10 px-2 lg:px-0">
           <div className="flex items-center content-center">
             <img src="/images/card-12.png" />

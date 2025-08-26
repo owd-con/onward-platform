@@ -11,7 +11,7 @@ const TrustedCarrierSection = () => {
   }) as string[];
 
   return (
-    <div className="py-20 min-h-screen bg-base-100 bg-gradient-to-b from-white to-primary/10">
+    <div className="py-20 min-h-screen bg-base-100 bg-gradient-to-b from-base-100 to-primary/10">
       <div className="space-y-5 mx-auto w-full lg:w-6xl h-full flex flex-col place-items-center place-content-center">
         <div className="text-3xl lg:text-5xl font-bold text-center">
           {t("trustedCarriers.tagline")}
@@ -53,7 +53,7 @@ const TrustedCarrierSection = () => {
                 className="h-[306px] rounded-none"
               />
 
-              <div className="absolute top-5 left-5 bg-white/10 backdrop-blur-3xl px-4 py-2 rounded-full text-white">
+              <div className="absolute top-5 left-5 bg-base-100/10 backdrop-blur-3xl px-4 py-2 rounded-full text-base-100">
                 For Shipper
               </div>
               <Card.Body>

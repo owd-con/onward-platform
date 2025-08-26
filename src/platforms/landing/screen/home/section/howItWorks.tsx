@@ -13,7 +13,7 @@ const HowItWorksSection = () => {
   }[];
 
   return (
-    <div className="py-10 min-h-screen lg:min-h-[700px] flex place-items-center place-content-center bg-gradient-to-b from-primary/10 to-white">
+    <div className="py-10 min-h-screen lg:min-h-[700px] flex place-items-center place-content-center bg-gradient-to-b from-primary/10 to-base-100">
       <div className="space-y-5 mx-auto w-full lg:w-5xl h-full flex flex-col place-items-center place-content-center">
         <div className="text-3xl lg:text-5xl font-bold text-center">
           {t("howItWorks.tagline")}
@@ -33,9 +33,9 @@ const HowItWorksSection = () => {
                 className={clsx(
                   "w-full rounded-none relative",
                   isFirst &&
-                    "before:-bottom-24 before:w-24 before:h-24 before:border-t before:border-r before:border-base-200 before:-left-24 before:absolute before:bg-gradient-to-bl before:from-primary/10 before:to-white",
+                    "before:-bottom-24 before:w-24 before:h-24 before:border-t before:border-r before:border-base-200 before:-left-24 before:absolute before:bg-gradient-to-bl before:from-primary/10 before:to-base-100",
                   isLast &&
-                    "before:-bottom-24 before:hidden before:lg:block before:absolute before:w-24 before:h-24 before:border-t before:border-l before:border-base-200 before:-right-24 before:bg-gradient-to-br before:from-primary/10 before:to-white"
+                    "before:-bottom-24 before:hidden before:lg:block before:absolute before:w-24 before:h-24 before:border-t before:border-l before:border-base-200 before:-right-24 before:bg-gradient-to-br before:from-primary/10 before:to-base-100"
                 )}
               >
                 <Card.Body>

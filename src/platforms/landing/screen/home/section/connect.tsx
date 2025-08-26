@@ -13,10 +13,10 @@ const ConnectSection = () => {
   return (
     <div className="grid-background-footer min-h-screen bg-secondary flex place-items-center place-content-center py-20">
       <div className="space-y-5 mx-auto w-full lg:w-6xl h-full flex flex-col place-items-center place-content-center">
-        <div className="text-3xl lg:text-5xl text-white font-bold text-center">
+        <div className="text-3xl lg:text-5xl text-base-100 font-bold text-center">
           {t("connect.headline")}
         </div>
-        <div className="text-base lg:text-lg font-normal w-xs lg:w-3xl mx-auto text-center text-white mb-10">
+        <div className="text-base lg:text-lg font-normal w-xs lg:w-3xl mx-auto text-center text-base-100 mb-10">
           {t("connect.paragraph")}
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
@@ -42,7 +42,7 @@ const ConnectSection = () => {
                 key={i}
                 className={clsx(
                   "w-full rounded-2xl overflow-hidden border-base-200 border-[0.5px] relative",
-                  i === 2 && "bg-gradient-to-b from-primary/10 to-white"
+                  i === 2 && "bg-gradient-to-b from-primary/10 to-base-100"
                 )}
               >
                 {i === 0 ? (

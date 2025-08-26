@@ -91,7 +91,7 @@ const LandingRouter = () => {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
-      <Footer className="bg-secondary min-h-80 text-white flex flex-col place-items-center place-content-center pb-10 lg:pb-0">
+      <Footer className="bg-secondary min-h-80 text-base-100 flex flex-col place-items-center place-content-center pb-10 lg:pb-0">
         <div className="flex flex-col lg:flex-row lg:place-items-center place-content-between w-full lg:w-6xl border-b border-base-100/10 pb-5 lg:pb-10 space-y-5 ">
           <div className="px-3 lg:px-0">
             <img src="/images/logotype-white.png" />

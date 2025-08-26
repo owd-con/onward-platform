@@ -18,10 +18,10 @@ const HeroSection = () => {
 
   return (
     <div className="h-screen min-h-screen lg:h-[calc(100vh-65px)] ">
-      <div className="bg-gradient-to-b from-white/20 to-primary/15 h-full ">
+      <div className="bg-gradient-to-b from-base-100/20 to-primary/15 h-full ">
         <div className="space-y-5 mx-auto w-full lg:w-4xl h-full flex flex-col place-items-center place-content-center">
-          <div className="bg-white px-3 py-1 rounded-full shadow">
-            <div className="flex gap-2 font-semibold text-transparent bg-clip-text bg-gradient-to-b from-white to-primary place-items-center text-sm">
+          <div className="bg-base-100 px-3 py-1 rounded-full shadow">
+            <div className="flex gap-2 font-semibold text-transparent bg-clip-text bg-gradient-to-b from-base-100 to-primary place-items-center text-sm">
               ONWARD CONNECT
             </div>
           </div>

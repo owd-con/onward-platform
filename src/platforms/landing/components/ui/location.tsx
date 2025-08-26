@@ -1,7 +1,8 @@
 import { Dropdown, Input } from "@/components";
 import { useLocation } from "@/services/location/hooks";
 import React, { useEffect, useState } from "react";
-import type { Location, LocationOptionsProps } from "./types";
+import type { LocationOptionsProps } from "./types";
+import type { Area } from "../../types";
 
 const LocationOptions: React.FC<LocationOptionsProps> = ({
   open,
@@ -13,7 +14,7 @@ const LocationOptions: React.FC<LocationOptionsProps> = ({
 }) => {
   const { getLocationAreaFind, getLocationAreaFindResult } = useLocation();
 
-  const [data, setData] = useState<Location[]>([]);
+  const [data, setData] = useState<Area[]>([]);
   const [query, setQuery] = useState<string>("");
 
   useEffect(() => {
@@ -48,7 +49,7 @@ const LocationOptions: React.FC<LocationOptionsProps> = ({
       open={open}
       contentClassName="px-0"
     >
-      {data?.map((d: Location, i: number) => (
+      {data?.map((d: Area, i: number) => (
         <div
           key={i}
           className="px-2 py-1 border-b border-base-200 hover:bg-base-200 cursor-pointer"
@@ -61,7 +62,7 @@ const LocationOptions: React.FC<LocationOptionsProps> = ({
           <div className="text-xs font-semibold tracking-wide">
             {d?.name}, {d?.administrative_area?.province}
           </div>
-          <div className="text-xs text-base-300 font-thin">
+          <div className="text-xs text-base-content font-thin">
             {d?.administrative_area?.country}
           </div>
         </div>

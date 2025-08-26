@@ -10,7 +10,7 @@ const JoinSection = () => {
         <div className="text-3xl lg:text-5xl font-bold text-base-100 mb-10">
           {t("join.title")}
         </div>
-        <div className="text-base lg:text-lg font-normal w-xs lg:w-3xl mx-auto text-center text-white mb-10">
+        <div className="text-base lg:text-lg font-normal w-xs lg:w-3xl mx-auto text-center text-base-100 mb-10">
           {t("join.paragraph")}
         </div>
 

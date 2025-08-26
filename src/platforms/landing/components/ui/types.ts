@@ -1,0 +1,37 @@
+import type {
+  Area,
+  Pricing,
+  Route,
+  ShippingType,
+  ShippingVariant,
+} from "../../types";
+
+export type LocationOptionsProps = {
+  open: boolean;
+  setOpen?: (open: boolean) => void;
+  value?: Area | null;
+  onChange: (location: Area | null) => void;
+  placeholder?: string;
+  suffix?: React.ReactNode;
+};
+
+export type ServicesOptionsProps = {
+  value?: ShippingType | null;
+  onChange: (service: ShippingType | null) => void;
+  onClear?: () => void;
+};
+
+export type VariantOptionsProps = {
+  data: ShippingVariant[];
+  value?: ShippingVariant | null;
+  onChange: (variant: ShippingVariant | null) => void;
+  onClear?: () => void;
+};
+
+export type ResultPricingProps = {
+  data?: Pricing;
+};
+
+export interface RouteLineProps {
+  routes?: Route[];
+}

@@ -371,7 +371,7 @@ export const DatePicker = ({
                 setShow(false);
               }}
               variant="error"
-              className="text-white"
+              className="text-base-100"
             >
               Clear
             </Button>

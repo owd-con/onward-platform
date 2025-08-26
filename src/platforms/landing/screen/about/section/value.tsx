@@ -27,10 +27,10 @@ const ValueSection = () => {
     <div className="grid-background-footer min-h-screen lg:min-h-[800px] bg-secondary py-20 px-2 lg:px-0">
       <div className="space-y-20 mx-auto w-full lg:w-6xl h-full flex flex-col place-content-center">
         <div className="space-y-5">
-          <div className="text-white text-sm font-semibold text-start uppercase">
+          <div className="text-base-100 text-sm font-semibold text-start uppercase">
             {t("values.title")}
           </div>
-          <div className="text-3xl lg:text-5xl font-bold w-full lg:w-2xl text-start text-white mb-10">
+          <div className="text-3xl lg:text-5xl font-bold w-full lg:w-2xl text-start text-base-100 mb-10">
             {t("values.headline")}
           </div>
         </div>
@@ -54,7 +54,7 @@ const ValueSection = () => {
                 </div>
               </div>
 
-              <div className="absolute top-0 right-0 w-14 h-14 rounded-full bg-white shadow flex items-center justify-center group-hover:bg-primary group-hover:text-base-100">
+              <div className="absolute top-0 right-0 w-14 h-14 rounded-full bg-base-100 shadow flex items-center justify-center group-hover:bg-primary group-hover:text-base-100">
                 <IconArrowTopRight className="h-8 w-8" />
               </div>
             </div>

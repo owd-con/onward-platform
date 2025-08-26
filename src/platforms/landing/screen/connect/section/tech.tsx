@@ -13,7 +13,7 @@ const TechSection = () => {
 
   return (
     <div className="grid-background min-h-screen lg:min-h-[500px]">
-      <div className="bg-gradient-to-b from-primary/15 to-white/15 py-20">
+      <div className="bg-gradient-to-b from-primary/15 to-base-100/15 py-20">
         <div className="mx-auto w-full lg:w-6xl h-full gap-10">
           <div className="space-y-5 w-full lg:w-3xl mx-auto">
             <div className="text-primary text-sm font-semibold text-center uppercase">

@@ -23,7 +23,7 @@ const StorySection = () => {
         </div>
       </div>
 
-      <div className="relative flex mx-auto bg-white w-full lg:w-4xl border border-base-200 rounded-3xl shadow p-5 lg:p-10 lg:pt-20 pt-10 place-content-center lg:gap-10 mt-30 lg:mt-0">
+      <div className="relative flex mx-auto bg-base-100 w-full lg:w-4xl border border-base-200 rounded-3xl shadow p-5 lg:p-10 lg:pt-20 pt-10 place-content-center lg:gap-10 mt-30 lg:mt-0">
         <div className="bg-primary absolute -top-1/5  left-1/2 -translate-x-1/2 w-full lg:max-w-xl p-5 rounded-3xl grid grid-cols-4 place-items-center place-content-center">
           <div className="text-base-100 leading-6 font-bold capitalize text-center flex place-items-center place-content-center flex-col">
             <IconShield className="lg:h-14 lg:w-14 h-7 w-7" />
