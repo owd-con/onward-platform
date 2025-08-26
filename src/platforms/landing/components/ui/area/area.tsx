@@ -62,12 +62,15 @@ const AreaOptions: React.FC<AreaOptionsProps> = ({
     [data, hoveredId, value]
   );
 
+  const loading =
+    getLocationAreaFindResult.isLoading || getLocationAreaFindResult.isFetching;
+
   let inputSuffix: React.ReactNode = null; // keep original suffix if you want
-  if (getLocationAreaFindResult.isLoading) {
+  if (loading) {
     inputSuffix = (
       <LuLoaderCircle className='h-4 w-4 animate-spin text-base-300' />
     );
-  } else if ((value || query) && !getLocationAreaFindResult.isLoading) {
+  } else if ((value || query) && !loading) {
     inputSuffix = (
       <button
         type='button'
@@ -101,6 +104,11 @@ const AreaOptions: React.FC<AreaOptionsProps> = ({
       className='!cursor-pointer w-full'
       contentClassName='px-0 z-50 relative'
     >
+      {!loading && data.length === 0 && (
+        <div className='px-3 py-4 text-sm text-base-content/50 text-center'>
+          No locations found. Try another search.
+        </div>
+      )}
       {data.length > 0 && (
         <div className='grid grid-cols-2 sm:grid-cols-[1fr_300px]'>
           <div className='w-100'>
