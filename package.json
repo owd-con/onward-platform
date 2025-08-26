@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build --mode sandbox",
     "lint": "eslint .",
     "preview": "vite preview",
     "generate:page": "node scripts/generate-page.cjs",
