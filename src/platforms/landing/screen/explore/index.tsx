@@ -1,6 +1,13 @@
-import { IconDot, IconLocation, IconSearch, IconSyncAll } from "@/assets/icons";
+import {
+  IconChevronRight,
+  IconDot,
+  IconLocation,
+  IconSearch,
+  IconSyncAll,
+  IconTelegramAlt,
+} from "@/assets/icons";
 import LocationOptions from "../../components/ui/location";
-import { Button, Divider, Dropdown } from "@/components";
+import { Button, Checkbox, Divider, Dropdown } from "@/components";
 import ServicesOptions from "../../components/ui/services";
 import VariantOptions from "../../components/ui/variant";
 import { useEffect, useState } from "react";
@@ -9,6 +16,7 @@ import { useLocation } from "react-router-dom";
 import { usePricing } from "@/services/pricing/hooks";
 import ResultCard from "./section/result";
 import type { Area, Pricing, ShippingType, ShippingVariant } from "../../types";
+import { DualHandleSlider } from "../../components/ui/input-slider";
 
 const ExploreScreen = () => {
   const location = useLocation();
@@ -108,26 +116,61 @@ const ExploreScreen = () => {
               variant="primary"
               className="shadow-lg"
               shape="block"
-              // onClick={() => {
-              //   navigation(
-              //     makeUrl("/explore", {
-              //       origin_id: origin?.id ?? null,
-              //       destination_id: destination?.id ?? null,
-              //       service_id: service?.id ?? null,
-              //       variant_id: variant?.id ?? null,
-              //     })
-              //   );
-              // }}
+              onClick={() => handleGetPricing()}
             >
               <IconSearch className="h-6 w-6" />
             </Button>
           </div>
         </div>
         <div className="flex w-full gap-5">
-          <aside className="bg-base-100 min-w-1/4 p-4 rounded-sm shadow-md">
-            <div className="flex place-items-center place-content-between">
-              <div>Filter</div>
-              <div>Clear</div>
+          <aside className="bg-base-100 min-w-1/4 p-4 rounded-sm shadow-md h-fit">
+            <div className="flex place-items-center place-content-between mb-3">
+              <div className="font-bold text-sm leading-5">Filter</div>
+              <Button size="xs" styleType="ghost">
+                Clear
+              </Button>
+            </div>
+
+            <div className="gap-2 flex flex-col">
+              <div className="font-bold text-sm leading-5">
+                Included services
+              </div>
+              <Checkbox
+                size="sm"
+                label="Place of loading"
+                labelClassName="text-sm leading-5"
+                labelPosition="right"
+              />
+              <Checkbox
+                size="sm"
+                label="Place of origin"
+                labelClassName="text-sm leading-5"
+                labelPosition="right"
+              />
+              <Checkbox
+                size="sm"
+                labelClassName="text-sm leading-5"
+                label="Ocean freight"
+                labelPosition="right"
+              />
+              <Checkbox
+                size="sm"
+                label="Place of destination"
+                labelClassName="text-sm leading-5"
+                labelPosition="right"
+              />
+              <Checkbox
+                size="sm"
+                label="Place of discharge"
+                labelClassName="text-sm leading-5"
+                labelPosition="right"
+              />
+            </div>
+            <Divider />
+
+            <div>
+              <div className="font-bold text-sm leading-5">Price</div>
+              <DualHandleSlider />
             </div>
           </aside>
           <main className="w-full flex gap-2 flex-col">
@@ -174,6 +217,26 @@ const ExploreScreen = () => {
               {getPricingResult?.data?.data?.map((data: Pricing, i: number) => (
                 <ResultCard data={data} key={i} />
               ))}
+
+              <div className="bg-primary/5 flex place-items-center rounded shadow-md p-4 place-content-between">
+                <div className="flex place-items-center gap-3">
+                  <div>
+                    <IconTelegramAlt className="text-primary" />
+                  </div>
+                  <div>
+                    <div className="text-lg text-primary leading-7 font-semibold">
+                      Need more options ?
+                    </div>
+                    <div className="text-xs leading-3">
+                      Fill up the short form so that our team can contact you
+                      and provide an individual offer.
+                    </div>
+                  </div>
+                </div>
+                <Button size="sm" variant="primary" styleType="outline">
+                  Quick request <IconChevronRight />
+                </Button>
+              </div>
             </div>
           </main>
         </div>

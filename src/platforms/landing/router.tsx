@@ -6,7 +6,6 @@ import {
   useNavigate,
   useMatch,
 } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import {
   FaFacebook,
   FaInstagram,
@@ -14,6 +13,7 @@ import {
   FaXTwitter,
   FaYoutube,
 } from "react-icons/fa6";
+import { LanguageSwitch } from "./components/ui/languageSwitch";
 
 interface RouteConfig<T = unknown> {
   path: string;
@@ -31,7 +31,6 @@ const routes: RouteConfig[] = Object.values(pages).flatMap(
 
 const LandingRouter = () => {
   const navigation = useNavigate();
-  const { i18n } = useTranslation();
 
   const menuItems: MenuItem[] = [
     {
@@ -73,14 +72,7 @@ const LandingRouter = () => {
             />
           </Navbar.Navigation>
           <Navbar.Actions>
-            <select
-              value={i18n.language}
-              onChange={(e) => i18n.changeLanguage(e.target.value)}
-              className="border rounded px-2 py-1"
-            >
-              <option value="id">🇮🇩 Indonesia</option>
-              <option value="en">🇺🇸 English</option>
-            </select>
+            <LanguageSwitch />
           </Navbar.Actions>
         </div>
       </Navbar>

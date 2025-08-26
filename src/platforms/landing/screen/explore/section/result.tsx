@@ -1,6 +1,11 @@
 import React from "react";
 
-import { IconPlane, IconShipFill, IconShippingFast } from "@/assets/icons";
+import {
+  IconChevronRight,
+  IconPlane,
+  IconShipFill,
+  IconShippingFast,
+} from "@/assets/icons";
 import { Badge, Button } from "@/components";
 
 import RouteLine from "@/platforms/landing/components/ui/routeLine";
@@ -23,7 +28,7 @@ const ResultCard: React.FC<ResultPricingProps> = ({ data }) => {
   }[data?.service?.mode ?? "ROAD"];
 
   return (
-    <div className="bg-base-100 p-2 rounded-sm shadow-md">
+    <div className="bg-base-100 p-4 rounded-sm shadow-md">
       <div className="flex place-items-center place-content-between">
         <div className="flex place-items-center gap-3">
           <div
@@ -37,27 +42,39 @@ const ResultCard: React.FC<ResultPricingProps> = ({ data }) => {
           <div className="text-base font-bold">{data?.service?.name}</div>
         </div>
         <div className="flex place-items-center gap-2">
-          <Badge variant="default" appearance="soft" size="sm">
-            {data?.sla}
-          </Badge>
-          <Badge variant="default" appearance="soft" size="sm">
-            {data?.min_weight}
-          </Badge>
-          <Badge variant="default" appearance="soft" size="sm">
-            {data?.unit?.replaceAll("_", " ")}
-          </Badge>
+          {data?.sla && (
+            <Badge appearance="soft" size="sm">
+              {data?.sla}
+            </Badge>
+          )}
+          {data?.min_weight && (
+            <Badge appearance="soft" size="sm">
+              {data?.min_weight}
+            </Badge>
+          )}
+          {data?.unit && (
+            <Badge appearance="soft" size="sm">
+              {data?.unit?.replaceAll("_", " ")}
+            </Badge>
+          )}
         </div>
       </div>
 
-      <div className="flex place-items-end">
+      <div className="flex place-items-end mt-5">
         <div className="flex-1">
           <RouteLine routes={data?.routes ?? undefined} />
         </div>
         <div>
-          <div>{currencyFormat(data?.price)}</div>
+          <div className="text-end text-lg font-bold leading-7 mb-2">
+            {currencyFormat(data?.price, true, "IDR ")}
+          </div>
           <div>
-            <Button variant="primary" size="lg">
-              Pre-book
+            <Button
+              variant="primary"
+              size="lg"
+              className="rounded-xl !text-sm !leading-3.5"
+            >
+              Pre-book <IconChevronRight />
             </Button>
           </div>
         </div>

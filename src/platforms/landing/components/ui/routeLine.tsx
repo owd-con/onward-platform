@@ -1,48 +1,123 @@
 import clsx from "clsx";
 import React from "react";
-import { FaBuilding, FaAnchor, FaPlane } from "react-icons/fa";
 import type { Area, Route } from "../../types";
 import type { RouteLineProps } from "./types";
 import { Tooltip } from "@/components";
+import { IconAirport, IconAnchor, IconBuildingFill } from "@/assets/icons";
 
 // 🔹 warna garis berdasarkan tipe area
 function getLineColor(fromType?: Area["type"], toType?: Area["type"]) {
   if (fromType === "region" && (toType === "airport" || toType === "seaport"))
-    return "bg-green-600";
-  if (fromType === "airport" && toType === "airport") return "bg-blue-600";
-  if (fromType === "seaport" && toType === "seaport") return "bg-red-600";
+    return "bg-primary";
+  if (fromType === "airport" && toType === "airport") return "bg-accent";
+  if (fromType === "seaport" && toType === "seaport") return "bg-info";
   if ((fromType === "airport" || fromType === "seaport") && toType === "region")
-    return "bg-green-600";
-  if (fromType === "region" && toType === "region") return "bg-green-600";
+    return "bg-primary";
+  if (fromType === "region" && toType === "region") return "bg-primary";
   return "bg-transparent";
 }
 
 // 🔹 icon berdasarkan tipe area
 function getIcon(type?: Area["type"]) {
-  if (type === "region") return <FaBuilding />;
-  if (type === "airport") return <FaPlane />;
-  if (type === "seaport") return <FaAnchor />;
+  if (type === "region") return <IconBuildingFill className="h-4 w-4" />;
+  if (type === "airport") return <IconAirport />;
+  if (type === "seaport") return <IconAnchor />;
   return null;
 }
 
-// 🔹 warna titik berdasarkan tipe area
-function getDotColor(type?: Area["type"]) {
-  if (type === "region") return "bg-green-600 border-green-700";
-  if (type === "airport") return "bg-blue-600 border-blue-700";
-  if (type === "seaport") return "bg-red-600 border-red-700";
-  return "bg-gray-400 border-gray-600";
+// 🔹 mapping warna dot
+const DOT_COLORS = {
+  region: { normal: "bg-primary", light: "bg-primary/10 text-primary" },
+  airport: { normal: "bg-accent", light: "bg-accent/10 text-accent" },
+  seaport: { normal: "bg-info", light: "bg-info/10 text-info" },
+  default: { normal: "bg-gray-400", light: "bg-gray-400/10" },
+};
+
+// 🔹 fungsi helper untuk warna dot
+function getDotColor(type?: Area["type"], opacity: string = "") {
+  const key: keyof typeof DOT_COLORS =
+    type === "region" || type === "airport" || type === "seaport"
+      ? type
+      : "default";
+  const colors = DOT_COLORS[key];
+  return opacity ? colors.light : colors.normal;
+}
+
+function getStopTitle(stop: Route, i: number, routes: Route[]) {
+  const isFirst = i === 0;
+  const isLast = i === routes.length - 1;
+  const type = stop.area?.type;
+
+  if (isFirst) {
+    return "Pick up point";
+  }
+
+  if (isLast) {
+    return "Drop point";
+  }
+
+  if (i === 1) {
+    // Titik kedua dari start
+    if (type === "airport") return "Airport of Origin";
+    if (type === "seaport") return "Port of Origin";
+  }
+
+  if (i === routes.length - 2) {
+    // Titik kedua dari akhir
+    if (type === "airport") return "Airport of Discharge";
+    if (type === "seaport") return "Port of Discharge";
+  }
+
+  // Titik tengah
+  if (type === "airport") return "Intermediate Airport";
+  if (type === "seaport") return "Intermediate Port";
+  return "Stop";
 }
 
 // 🔹 render titik
-function renderDot(stop: Route, isEndpoint = false, index = 0) {
+function renderDot(
+  stop: Route,
+  isEndpoint = false,
+  index = 0,
+  routes: Route[]
+) {
   return (
     <Tooltip
+      className="!p-0"
       label={
-        <div className="w-52">
-          <div>place of loading</div>
+        <div className="w-52 !rounded-lg overflow-hidden">
+          <div
+            className={clsx(
+              "flex px-3 py-2 place-items-center gap-2 ",
+              getDotColor(stop.area?.type, "20")
+            )}
+          >
+            <div
+              className={clsx(
+                "h-7 w-7 text-base-100 flex place-items-center place-content-center rounded",
+                getDotColor(stop.area?.type)
+              )}
+            >
+              {getIcon(stop.area?.type)}
+            </div>
+            <div className="text-sm font-semibold">
+              {getStopTitle(stop, index, routes)}
+            </div>
+          </div>
+          <div className="px-3 py-2">
+            <div className="font-semibold text-xs leading-4">
+              {stop?.area?.name}
+            </div>
+            <div className="font-normal text-xs leading-4">
+              {stop?.area?.name === stop?.area?.administrative_area?.regency
+                ? ""
+                : `${stop?.area?.administrative_area?.regency}, `}
+              {stop?.area?.administrative_area?.province}
+            </div>
+          </div>
         </div>
       }
-      position="bottom"
+      position="top"
     >
       <div
         key={index}
@@ -80,17 +155,17 @@ const RouteLine: React.FC<RouteLineProps> = ({ routes = [] }) => {
     // kalau kurang dari 2, cukup render titik tunggal
     return (
       <div className="flex">
-        {routes.map((stop, i) => renderDot(stop, true, i))}
+        {routes.map((stop, i) => renderDot(stop, true, i, routes))}
       </div>
     );
   }
 
   return (
-    <div className="relative flex items-center w-5/6 pb-5">
+    <div className="relative flex items-center w-5/6 pb-2">
       {routes.map((stop, i) => (
         <React.Fragment key={i}>
           {/* Titik */}
-          {renderDot(stop, i === 0 || i === routes.length - 1, i)}
+          {renderDot(stop, i === 0 || i === routes.length - 1, i, routes)}
 
           {/* Garis ke titik berikutnya */}
           {i < routes.length - 1 && (

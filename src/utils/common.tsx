@@ -1,14 +1,15 @@
 export const currencyFormat = (
   value: string | number | null | undefined,
   usingText = true,
+  prefix: string = "Rp",
   nullText = "-"
 ): string => {
-  const prefix = usingText ? "Rp" : "";
+  const p = usingText ? prefix : "";
 
   const num =
     typeof value === "string" ? parseInt(value.replace(/[^\d]/g, "")) : value;
 
   if (isNaN(num as number)) return nullText;
 
-  return `${prefix}${new Intl.NumberFormat("id-ID").format(num as number)}`;
+  return `${p}${new Intl.NumberFormat("id-ID").format(num as number)}`;
 };
