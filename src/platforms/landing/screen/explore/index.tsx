@@ -7,16 +7,22 @@ import {
   IconTelegramAlt,
 } from "@/assets/icons";
 import { Button, Checkbox, Divider, Dropdown } from "@/components";
-import ServicesOptions from "../../components/ui/services";
 import VariantOptions from "../../components/ui/variant";
 import { useEffect, useState } from "react";
 
 import { useLocation, useNavigate } from "react-router-dom";
 import { usePricing } from "@/services/pricing/hooks";
 import ResultCard from "./section/result";
-import type { Area, Pricing, ShippingType, ShippingVariant } from "../../types";
-import { DualHandleSlider } from "../../components/ui/input-slider";
+import type {
+  Area,
+  Pricing,
+  ShippingCategory,
+  ShippingMode,
+  ShippingType,
+  ShippingVariant,
+} from "../../types";
 import { AreaOptions } from "../../components/ui/area";
+import { useServices } from "@/services/services/hooks";
 
 const ExploreScreen = () => {
   const location = useLocation();
@@ -27,12 +33,12 @@ const ExploreScreen = () => {
 
   const [service, setService] = useState<ShippingType | null>(null);
   const [variant, setVariant] = useState<ShippingVariant | null>(null);
+  const [data, setData] = useState<ShippingCategory[] | null>(null);
 
   const [selected, setSelected] = useState<string>("recommended");
-  const [priceRange, setPriceRange] = useState<number[]>([2000, 4000]);
-  const [trRange, setTrRange] = useState<number[]>([0, 0]);
 
   const { getPricing, getPricingResult } = usePricing();
+  const { getServices, getServicesResult } = useServices();
 
   const handleGetPricing = () => {
     const params = {
@@ -45,13 +51,26 @@ const ExploreScreen = () => {
     getPricing(params);
   };
 
+  const reset = () => {
+    setService(null);
+    setVariant(null);
+  };
+
+  useEffect(() => {
+    getServices({});
+  }, []);
+
+  useEffect(() => {
+    if (getServicesResult.isSuccess) {
+      setData(getServicesResult.data?.data);
+    }
+  }, [getServicesResult]);
+
   useEffect(() => {
     const state = location.state;
 
     setOrigin(state?.origin);
     setDestination(state?.destination);
-    setService(state?.service);
-    setVariant(state?.variant);
   }, [location]);
 
   useEffect(() => {
@@ -79,7 +98,7 @@ const ExploreScreen = () => {
               prefix={<IconLocation className="h-5 w-5 text-accent" />}
             />
           </div>
-          <Divider direction="horizontal" className="m-0" />
+          {/* <Divider direction="horizontal" className="m-0" />
           <div className="flex w-full flex-1 place-items-center gap-2">
             <ServicesOptions
               value={service}
@@ -105,7 +124,7 @@ const ExploreScreen = () => {
                 />
               </>
             )}
-          </div>
+          </div> */}
           <div className="flex w-full lg:w-16">
             <Button
               size="lg"
@@ -120,9 +139,9 @@ const ExploreScreen = () => {
         </div>
         <div className="flex w-full gap-5">
           <aside className="bg-base-100 w-full max-w-1/4 p-4 rounded-sm shadow-md h-fit">
-            <div className="flex place-items-center place-content-between mb-3">
+            <div className="flex place-items-center place-content-between mb-3 border-b border-base-300 pb-3">
               <div className="font-bold text-sm leading-5">Filter</div>
-              <Button size="xs" styleType="ghost">
+              <Button size="xs" styleType="ghost" onClick={reset}>
                 Clear
               </Button>
             </div>
@@ -131,65 +150,55 @@ const ExploreScreen = () => {
               <div className="font-bold text-sm leading-5">
                 Included services
               </div>
-              <Checkbox
-                size="sm"
-                label="Place of loading"
-                labelClassName="text-sm leading-5"
-                labelPosition="right"
-              />
-              <Checkbox
-                size="sm"
-                label="Place of origin"
-                labelClassName="text-sm leading-5"
-                labelPosition="right"
-              />
-              <Checkbox
-                size="sm"
-                labelClassName="text-sm leading-5"
-                label="Ocean freight"
-                labelPosition="right"
-              />
-              <Checkbox
-                size="sm"
-                label="Place of destination"
-                labelClassName="text-sm leading-5"
-                labelPosition="right"
-              />
-              <Checkbox
-                size="sm"
-                label="Place of discharge"
-                labelClassName="text-sm leading-5"
-                labelPosition="right"
-              />
+              {data?.map((d: ShippingCategory) =>
+                d?.modes?.map((mode: ShippingMode, id: number) => (
+                  <div key={id} className="mb-3">
+                    <div className="text-xs font-bold tracking-wider leading-5">
+                      {mode?.name}
+                    </div>
+                    <div className="flex flex-col gap-2 ms-2">
+                      {mode?.types?.map((type: ShippingType, ix: number) => {
+                        const isChecked = service?.id === type.id;
+                        return (
+                          <Checkbox
+                            key={ix}
+                            label={type.name}
+                            value={type.id}
+                            size="sm"
+                            variant="primary"
+                            labelPosition="right"
+                            labelClassName="text-sm leading-5"
+                            onChange={() => {
+                              if (isChecked) {
+                                setService(null);
+                              } else {
+                                setService(type);
+                              }
+                            }}
+                            checked={isChecked}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
-            <Divider />
 
-            <div className="gap-2 flex flex-col">
-              <div className="font-bold text-sm leading-5">Price</div>
-              <DualHandleSlider
-                minValue={2000}
-                maxValue={8000}
-                step={1}
-                value={priceRange}
-                onChange={(v) => setPriceRange(v)}
-              />
-            </div>
-            <Divider />
-
-            <div className="gap-2 flex flex-col">
-              <div className="font-bold text-sm leading-5">Transit time</div>
-              <DualHandleSlider
-                minValue={0}
-                maxValue={31}
-                step={1}
-                value={trRange}
-                onChange={(v) => setTrRange(v)}
-                suffix={
-                  <div className="text-xs text-base-content/60">days</div>
-                }
-              />
-            </div>
-            <Divider />
+            {service?.variants && service.variants.length > 0 && (
+              <>
+                <Divider />
+                <div className="font-bold text-sm leading-5 mb-2">Variants</div>
+                <VariantOptions
+                  data={service?.variants}
+                  value={variant}
+                  onChange={setVariant}
+                  onClear={() => {
+                    setVariant(null);
+                  }}
+                />
+              </>
+            )}
           </aside>
           <main className="w-full flex gap-2 flex-col">
             <div className="bg-base-100 w-full p-2 rounded-sm shadow-md flex place-items-center place-content-end gap-2 pe-4">

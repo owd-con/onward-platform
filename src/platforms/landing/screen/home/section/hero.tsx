@@ -11,18 +11,12 @@ import {
   IconTracker,
   IconTruck,
 } from "@/assets/icons";
-import { Button, Divider, RadioButtons } from "@/components";
+import { Button, RadioButtons } from "@/components";
 import { makeUrl } from "@/utils/url";
 
-import ServicesOptions from "../../../components/ui/services";
-import VariantOptions from "../../../components/ui/variant";
 import GridFX from "../component/gridFx";
 
-import type {
-  Area,
-  ShippingType,
-  ShippingVariant,
-} from "@/platforms/landing/types";
+import type { Area } from "@/platforms/landing/types";
 import { AreaOptions } from "@/platforms/landing/components/ui/area";
 
 const HeroSection = () => {
@@ -34,8 +28,8 @@ const HeroSection = () => {
   const [origin, setOrigin] = useState<Area | null>(null);
   const [destination, setDestination] = useState<Area | null>(null);
 
-  const [service, setService] = useState<ShippingType | null>(null);
-  const [variant, setVariant] = useState<ShippingVariant | null>(null);
+  // const [service, setService] = useState<ShippingType | null>(null);
+  // const [variant, setVariant] = useState<ShippingVariant | null>(null);
 
   return (
     <GridFX
@@ -107,7 +101,7 @@ const HeroSection = () => {
                       prefix={<IconLocation className="h-5 w-5 text-accent" />}
                     />
                   </div>
-                  <Divider direction="horizontal" className="m-0" />
+                  {/* <Divider direction="horizontal" className="m-0" />
                   <div className="flex w-full flex-1 place-items-center gap-2">
                     <ServicesOptions
                       value={service}
@@ -126,7 +120,7 @@ const HeroSection = () => {
                         />
                       </>
                     )}
-                  </div>
+                  </div> */}
                   <div className="flex w-full lg:w-16">
                     <Button
                       size="lg"
@@ -138,15 +132,15 @@ const HeroSection = () => {
                           makeUrl("/explore", {
                             origin_id: origin?.id ?? null,
                             destination_id: destination?.id ?? null,
-                            service_id: service?.id ?? null,
-                            variant_id: variant?.id ?? null,
+                            // service_id: service?.id ?? null,
+                            // variant_id: variant?.id ?? null,
                           }),
                           {
                             state: {
                               origin,
                               destination,
-                              service,
-                              variant,
+                              // service,
+                              // variant,
                             },
                           }
                         );
