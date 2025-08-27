@@ -6,8 +6,7 @@ const rawBaseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_API_URL || "https://api-dev.onward.co.id/",
   prepareHeaders: (headers, { getState }) => {
     const state = getState() as RootState;
-    // const token = state?.auth?.session?.access_token;
-    const token = "";
+    const token = state?.auth?.session?.access_token;
 
     headers.set("Accept", "application/json");
     headers.set("Content-Type", "application/json");

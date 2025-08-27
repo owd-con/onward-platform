@@ -1,7 +1,6 @@
 import clsx from "clsx";
-import type { TableProps } from "./types";
 import { Pagination } from "@/components";
-import { Fragment } from "react";
+import type { TableProps } from "./types";
 
 export const Table = <T,>({
   columns,
@@ -15,8 +14,6 @@ export const Table = <T,>({
   sort,
   className,
 }: TableProps<T>) => {
-  const totalPages = Math.ceil(total / pageSize);
-
   return (
     <div className={clsx("w-full overflow-x-auto", className)}>
       <table className="table table-zebra table-pin-rows table-pin-cols min-w-full">
@@ -25,7 +22,7 @@ export const Table = <T,>({
             {columns.map((col, i) => (
               <th
                 key={i}
-                className={clsx("text-sm font-semibold", col.headerClassName)}
+                className={clsx("text-sm font-semibold", col.headerClass)}
                 onClick={() => {
                   if (!col.sortable || !onSort) return;
                   const direction =
@@ -66,8 +63,10 @@ export const Table = <T,>({
             data.map((row, i) => (
               <tr key={i}>
                 {columns.map((col, j) => (
-                  <td key={j} className={clsx("text-sm", col.cellClassName)}>
-                    {col.render ? col.render(row) : `${row[col.accessor]}`}
+                  <td key={j} className={clsx("text-sm", col.class)}>
+                    {col.render
+                      ? col.render(row)
+                      : String(row[col.accessor as keyof T] ?? "")}
                   </td>
                 ))}
               </tr>

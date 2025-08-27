@@ -12,7 +12,7 @@ import {
   setTable,
 } from "./slice";
 
-import type { RootState } from "../reducer";
+import type { RootState } from "../store";
 import type { TableState } from "./const";
 import { useEffect } from "react";
 import TableWrapper from "../../components/ui/table/wrapper";

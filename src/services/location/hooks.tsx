@@ -1,11 +1,6 @@
-import { useDispatch } from "react-redux";
-import { useFormActions } from "../form/hooks";
 import { useLazyGetLocationAreaFindQuery } from "./api";
 
 export const useLocation = () => {
-  const dispatch = useDispatch();
-
-  const { failureWithTimeout } = useFormActions();
   const [triggerGetLocationAreaFind, getLocationAreaFindResult] =
     useLazyGetLocationAreaFindQuery();
 

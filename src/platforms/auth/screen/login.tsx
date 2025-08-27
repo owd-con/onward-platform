@@ -74,7 +74,7 @@ const LoginPage = () => {
           </Button>
         </div>
       </div>
-      <div className="w-2/3 h-full bg-[url('signin.png')] bg-no-repeat bg-center bg-cover rounded-4xl">
+      <div className="w-2/3 h-full bg-[url('/images/signin.png')] bg-no-repeat bg-center bg-cover rounded-4xl">
         <div className="p-12 space-y-5 max-w-xl">
           <h1 className="text-7xl text-white">Trusted by 50+ Shippers</h1>
           <p className="text-white text-lg">

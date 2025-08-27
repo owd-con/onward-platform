@@ -1,23 +1,30 @@
-// types/table.ts
-import React from "react";
+import type { ReactNode } from "react";
 
-export interface TableColumn<T = any> {
-  title: string;
-  field: keyof T | string;
-  alias?: string;
+type SortDirection = "asc" | "desc";
+
+type TableColumn<T> = {
+  label: string;
+  accessor: keyof T;
   sortable?: boolean;
-  width?: number | string;
   headerClass?: string;
   class?: string;
-  format_number?: boolean;
-  component?: (row: T) => React.ReactNode;
-}
+  render?: (row: T) => ReactNode;
+};
 
-export type TableColumns<T = any> = Record<string, TableColumn<T>>;
+type TableSort<T> = {
+  accessor: keyof T;
+  direction: SortDirection;
+};
 
-export interface TableRenderProps<T = any> {
-  name: string;
-  columns: TableColumns<T>;
-  onSorted: (field: string) => void;
-  onRowClick?: (row: T) => void;
-}
+export type TableProps<T> = {
+  columns: TableColumn<T>[];
+  data: T[];
+  total: number;
+  loading: boolean;
+  page: number;
+  pageSize: number;
+  onPageChange: (page: number) => void;
+  onSort?: (accessor: keyof T, direction: SortDirection) => void;
+  sort?: TableSort<T>;
+  className?: string;
+};

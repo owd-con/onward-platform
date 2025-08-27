@@ -17,7 +17,6 @@ const ConnectRequestScreen = () => {
   const [company, setCompany] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
-  const [type, setType] = useState<string>("");
 
   const handleSubmit = () => {
     const payload = {

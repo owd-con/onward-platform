@@ -1,8 +1,15 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 import { useSelector } from "react-redux";
 import { currencyFormat } from "../../../utils/common";
 import type { RootState } from "../../../services/store";
-import type { TableRenderProps } from "./types";
+
+interface TableRenderProps<T> {
+  name: string;
+  columns: Record<string, any>;
+  onSorted: (field: string) => void;
+  onRowClick?: (row: T) => void;
+}
 
 function TableRender<T>({
   name,
