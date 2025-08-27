@@ -8,7 +8,7 @@ function App() {
     <Routes>
       <Route path="/*" element={<LandingRouter />} />
 
-      <Route path="/login/*" element={<AuthRouter />} />
+      <Route path="/auth/*" element={<AuthRouter />} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

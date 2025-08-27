@@ -16,6 +16,8 @@ export const StepItemComponent = ({
   isActive,
   isCompleted,
   isError,
+  activeClassName,
+  className,
 }: StepItemComponentProps) => {
   const isFirst = index === 0;
 
@@ -30,11 +32,19 @@ export const StepItemComponent = ({
   return (
     <li
       data-content={icon ? "" : index + 1}
-      className={clsx("step min-w-24 relative", stateClass, lineFixClass)}
+      className={clsx(
+        "step min-w-24 relative",
+        stateClass,
+        lineFixClass,
+        className,
+        isActive && activeClassName
+      )}
     >
       {icon && <span className="step-icon">{icon}</span>}
       <div className="flex flex-col gap-1 items-start">
-        <span className={isActive ? "font-medium" : "font-thin"}>{label}</span>
+        <span className={clsx(isActive ? "font-medium" : "font-thin")}>
+          {label}
+        </span>
         {description && (
           <span className="text-xs opacity-60">{description}</span>
         )}

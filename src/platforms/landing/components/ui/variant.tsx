@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { IconBox } from "@/assets/icons";
 import { Button, Dropdown, Input } from "@/components";
 import type { VariantOptionsProps } from "./types";
-import type { ShippingVariant } from "../../types";
+import type { ShippingVariant } from "@/services/types";
 
 const VariantOptions: React.FC<VariantOptionsProps> = ({
   data,

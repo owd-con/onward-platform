@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { LuAnchor, LuLandmark, LuMapPin, LuPlane } from "react-icons/lu";
-import type { Area } from "../../../types";
+import type { Area } from "@/services/types";
 
 export function getLatLon(area: Area): { lat: number; lon: number } | null {
   const c: any = area;
@@ -54,19 +55,19 @@ export function getLatLon(area: Area): { lat: number; lon: number } | null {
 export function getAreaIcon(area: Area): React.ReactNode {
   switch (area.type) {
     case "region":
-      return <LuLandmark className='w-5 h-5 text-gray-400' />;
+      return <LuLandmark className="w-5 h-5 text-gray-400" />;
 
     case "seaport":
-      return <LuAnchor className='w-5 h-5 text-gray-400' />;
+      return <LuAnchor className="w-5 h-5 text-gray-400" />;
 
     case "airport":
-      return <LuPlane className='w-5 h-5 text-gray-400' />;
+      return <LuPlane className="w-5 h-5 text-gray-400" />;
 
     case "place":
-      return <LuMapPin className='w-5 h-5 text-gray-400' />;
+      return <LuMapPin className="w-5 h-5 text-gray-400" />;
 
     default:
-      return <LuMapPin className='w-5 h-5 text-gray-400' />;
+      return <LuMapPin className="w-5 h-5 text-gray-400" />;
   }
 }
 

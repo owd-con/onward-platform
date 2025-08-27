@@ -1,3 +1,4 @@
+import { usergroupApi } from "./usergroup/api";
 import { subscribeApi } from "./subscribe/api";
 import { authApi } from "./auth/api";
 import { pricingApi } from "./pricing/api";
@@ -27,6 +28,7 @@ const apiMiddleware: Middleware[] = [
   servicesApi.middleware,
   pricingApi.middleware,
   subscribeApi.middleware,
+  usergroupApi.middleware,
 ];
 
 const store = configureStore({

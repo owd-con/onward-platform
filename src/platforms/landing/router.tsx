@@ -1,4 +1,11 @@
-import { Avatar, Footer, Menu, Navbar, type MenuItem } from "@/components";
+import {
+  Avatar,
+  Dropdown,
+  Footer,
+  Menu,
+  Navbar,
+  type MenuItem,
+} from "@/components";
 import {
   FaFacebook,
   FaInstagram,
@@ -14,8 +21,9 @@ import {
   useNavigate,
 } from "react-router-dom";
 import { LanguageSwitch } from "./components/ui/languageSwitch";
-import { useSelector } from "react-redux";
-import type { RootState } from "@/services/store";
+import { useDispatch, useSelector } from "react-redux";
+import type { AppDispatch, RootState } from "@/services/store";
+import { signout } from "@/services/auth/slice";
 
 interface RouteConfig<T = unknown> {
   path: string;
@@ -32,6 +40,8 @@ const routes: RouteConfig[] = Object.values(pages).flatMap(
 );
 
 const LandingRouter = () => {
+  const dispatch = useDispatch<AppDispatch>();
+
   const navigation = useNavigate();
   const AuthState = useSelector((state: RootState) => state.auth);
 
@@ -78,16 +88,29 @@ const LandingRouter = () => {
           <Navbar.Actions className="gap-3">
             <LanguageSwitch />
             {AuthState.authenticated ? (
-              <Avatar
-                status="online"
-                className="uppercase"
-                placeholder
-                size="xs"
-                mask="circle"
-                variant="primary"
+              <Dropdown
+                position="end"
+                trigger={
+                  <Avatar
+                    status="online"
+                    className="uppercase"
+                    placeholder
+                    size="xs"
+                    mask="circle"
+                    variant="primary"
+                  >
+                    {AuthState.session?.user?.username?.[0] ?? ""}
+                  </Avatar>
+                }
+                contentClassName="min-w-46 !p-0"
               >
-                {AuthState.session?.user?.username?.[0] ?? ""}
-              </Avatar>
+                <div
+                  className="py-3 px-1 hover:bg-base-200 cursor-pointer"
+                  onClick={() => dispatch(signout())}
+                >
+                  Log Out
+                </div>
+              </Dropdown>
             ) : (
               ""
             )}
@@ -101,7 +124,7 @@ const LandingRouter = () => {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
-      <Footer className="bg-secondary min-h-80 text-base-100 flex flex-col place-items-center place-content-center pb-10 lg:pb-0">
+      <Footer className="bg-secondary min-h-80 text-base-100 flex flex-col place-items-center place-content-center py-10 lg:pb-0">
         <div className="flex flex-col lg:flex-row lg:place-items-center place-content-between w-full lg:w-6xl border-b border-base-100/10 pb-5 lg:pb-10 space-y-5 ">
           <div className="px-3 lg:px-0">
             <img src="/images/logotype-white.png" />

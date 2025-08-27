@@ -40,8 +40,15 @@ export const authApi = createApi({
           body: payload
         })
       }),
+   createSignup: builder.mutation({
+        query: (payload) => ({
+          url: '/signup',
+          method: 'POST',
+          body: payload
+        })
+      }),
 }),
 });
 
 // export hooks RTK Query
-export const { useCreateAuthLoginMutation, usePatchAuthSocialMutation, usePatchAuthVerifyMutation, useCreateAuthPasswordLostMutation, useCreateAuthPasswordResetMutation } = authApi;
+export const { useCreateAuthLoginMutation, usePatchAuthSocialMutation, usePatchAuthVerifyMutation, useCreateAuthPasswordLostMutation, useCreateAuthPasswordResetMutation, useCreateSignupMutation } = authApi;

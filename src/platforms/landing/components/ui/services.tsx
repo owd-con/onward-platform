@@ -5,7 +5,11 @@ import { Button, Dropdown, Input } from "@/components";
 
 import { useServices } from "@/services/services/hooks";
 import type { ServicesOptionsProps } from "./types";
-import type { ShippingCategory, ShippingMode, ShippingType } from "../../types";
+import type {
+  ShippingCategory,
+  ShippingMode,
+  ShippingType,
+} from "@/services/types";
 
 const ServicesOptions: React.FC<ServicesOptionsProps> = ({
   value,

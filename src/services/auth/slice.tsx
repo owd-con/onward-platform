@@ -1,5 +1,5 @@
-import type { User } from "@/platforms/landing/types";
 import { createSlice } from "@reduxjs/toolkit";
+import type { User } from "../types";
 
 interface authState {
   authenticated: boolean;

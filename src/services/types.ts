@@ -124,3 +124,22 @@ export interface User {
   usergroup_name?: string;
   permissions?: string[];
 }
+
+export interface Usergroup {
+  id?: string;
+  name?: string;
+  description?: string;
+  permissions?: string[];
+  created_at?: string;
+  created_by?: string;
+  updated_at?: string;
+  updated_by?: string;
+  is_deleted?: boolean;
+}
+
+export type GoogleUser = {
+  social_id: string;
+  email: string;
+  name: string;
+  picture?: string;
+};

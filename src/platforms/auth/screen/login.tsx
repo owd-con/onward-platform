@@ -33,8 +33,8 @@ const LoginPage = () => {
   }, [createAuthLoginResult]);
 
   return (
-    <div className="mx-auto flex lg:w-6xl w-full h-screen my-8">
-      <div className="w-1/3 h-full flex place-content-center flex-col pe-8">
+    <div className="mx-auto flex lg:w-6xl w-full h-screen my-8 px-2">
+      <div className="w-full lg:w-1/3 h-full flex place-content-center flex-col pe-0 lg:pe-8">
         <h3 className="text-4xl font-bold mb-5">Welcome back!</h3>
         <p className="text-lg">
           Ship to over 35 country globally with our trusted Carriers.
@@ -74,7 +74,7 @@ const LoginPage = () => {
           </Button>
         </div>
       </div>
-      <div className="w-2/3 h-full bg-[url('/images/signin.png')] bg-no-repeat bg-center bg-cover rounded-4xl">
+      <div className="w-2/3 hidden lg:block h-full bg-[url('/images/signin.png')] bg-no-repeat bg-center bg-cover rounded-4xl">
         <div className="p-12 space-y-5 max-w-xl">
           <h1 className="text-7xl text-white">Trusted by 50+ Shippers</h1>
           <p className="text-white text-lg">

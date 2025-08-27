@@ -8,6 +8,7 @@ export interface StepsProps {
   vertical?: boolean;
   size?: StepsSize;
   className?: string;
+  activeClassName?: string;
 }
 
 export interface StepItem {
@@ -15,4 +16,6 @@ export interface StepItem {
   description?: string;
   icon?: ReactNode;
   error?: boolean;
+  activeClassName?: string;
+  className?: string;
 }

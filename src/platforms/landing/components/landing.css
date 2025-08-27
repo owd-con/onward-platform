@@ -25,6 +25,13 @@
       55px 55px;
   }
 
+  .card-cut {
+    -webkit-mask: radial-gradient(38px at calc(100% - 30px) 30px, transparent 99%, black 100%);
+    mask: radial-gradient(38px at calc(100% - 30px) 30px, transparent 99%, black 100%);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+  }
+
   .animate {
     transition:
       background-color 0.7s ease,

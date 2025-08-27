@@ -2,7 +2,7 @@ import { Dropdown, Input } from "@/components";
 import { useLocation } from "@/services/location/hooks";
 import React, { useEffect, useState } from "react";
 import type { LocationOptionsProps } from "./types";
-import type { Area } from "../../types";
+import type { Area } from "@/services/types";
 
 const LocationOptions: React.FC<LocationOptionsProps> = ({
   open,

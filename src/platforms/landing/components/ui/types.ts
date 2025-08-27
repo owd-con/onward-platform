@@ -5,7 +5,7 @@ import type {
   Route,
   ShippingType,
   ShippingVariant,
-} from "../../types";
+} from "@/services/types";
 
 export type LocationOptionsProps = {
   open: boolean;

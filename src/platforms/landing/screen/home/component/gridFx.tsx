@@ -185,7 +185,7 @@ const GridFX: React.FC<GridFXProps> = ({
     <div
       ref={wrapRef}
       className={className}
-      style={{ position: "relative", overflow: "hidden", ...style }}
+      style={{ position: "relative", ...style }}
     >
       {/* Canvas sits behind your content */}
       <canvas

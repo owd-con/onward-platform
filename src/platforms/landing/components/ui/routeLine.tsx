@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import React from "react";
-import type { Area, Route } from "../../types";
+import type { Area, Route } from "@/services/types";
 import type { RouteLineProps } from "./types";
 import { Tooltip } from "@/components";
 import { IconAirport, IconAnchor, IconBuildingFill } from "@/assets/icons";

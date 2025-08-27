@@ -1,3 +1,4 @@
+import { usergroupApi } from './usergroup/api';
 import { subscribeReducer } from "./subscribe/slice";
 import { subscribeApi } from "./subscribe/api";
 import { authReducer } from "./auth/slice";
@@ -14,12 +15,13 @@ import { formReducer } from "./form/slice";
 
 // gabungkan semua API slice reducers
 const apiReducers = {
-  [tableApi.reducerPath]: tableApi.reducer,
+[tableApi.reducerPath]: tableApi.reducer,
   [locationApi.reducerPath]: locationApi.reducer,
   [servicesApi.reducerPath]: servicesApi.reducer,
   [pricingApi.reducerPath]: pricingApi.reducer,
   [authApi.reducerPath]: authApi.reducer,
   [subscribeApi.reducerPath]: subscribeApi.reducer,
+  [usergroupApi.reducerPath]: usergroupApi.reducer
 };
 
 const sliceReducers = {

@@ -8,6 +8,7 @@ export const Steps = ({
   vertical,
   size = "md",
   className,
+  activeClassName,
 }: StepsProps) => {
   const sizeClass = {
     xs: "steps-xs",
@@ -28,6 +29,7 @@ export const Steps = ({
       {steps.map((step, index) => (
         <StepItemComponent
           key={index}
+          activeClassName={activeClassName}
           {...step}
           index={index}
           isActive={index === current}

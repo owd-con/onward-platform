@@ -15,24 +15,27 @@ const HeroSection = () => {
           alt=""
           className="absolute inset-0 w-full h-full object-contain !opacity-45"
         />
-        <ArcPath
-          className="absolute inset-0 w-full h-full opacity-50"
-          width={W}
-          height={H}
-          bbox={{ minLon: 94, maxLon: 142, minLat: -12, maxLat: 7 }}
-          arcs={generateArcs()}
-          showShadow={false}
-          ripples={{
-            at: "both", // ripples at origins & destinations
-            waves: 2, // two concentric waves
-            maxRadius: 8, // px
-            durSec: 1.0, // each wave lives 1s
-            gapSec: 0.25, // stagger between waves
-            strokeWidth: 1, // line thickness
-            opacity: 1, // starting alpha
-          }}
-        />
-        <div className="z-50 relative space-y-5 mx-auto w-full lg:w-4xl h-full flex flex-col place-items-center place-content-center">
+        <div className="hidden lg:block">
+          <ArcPath
+            className="inset-0 w-full h-full opacity-50 absolute"
+            width={W}
+            height={H}
+            bbox={{ minLon: 94, maxLon: 142, minLat: -12, maxLat: 7 }}
+            arcs={generateArcs()}
+            showShadow={false}
+            ripples={{
+              at: "both", // ripples at origins & destinations
+              waves: 2, // two concentric waves
+              maxRadius: 8, // px
+              durSec: 1.0, // each wave lives 1s
+              gapSec: 0.25, // stagger between waves
+              strokeWidth: 1, // line thickness
+              opacity: 1, // starting alpha
+            }}
+          />
+        </div>
+
+        <div className="z-10 relative space-y-5 mx-auto w-full lg:w-4xl h-full flex flex-col place-items-center place-content-center">
           <div className="text-3xl lg:text-5xl font-bold text-center">
             {t("hero.headline")}
           </div>

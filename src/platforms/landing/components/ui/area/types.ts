@@ -1,4 +1,4 @@
-import type { Area } from "../../../types";
+import type { Area } from "@/services/types";
 
 export type AreaOptionsProps = {
   value?: Area | null;

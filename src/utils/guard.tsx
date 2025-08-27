@@ -17,7 +17,7 @@ export function withGuard<P extends object>(
       // redirect ke login dengan query param redirect-to
       return (
         <Navigate
-          to={`${redirectTo}?redirect-to=${encodeURIComponent(
+          to={`${redirectTo}?fallback=${encodeURIComponent(
             location.pathname + location.search
           )}`}
           replace

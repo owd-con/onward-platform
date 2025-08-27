@@ -6,6 +6,7 @@ import {
   usePatchAuthVerifyMutation,
   useCreateAuthPasswordLostMutation,
   useCreateAuthPasswordResetMutation,
+  useCreateSignupMutation,
 } from "./api";
 import { signin } from "./slice";
 
@@ -23,43 +24,37 @@ export const useAuth = () => {
     useCreateAuthPasswordLostMutation();
   const [createAuthPasswordResetMutation, createAuthPasswordResetResult] =
     useCreateAuthPasswordResetMutation();
-
+  const [createSignupMutation, createSignupResult] = useCreateSignupMutation();
   const createAuthLogin = async (payload: object) => {
     try {
       const res = await createAuthLoginMutation(payload).unwrap();
-      if (res) {
+      if (res?.success) {
         dispatch(signin(res?.data));
       }
     } catch (err) {
       failureWithTimeout(err);
     }
   };
-  const patchAuthSocial = async ({
-    id,
-    payload,
-  }: {
-    id: string | number;
-    payload: object;
-  }) => {
+
+  const patchAuthSocial = async (payload: object) => {
     try {
-      await patchAuthSocialMutation({ id, payload }).unwrap();
+      const res = await patchAuthSocialMutation(payload).unwrap();
+      if (res?.success) {
+        dispatch(signin(res?.data));
+      }
     } catch (err) {
       failureWithTimeout(err);
     }
   };
-  const patchAuthVerify = async ({
-    id,
-    payload,
-  }: {
-    id: string | number;
-    payload: object;
-  }) => {
+
+  const patchAuthVerify = async (payload: object) => {
     try {
-      await patchAuthVerifyMutation({ id, payload }).unwrap();
+      await patchAuthVerifyMutation(payload).unwrap();
     } catch (err) {
       failureWithTimeout(err);
     }
   };
+
   const createAuthPasswordLost = async (payload: object) => {
     try {
       await createAuthPasswordLostMutation(payload).unwrap();
@@ -67,6 +62,7 @@ export const useAuth = () => {
       failureWithTimeout(err);
     }
   };
+
   const createAuthPasswordReset = async (payload: object) => {
     try {
       await createAuthPasswordResetMutation(payload).unwrap();
@@ -74,6 +70,15 @@ export const useAuth = () => {
       failureWithTimeout(err);
     }
   };
+
+  const createSignup = async (payload: object) => {
+    try {
+      await createSignupMutation(payload).unwrap();
+    } catch (err) {
+      failureWithTimeout(err);
+    }
+  };
+
   return {
     createAuthLogin,
     createAuthLoginResult,
@@ -85,5 +90,7 @@ export const useAuth = () => {
     createAuthPasswordLostResult,
     createAuthPasswordReset,
     createAuthPasswordResetResult,
+    createSignup,
+    createSignupResult,
   };
 };

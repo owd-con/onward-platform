@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+
 import {
   IconChevronRight,
   IconDot,
@@ -6,13 +9,10 @@ import {
   IconSyncAll,
   IconTelegramAlt,
 } from "@/assets/icons";
-import { Button, Checkbox, Divider, Dropdown } from "@/components";
-import VariantOptions from "../../components/ui/variant";
-import { useEffect, useState } from "react";
 
-import { useLocation, useNavigate } from "react-router-dom";
+import { Button, Checkbox, Divider, Dropdown } from "@/components";
 import { usePricing } from "@/services/pricing/hooks";
-import ResultCard from "./section/result";
+import { useServices } from "@/services/services/hooks";
 import type {
   Area,
   Pricing,
@@ -20,9 +20,11 @@ import type {
   ShippingMode,
   ShippingType,
   ShippingVariant,
-} from "../../types";
+} from "@/services/types";
+
+import VariantOptions from "../../components/ui/variant";
 import { AreaOptions } from "../../components/ui/area";
-import { useServices } from "@/services/services/hooks";
+import ResultCard from "./section/result";
 
 const ExploreScreen = () => {
   const location = useLocation();

@@ -12,7 +12,7 @@ import RequestScreen from "./explore/request";
 
 import { withGuard } from "@/utils/guard";
 
-const GuardedRequestScreen = withGuard(RequestScreen, "/login");
+const GuardedRequestScreen = withGuard(RequestScreen, "/auth/unified");
 
 const routes = [
   { path: "/", element: LandingPage },

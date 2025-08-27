@@ -1,7 +1,7 @@
 import { Button, Dropdown, Input, Loading } from "@/components";
 import { useLocation } from "@/services/location/hooks";
 import React, { useEffect, useMemo, useState } from "react";
-import type { Area } from "../../../types";
+import type { Area } from "@/services/types";
 import type { AreaOptionsProps } from "./types";
 
 import { getAreaContextLabel, getAreaIcon, getLatLon } from "./helper";
@@ -107,9 +107,9 @@ const AreaOptions: React.FC<AreaOptionsProps> = ({
       }
       open={open}
       className="!cursor-pointer w-full"
-      contentClassName="px-0 z-50 relative"
+      contentClassName="px-0 !z-50"
     >
-      {!loading && data.length === 0 && (
+      {!loading && data.length === 0 && query !== "" && (
         <div className="px-3 py-4 text-sm text-base-content/50 text-center">
           No locations found. Try another search.
         </div>

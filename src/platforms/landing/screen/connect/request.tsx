@@ -1,10 +1,13 @@
-import { Button, Input } from "@/components";
+import { Button, Divider, Input } from "@/components";
 import type { RootState } from "@/services/store";
 import { useSubscribe } from "@/services/subscribe/hooks";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import SuccessSection from "./section/success";
+import SelectDropdown from "../../components/ui/select-dropdown";
+
+type Type = { label: string; value: string };
 
 const ConnectRequestScreen = () => {
   const { t } = useTranslation("connect");
@@ -17,6 +20,7 @@ const ConnectRequestScreen = () => {
   const [company, setCompany] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
+  const [type, setType] = useState<Type | null>(null);
 
   const handleSubmit = () => {
     const payload = {
@@ -24,7 +28,7 @@ const ConnectRequestScreen = () => {
       company_name: company,
       phone,
       email,
-      type: "cargo",
+      type: type?.value,
     };
 
     createSubscribe(payload);
@@ -43,8 +47,8 @@ const ConnectRequestScreen = () => {
             Create a request so that our team can provide you a tailor-made
             offer.
           </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 mb-2">
+          <Divider />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 mb-4">
             <Input
               label="Full Name"
               placeholder="Write your name"
@@ -52,15 +56,6 @@ const ConnectRequestScreen = () => {
               onChange={(e) => setName(e.target.value)}
               error={FormState?.errors?.name as string | undefined}
             />
-            <Input
-              label="Company"
-              placeholder="Write your company name"
-              value={company}
-              onChange={(e) => setCompany(e.target.value)}
-              error={FormState?.errors?.company_name as string | undefined}
-            />
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 mb-2">
             <Input
               label="Phone"
               placeholder="Enter your phone number"
@@ -76,17 +71,37 @@ const ConnectRequestScreen = () => {
               error={FormState?.errors?.email as string | undefined}
             />
           </div>
-          <Input
-            label="Additional Information"
-            placeholder="Write a message..."
-            type="textarea"
-          />
-
-          <div className="flex gap-5 place-items-center mt-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 mb-2">
+            <Input
+              label="Company"
+              placeholder="Write your company name"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              error={FormState?.errors?.company_name as string | undefined}
+            />
+            <SelectDropdown<Type>
+              label="Company Type"
+              data={[
+                { label: "Cargo", value: "cargo" },
+                { label: "Trucking", value: "tracking" },
+                { label: "Express", value: "express" },
+                { label: "Others", value: "dll" },
+              ]}
+              renderItem={(type) => type.label}
+              value={type}
+              onChange={setType}
+              placeholder="Select your company type"
+              onClear={() => setType(null)}
+              getLabel={(item) => item.label} // input display
+              error={FormState?.errors?.type as string | undefined}
+            />
+          </div>
+          <Divider />
+          <div className="flex flex-col lg:flex-row gap-5 place-items-center ">
             <Button
-              className="rounded-md"
+              className="rounded-md lg:!btn-wide"
               variant="primary"
-              shape="wide"
+              shape="block"
               onClick={handleSubmit}
               isLoading={createSubscribeResult?.isLoading}
             >
