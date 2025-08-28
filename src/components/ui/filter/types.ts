@@ -10,4 +10,6 @@ export interface FilterProps {
   selected?: string;
   onChange?: (value: string) => void;
   className?: string;
+  resetClassName?: string;
+  labelClassName?: string;
 }

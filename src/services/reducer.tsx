@@ -1,4 +1,6 @@
-import { usergroupApi } from './usergroup/api';
+import { servicesCategoryApi } from './services/category/api';
+import { orderRequestApi } from './order/request/api';
+import { usergroupApi } from "./usergroup/api";
 import { subscribeReducer } from "./subscribe/slice";
 import { subscribeApi } from "./subscribe/api";
 import { authReducer } from "./auth/slice";
@@ -21,7 +23,9 @@ const apiReducers = {
   [pricingApi.reducerPath]: pricingApi.reducer,
   [authApi.reducerPath]: authApi.reducer,
   [subscribeApi.reducerPath]: subscribeApi.reducer,
-  [usergroupApi.reducerPath]: usergroupApi.reducer
+  [usergroupApi.reducerPath]: usergroupApi.reducer,
+  [orderRequestApi.reducerPath]: orderRequestApi.reducer,
+  [servicesCategoryApi.reducerPath]: servicesCategoryApi.reducer
 };
 
 const sliceReducers = {

@@ -8,6 +8,8 @@ export const Filter = ({
   onChange,
   showReset = true,
   className,
+  resetClassName,
+  labelClassName,
 }: FilterProps) => {
   return (
     <form className={clsx("filter", className)}>
@@ -15,7 +17,7 @@ export const Filter = ({
         <input
           type="reset"
           value="×"
-          className="btn btn-square"
+          className={clsx("btn btn-square", resetClassName)}
           onClick={() => onChange?.("")}
         />
       )}
@@ -29,7 +31,7 @@ export const Filter = ({
           aria-label={opt.label}
           checked={selected === opt.value}
           onChange={() => onChange?.(opt.value)}
-          className="btn"
+          className={clsx("btn btn-square", labelClassName)}
         />
       ))}
     </form>

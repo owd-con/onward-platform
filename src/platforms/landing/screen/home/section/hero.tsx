@@ -28,9 +28,6 @@ const HeroSection = () => {
   const [origin, setOrigin] = useState<Area | null>(null);
   const [destination, setDestination] = useState<Area | null>(null);
 
-  // const [service, setService] = useState<ShippingType | null>(null);
-  // const [variant, setVariant] = useState<ShippingVariant | null>(null);
-
   return (
     <GridFX
       className="grid-background"
@@ -62,15 +59,13 @@ const HeroSection = () => {
                 <RadioButtons
                   value={select}
                   onChange={(v: string) => setSelected(v)}
+                  activeClassName="bg-accent text-base-100 shadow-md border-accent w-40 flex place-items-center justify-center"
+                  itemClassName="text-accent border-accent/20 w-40 flex place-items-center justify-center"
                   options={[
                     {
                       label: "Book",
                       value: "book",
                       icon: <IconSend className="h-4 w-4" />,
-                      activeClass:
-                        "bg-accent text-base-100 shadow-md border-accent w-40 flex place-items-center justify-center",
-                      inactiveClass:
-                        "text-accent border-accent/20 w-40 flex place-items-center justify-center",
                     },
                   ]}
                 />
@@ -105,6 +100,7 @@ const HeroSection = () => {
                     size="lg"
                     variant="primary"
                     className="shadow-lg"
+                    disabled={!origin || !destination}
                     shape="block"
                     onClick={() => {
                       navigate(

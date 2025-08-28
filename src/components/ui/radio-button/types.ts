@@ -4,8 +4,6 @@ export interface RadioOption {
   label: string;
   value: string;
   icon?: ReactNode;
-  activeClass?: string;
-  inactiveClass?: string;
 }
 
 export interface RadioButtonsProps {
@@ -13,4 +11,6 @@ export interface RadioButtonsProps {
   value?: string;
   onChange?: (value: string) => void;
   className?: string;
+  activeClassName?: string;
+  itemClassName?: string;
 }

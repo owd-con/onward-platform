@@ -17,17 +17,22 @@ const toPascalCase = (str) =>
     .map((s) => s[0].toUpperCase() + s.slice(1))
     .join("");
 
-const serviceName = args[0];
+// ---------------------- Setup service info ----------------------
+const serviceName = args[0]; // bisa nested, misal "admin/user"
 const httpMethod = args[1].toUpperCase();
 const apiPath = args[2];
 const withSlice = args[3] === "with-slice";
+const hasParams = apiPath.includes(":");
+
+// Folder path bisa nested
+const serviceFolder = path.join("src/services", serviceName);
 
 const pascalService = toPascalCase(serviceName);
 const pascalPath = toPascalCase(
   apiPath.replace(/^\/+/g, "").replace(/:([a-zA-Z_]+)/g, "")
 );
+const camelService = pascalService[0].toLowerCase() + pascalService.slice(1);
 
-const serviceFolder = path.join("src/services", serviceName);
 const reducerFile = path.join("src/services/reducer.tsx");
 const storeFile = path.join("src/services/store.tsx");
 
@@ -39,7 +44,7 @@ if (!fs.existsSync(serviceFolder))
 let endpointName = "";
 switch (httpMethod) {
   case "GET":
-    endpointName = `get${pascalPath}`;
+    endpointName = hasParams ? `show${pascalPath}` : `get${pascalPath}`;
     break;
   case "POST":
     endpointName = `create${pascalPath}`;
@@ -57,20 +62,32 @@ switch (httpMethod) {
     console.error("HTTP_METHOD must be one of GET, POST, PUT, PATCH, DELETE");
     process.exit(1);
 }
+
 // ---------------------- Buat/update api.tsx ----------------------
 const apiFile = path.join(serviceFolder, "api.tsx");
 
 function buildEndpointSnippet(endpointName, httpMethod, apiPath) {
-  const hasParams = apiPath.includes(":");
-
   if (httpMethod === "GET") {
-    return `   ${endpointName}: builder.query({
+    if (hasParams) {
+      return `   ${endpointName}: builder.query({
+      query: ({ ${apiPath
+        .match(/:([a-zA-Z_]+)/g)
+        .map((p) => p.slice(1))
+        .join(", ")}, params }) => ({
+          url: \`${apiPath.replace(/:([a-zA-Z_]+)/g, "${$1}")}\`,
+          method: '${httpMethod}',
+          params
+        })
+    }),`;
+    } else {
+      return `   ${endpointName}: builder.query({
       query: (params) => ({
         url: \`${apiPath.replace(/:([a-zA-Z_]+)/g, "${params.$1}")}\`,
         method: 'GET',
         params
       })
     }),`;
+    }
   } else {
     if (hasParams) {
       return `   ${endpointName}: builder.mutation({
@@ -99,33 +116,34 @@ function buildEndpointSnippet(endpointName, httpMethod, apiPath) {
 if (withSlice) {
   const sliceContent = `import { createSlice } from '@reduxjs/toolkit';
 
-interface ${serviceName}State { value: number; }
+interface ${camelService}State { value: number; }
 
-const defineInitialState = (): ${serviceName}State => ({ value: 0 });
+const defineInitialState = (): ${camelService}State => ({ value: 0 });
 
-export const ${serviceName}Slice = createSlice({
-  name: '${serviceName}',
+export const ${camelService}Slice = createSlice({
+  name: '${camelService}',
   initialState: defineInitialState(),
   reducers: {
     setValue: (state, action) => { state.value = action.payload; },
   },
 });
 
-export const { setValue } = ${serviceName}Slice.actions;
-export const ${serviceName}Reducer = ${serviceName}Slice.reducer;
+export const { setValue } = ${camelService}Slice.actions;
+export const ${camelService}Reducer = ${camelService}Slice.reducer;
 `;
 
   fs.writeFileSync(path.join(serviceFolder, "slice.tsx"), sliceContent);
 }
 
+// ---------------------- Generate endpoint snippet ----------------------
 let endpointSnippet = buildEndpointSnippet(endpointName, httpMethod, apiPath);
 
 if (!fs.existsSync(apiFile)) {
   const baseApiTemplate = `import { createApi } from '@reduxjs/toolkit/query/react';
-import { baseQuery } from '../baseQuery';
+import { baseQuery } from '@/services/baseQuery';
 
-export const ${serviceName}Api = createApi({
-  reducerPath: '${serviceName}Api',
+export const ${camelService}Api = createApi({
+  reducerPath: '${camelService}Api',
   baseQuery,
   endpoints: (builder) => ({
 ${endpointSnippet}
@@ -137,22 +155,18 @@ export const { ${
     httpMethod === "GET"
       ? `useLazy${toPascalCase(endpointName)}Query`
       : `use${toPascalCase(endpointName)}Mutation`
-  } } = ${serviceName}Api;
+  } } = ${camelService}Api;
 `;
   fs.writeFileSync(apiFile, baseApiTemplate, "utf8");
 } else {
   let existingApi = fs.readFileSync(apiFile, "utf8");
-
-  // cek endpoint udah ada
   if (!existingApi.includes(`${endpointName}:`)) {
-    // append endpoint baru tepat sebelum "})"
     existingApi = existingApi.replace(
-      /(\}\s*\)\s*,?\s*\n?\s*\}\s*\)\s*;)/, // cari pattern penutup endpoints
+      /(\}\s*\)\s*,?\s*\n?\s*\}\s*\)\s*;)/,
       `${endpointSnippet}\n$1`
     );
   }
 
-  // rebuild export hooks
   const endpointMatches = [
     ...existingApi.matchAll(/^\s*(\w+): builder\.(query|mutation)/gm),
   ];
@@ -167,111 +181,186 @@ export const { ${
   if (existingApi.includes("export const {")) {
     existingApi = existingApi.replace(
       /export const {[\s\S]*} = .*Api;/,
-      `export const { ${hookExports} } = ${serviceName}Api;`
+      `export const { ${hookExports} } = ${camelService}Api;`
     );
   } else {
-    existingApi += `\nexport const { ${hookExports} } = ${serviceName}Api;\n`;
+    existingApi += `\nexport const { ${hookExports} } = ${camelService}Api;\n`;
   }
 
   fs.writeFileSync(apiFile, existingApi, "utf8");
 }
 
-// ---------------------- Buat/update hooks.tsx ----------------------
+// ---------------------- hooks.tsx ----------------------
 const hooksFile = path.join(serviceFolder, "hooks.tsx");
 const hookFnName = `use${pascalService}`;
 
-let allQueryHooks = [];
-let allMutationHooks = [];
+// generate hook function string untuk endpoint baru
+const generateHookFunction = (endpointName, type) => {
+  const fnName = endpointName;
+  if (type === "query") {
+    if (hasParams) {
+      return `
+    const [trigger${toPascalCase(
+      fnName
+    )}, ${fnName}Result] = useLazy${toPascalCase(fnName)}Query();
 
-const apiContent = fs.readFileSync(apiFile, "utf8");
-const matches =
-  apiContent.match(/^\s*(\w+): builder\.(query|mutation)/gm) || [];
+    const ${fnName} = async ({id, params}: {id: string | number; params: object}) => {
+      try {
+        await trigger${toPascalCase(fnName)}({id, params}).unwrap();
+      } catch(err) {
+        if (import.meta.env.DEV) console.error("error:", err);
+      }
+    };
+  `;
+    } else {
+      return `
+    const [trigger${toPascalCase(
+      fnName
+    )}, ${fnName}Result] = useLazy${toPascalCase(fnName)}Query();
 
-matches.forEach((line) => {
-  const name = line.split(":")[0].trim();
-  if (/query$/i.test(line)) allQueryHooks.push(name);
-  else allMutationHooks.push(name);
-});
+    const ${fnName} = async (params: object) => {
+      try {
+        await trigger${toPascalCase(fnName)}(params).unwrap();
+      } catch(err) {
+        if (import.meta.env.DEV) console.error("error:", err);
+      }
+    };
+  `;
+    }
+  } else {
+    return `
+  const [${fnName}Mutation, ${fnName}Result] = use${toPascalCase(
+      fnName
+    )}Mutation();
 
-let hooksTemplate = `import { useDispatch } from "react-redux";
-import { useFormActions } from "../form/hooks";
-import { ${matches
-  .map((m) => {
-    const n = m.split(":")[0].trim();
-    return /query$/i.test(m)
-      ? `useLazy${toPascalCase(n)}Query`
-      : `use${toPascalCase(n)}Mutation`;
-  })
-  .join(", ")} } from "./api";
+  const ${fnName} = async (${
+      hasParams
+        ? "{ id, payload }: { id: string | number; payload: object }"
+        : "payload: object"
+    }) => {
+    try {
+      await ${fnName}Mutation(${
+      hasParams ? "{ id, payload }" : "payload"
+    }).unwrap();
+    } catch(err) {
+      failureWithTimeout(err);
+    }
+  };
+`;
+  }
+};
+
+// ---------------------- inject tanpa overwrite ----------------------
+if (!fs.existsSync(hooksFile)) {
+  // bikin baru kalau belum ada
+  const hookType = httpMethod === "GET" ? "query" : "mutation";
+  const importName =
+    httpMethod === "GET"
+      ? `useLazy${toPascalCase(endpointName)}Query`
+      : `use${toPascalCase(endpointName)}Mutation`;
+
+  const content = `import { useDispatch } from "react-redux";
+import { useFormActions } from "@/services/form/hooks";
+import { ${importName} } from "./api";
 
 export const ${hookFnName} = () => {
   const dispatch = useDispatch();
-
   const { failureWithTimeout } = useFormActions();
+
+  ${generateHookFunction(endpointName, hookType)}
+
+  return { ${endpointName}, ${endpointName}Result };
+};
 `;
+  fs.writeFileSync(hooksFile, content, "utf8");
+} else {
+  // baca hooks lama
+  let hooksCode = fs.readFileSync(hooksFile, "utf8");
 
-allQueryHooks.forEach((q) => {
-  hooksTemplate += `  const [trigger${toPascalCase(
-    q
-  )}, ${q}Result] = useLazy${toPascalCase(q)}Query();\n`;
-});
+  const hookType = httpMethod === "GET" ? "query" : "mutation";
+  const importName =
+    hookType === "query"
+      ? `useLazy${toPascalCase(endpointName)}Query`
+      : `use${toPascalCase(endpointName)}Mutation`;
 
-allMutationHooks.forEach((m) => {
-  hooksTemplate += `  const [${m}Mutation, ${m}Result] = use${toPascalCase(
-    m
-  )}Mutation();\n`;
-});
+  // 1. inject import API jika belum ada
+  const importRegex = /import \{([\s\S]*?)\} from ["']\.\/api["'];/;
+  const matchImport = hooksCode.match(importRegex);
 
-allQueryHooks.forEach((q) => {
-  hooksTemplate += `\n  const ${q} = async (params: object) => {
-    try {
-      await trigger${toPascalCase(q)}(params).unwrap();
-    } catch(err) {
-      if (import.meta.env.DEV) {
-        console.error("error:", err);
-      };
+  if (matchImport) {
+    // ambil list import, trim dan hapus empty
+    let existingImports = matchImport[1]
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (!existingImports.includes(importName)) {
+      existingImports.push(importName);
     }
-  };\n`;
-});
 
-allMutationHooks.forEach((m) => {
-  const isCreate = m.toLowerCase().startsWith("create");
-
-  if (isCreate) {
-    hooksTemplate += `  const ${m} = async (payload: object) => {
-    try { await ${m}Mutation(payload).unwrap(); }
-    catch(err) { failureWithTimeout(err); }
-  };\n`;
+    // rebuild import, selalu tambahkan koma di belakang setiap item
+    const newImportLine = `import {\n  ${existingImports.join(
+      ",\n  "
+    )},\n} from "./api";`;
+    hooksCode = hooksCode.replace(importRegex, newImportLine);
   } else {
-    hooksTemplate += `  const ${m} = async ({ id, payload }: { id: string | number; payload: object }) => {
-    try { await ${m}Mutation({ id, payload }).unwrap(); }
-    catch(err) { failureWithTimeout(err); }
-  };\n`;
+    // kalau belum ada import sama sekali
+    hooksCode = `import {\n  ${importName},\n} from "./api";\n` + hooksCode;
   }
-});
 
-hooksTemplate += "  return {\n";
-allQueryHooks.forEach((q) => (hooksTemplate += `    ${q}, ${q}Result,\n`));
-allMutationHooks.forEach((m) => (hooksTemplate += `    ${m}, ${m}Result,\n`));
-hooksTemplate += "  };\n};\n";
+  // 2. inject hook baru hanya jika belum ada
+  if (!hooksCode.includes(endpointName)) {
+    const injectMarker = "// --- inject new hooks here ---";
+    let insertIndex = hooksCode.indexOf(injectMarker);
+    if (insertIndex === -1) {
+      insertIndex = hooksCode.lastIndexOf("return {");
+    }
+    const hookFn = generateHookFunction(endpointName, hookType);
+    hooksCode =
+      hooksCode.slice(0, insertIndex) + hookFn + hooksCode.slice(insertIndex);
 
-fs.writeFileSync(hooksFile, hooksTemplate, "utf8");
+    // 3. update return statement otomatis
+    const returnRegex = /return\s*{([\s\S]*?)}/m;
+    const returnMatch = hooksCode.match(returnRegex);
+
+    if (returnMatch) {
+      let existingReturn = returnMatch[1].trim();
+
+      // bikin array dari yang sudah ada, hapus koma ekstra
+      let items = existingReturn
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      // tambahkan hook baru jika belum ada
+      if (!items.includes(endpointName)) {
+        items.push(endpointName, `${endpointName}Result`);
+      }
+
+      // rebuild return string tanpa tambah ';', cuma pisahkan koma
+      const newReturn = `return { ${items.join(", ")} }`;
+      hooksCode = hooksCode.replace(returnRegex, newReturn);
+    }
+  }
+
+  fs.writeFileSync(hooksFile, hooksCode, "utf8");
+}
 
 // ---------------------- Inject ke reducer.tsx ----------------------
 if (fs.existsSync(reducerFile)) {
   let reducerCode = fs.readFileSync(reducerFile, "utf8");
 
   // Import api
-  if (!reducerCode.includes(`{ ${serviceName}Api }`)) {
+  if (!reducerCode.includes(`${camelService}Api`)) {
     reducerCode =
-      `import { ${serviceName}Api } from './${serviceName}/api';\n` +
+      `import { ${camelService}Api } from './${serviceName}/api';\n` +
       reducerCode;
   }
 
   // Import slice reducer kalau ada
-  if (withSlice && !reducerCode.includes(`{ ${serviceName}Reducer }`)) {
+  if (withSlice && !reducerCode.includes(`${camelService}Reducer`)) {
     reducerCode =
-      `import { ${serviceName}Reducer } from './${serviceName}/slice';\n` +
+      `import { ${camelService}Reducer } from './${serviceName}/slice';\n` +
       reducerCode;
   }
 
@@ -280,22 +369,16 @@ if (fs.existsSync(reducerFile)) {
     reducerCode = reducerCode.replace(
       /const apiReducers = {([\s\S]*?)}/,
       (match, p1) => {
-        // cek apakah key sudah ada
-        if (new RegExp(`\\[${serviceName}Api\\.reducerPath\\]`).test(p1)) {
-          return match; // udah ada, ga usah ditambah
-        }
-
-        let body = p1.trim();
-        // buang koma ganda dan koma terakhir kalau ada
-        body = body.replace(/,+\s*$/, "");
-
+        if (new RegExp(`\\[${camelService}Api\\.reducerPath\\]`).test(p1))
+          return match;
+        let body = p1.trim().replace(/,+\s*$/, "");
         return `const apiReducers = {${
           body ? `\n${body},\n` : "\n"
-        }  [${serviceName}Api.reducerPath]: ${serviceName}Api.reducer\n}`;
+        }  [${camelService}Api.reducerPath]: ${camelService}Api.reducer\n}`;
       }
     );
   } else {
-    reducerCode += `\nconst apiReducers = { [${serviceName}Api.reducerPath]: ${serviceName}Api.reducer };\n`;
+    reducerCode += `\nconst apiReducers = { [${camelService}Api.reducerPath]: ${camelService}Api.reducer };\n`;
   }
 
   // Tambahkan ke sliceReducers kalau ada slice
@@ -304,59 +387,57 @@ if (fs.existsSync(reducerFile)) {
       reducerCode = reducerCode.replace(
         /const sliceReducers = {([\s\S]*?)}/,
         (match, p1) => {
-          // cek apakah key sudah ada
-          if (new RegExp(`\\b${serviceName.toLowerCase()}\\s*:`).test(p1)) {
-            return match; // udah ada, ga usah ditambah
-          }
-
-          let body = p1.trim();
-          // buang koma ganda dan koma terakhir kalau ada
-          body = body.replace(/,+\s*$/, "");
-
+          if (new RegExp(`\\b${camelService}\\s*:`).test(p1)) return match;
+          let body = p1.trim().replace(/,+\s*$/, "");
           return `const sliceReducers = {${
             body ? `\n${body},\n` : "\n"
-          }  ${serviceName.toLowerCase()}: ${serviceName}Reducer\n}`;
+          }  ${camelService}: ${camelService}Reducer\n}`;
         }
       );
     } else {
-      reducerCode += `\nconst sliceReducers = { ${serviceName}: ${serviceName}Reducer };\n`;
+      reducerCode += `\nconst sliceReducers = { ${camelService}: ${camelService}Reducer };\n`;
     }
   }
 
   fs.writeFileSync(reducerFile, reducerCode, "utf8");
 }
 
-// ---------------------- Inject ke store.tsx ----------------------
+// ---------------------- Inject ke store.tsx (fix middleware) ----------------------
 if (fs.existsSync(storeFile)) {
   let storeCode = fs.readFileSync(storeFile, "utf8");
 
-  // Import api
-  if (!storeCode.includes(`{ ${serviceName}Api }`)) {
+  // Import api jika belum ada
+  if (!storeCode.includes(`${camelService}Api`)) {
     storeCode =
-      `import { ${serviceName}Api } from './${serviceName}/api';\n` + storeCode;
+      `import { ${camelService}Api } from './${serviceName}/api';\n` +
+      storeCode;
   }
 
-  // ---------------------- Tambahkan ke apiMiddleware ----------------------
-  if (/const apiMiddleware: Middleware\[\] = \[(.*?)\];/s.test(storeCode)) {
-    storeCode = storeCode.replace(
-      /const apiMiddleware: Middleware\[\] = \[(.*?)\];/s,
-      (match, p1) => {
-        // cek apakah sudah ada
-        if (new RegExp(`\\b${serviceName}Api\\.middleware\\b`).test(p1)) {
-          return match; // udah ada, jangan ditambah
-        }
+  // Cek dan update apiMiddleware
+  const apiMiddlewareRegex =
+    /const apiMiddleware: Middleware\[\] = \[([\s\S]*?)\];/;
+  const match = storeCode.match(apiMiddlewareRegex);
 
-        let body = p1.trim();
-        // buang koma ganda dan koma terakhir kalau ada
-        body = body.replace(/,+\s*$/, "");
+  if (match) {
+    // ambil semua middleware yang sudah ada
+    let middlewares = match[1]
+      .split(",")
+      .map((m) => m.trim())
+      .filter(Boolean);
 
-        return `const apiMiddleware: Middleware[] = [${
-          body ? `\n${body},\n` : "\n"
-        }  ${serviceName}Api.middleware\n]`;
-      }
-    );
+    // tambahkan middleware baru jika belum ada
+    if (!middlewares.includes(`${camelService}Api.middleware`)) {
+      middlewares.push(`${camelService}Api.middleware`);
+    }
+
+    // rebuild array
+    const newMiddlewareArray = `const apiMiddleware: Middleware[] = [\n  ${middlewares.join(
+      ",\n  "
+    )}\n];`;
+    storeCode = storeCode.replace(apiMiddlewareRegex, newMiddlewareArray);
   } else {
-    storeCode += `\nconst apiMiddleware: Middleware[] = [ ${serviceName}Api.middleware ];\n`;
+    // kalau belum ada array sama sekali
+    storeCode += `\nconst apiMiddleware: Middleware[] = [ ${camelService}Api.middleware ];\n`;
   }
 
   fs.writeFileSync(storeFile, storeCode, "utf8");

@@ -10,7 +10,7 @@ const SignUpScreen = () => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
 
-  const redirectTo = params.get("redirect-to") || "/"; // default ke home
+  const redirectTo = params.get("fallback") || "/"; // default ke home
 
   const { getUsergroup } = useUsergroup();
   const {

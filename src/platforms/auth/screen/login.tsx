@@ -15,7 +15,7 @@ const LoginPage = () => {
   const [password, setPassword] = useState(String);
   const { createAuthLogin, createAuthLoginResult } = useAuth();
 
-  const redirectTo = params.get("redirect-to") || "/"; // default ke home
+  const redirectTo = params.get("fallback") || "/"; // default ke home
 
   const doLogin = async () => {
     const payload = {

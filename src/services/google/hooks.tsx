@@ -1,7 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useRef } from "react";
 import { jwtDecode } from "jwt-decode";
 import type { UseGoogleLoginProps } from "./types";
-import type { GoogleUser } from "../types";
 
 export const useGoogleLogin = ({
   clientId,
@@ -13,18 +13,19 @@ export const useGoogleLogin = ({
   useEffect(() => {
     if (!window.google || !buttonRef.current) return;
 
+    buttonRef.current.innerHTML = "";
+
     window.google.accounts.id.initialize({
       client_id: clientId,
       callback: (response: any) => {
         try {
           const decoded: any = jwtDecode(response.credential);
-          const user: GoogleUser = {
+          onSuccess({
             social_id: decoded.sub,
             email: decoded.email,
             name: decoded.name,
             picture: decoded.picture,
-          };
-          onSuccess(user);
+          });
         } catch (err) {
           onError?.(err);
         }
@@ -35,7 +36,7 @@ export const useGoogleLogin = ({
       theme: "outline",
       size: "large",
     });
-  }, [clientId, onSuccess, onError]);
+  }, [clientId]);
 
   return buttonRef;
 };

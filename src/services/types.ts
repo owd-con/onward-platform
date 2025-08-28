@@ -143,3 +143,14 @@ export type GoogleUser = {
   name: string;
   picture?: string;
 };
+
+export interface ServiceCategory {
+  id?: string;
+  parent_id?: string;
+  hs_code?: string;
+  name_id?: string;
+  name_en?: string;
+  hs_level?: string;
+  is_deleted?: boolean;
+  parent?: object | null;
+}

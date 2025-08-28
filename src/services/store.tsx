@@ -1,3 +1,5 @@
+import { servicesCategoryApi } from './services/category/api';
+import { orderRequestApi } from './order/request/api';
 import { usergroupApi } from "./usergroup/api";
 import { subscribeApi } from "./subscribe/api";
 import { authApi } from "./auth/api";
@@ -29,6 +31,8 @@ const apiMiddleware: Middleware[] = [
   pricingApi.middleware,
   subscribeApi.middleware,
   usergroupApi.middleware,
+  orderRequestApi.middleware,
+  servicesCategoryApi.middleware
 ];
 
 const store = configureStore({
