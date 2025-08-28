@@ -44,8 +44,8 @@ export const RadioButtons = ({
             onClick={() => handleChange(opt.value)}
             className="hidden"
           />
-          {opt.label}
           {opt.icon}
+          {opt.label}
         </label>
       ))}
     </div>

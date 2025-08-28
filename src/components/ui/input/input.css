@@ -2,6 +2,16 @@
     @apply bg-base-100 border border-base-300 text-[var(--input-color)] font-normal p-[12px_14px] w-full transition-colors duration-200 ease-linear rounded-sm hover:border-(--input-color) focus:outline-none focus:border-(--input-color) focus:shadow-[0_0_0_4px];
 }
 
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.no-spinner {
+  -moz-appearance: textfield;
+}
+
 input[disabled] {
     @apply !border-base-300 !text-gray-400 !cursor-not-allowed;
 }

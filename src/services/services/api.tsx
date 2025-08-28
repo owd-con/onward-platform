@@ -19,8 +19,22 @@ export const servicesApi = createApi({
         params
       })
     }),
+   getServicesList: builder.query({
+      query: (params) => ({
+        url: `/services/list`,
+        method: 'GET',
+        params
+      })
+    }),
+   showServicesList: builder.query({
+      query: ({ id, params }) => ({
+          url: `/services/list/${id}`,
+          method: 'GET',
+          params
+        })
+    }),
 }),
 });
 
 // export hooks RTK Query
-export const { useLazyGetServicesQuery, useLazyGetServicesDetailQuery } = servicesApi;
+export const { useLazyGetServicesQuery, useLazyGetServicesDetailQuery, useLazyGetServicesListQuery, useLazyShowServicesListQuery } = servicesApi;

@@ -154,3 +154,15 @@ export interface ServiceCategory {
   is_deleted?: boolean;
   parent?: object | null;
 }
+
+export interface ServiceType {
+  id?: string;
+  parent_id?: string;
+  name?: string;
+  level?: string;
+  created_at?: string;
+  updated_at?: string;
+  is_deleted?: boolean;
+  alias_name?: boolean;
+  parent?: ServiceType;
+}

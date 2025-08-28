@@ -2,7 +2,30 @@ import { useState, useEffect, useRef, type ReactNode } from "react";
 import { Button, Dropdown, Input } from "@/components";
 import clsx from "clsx";
 
-type RemoteDropdownProps<T> = {
+type RemoteMetaBase = {
+  page?: number;
+  has_next?: boolean;
+};
+
+// Default meta (extendable)
+type RemoteMetaDefault = RemoteMetaBase & {
+  total_pages: number;
+};
+
+// Common async-state shape (like RTK Query results)
+type AsyncState<D> = {
+  data?: D;
+  isLoading: boolean;
+  isSuccess: boolean;
+  isError: boolean;
+};
+
+type PaginatedPayload<T, M extends RemoteMetaBase = RemoteMetaDefault> = {
+  data: T[];
+  meta: M;
+};
+
+type RemoteDropdownProps<T, M extends RemoteMetaBase = RemoteMetaDefault> = {
   label?: string;
   value: T | null;
   onChange?: (value: T) => void;
@@ -14,23 +37,16 @@ type RemoteDropdownProps<T> = {
   renderItem?: (item: T) => ReactNode;
   getLabel?: (item: T) => string;
 
-  /** Function to trigger fetch (hook's lazy query) */
-  fetchData: (page: number, search?: string) => void;
+  fetchData?: (page?: number, search?: string) => void;
 
-  /** Result object from lazy query (for reactive state) */
-  hook?: {
-    data:
-      | {
-          data: T[];
-          meta: { page: number; total_pages: number; has_next: boolean };
-        }
-      | undefined;
-    isLoading: boolean;
-    isSuccess: boolean;
-    isError: boolean;
-  };
+  hook?: AsyncState<PaginatedPayload<T, M>>;
 
   data?: T[];
+
+  /** Optional classNames */
+  className?: string;
+  dropdownClassName?: string;
+  contentClassName?: string;
 };
 
 const RemoteDropdown = <T,>({
@@ -61,7 +77,7 @@ const RemoteDropdown = <T,>({
 
     searchTimeout.current = setTimeout(() => {
       // trigger fetch dengan search term
-      fetchData(1, val);
+      fetchData?.(1, val);
     }, 300); // 300ms debounce
   };
 
@@ -78,11 +94,15 @@ const RemoteDropdown = <T,>({
   useEffect(() => {
     if (hook && hook.isSuccess && hook.data) {
       const res = hook.data;
-      setCurrentData((prev) =>
-        res.meta.page === 1 ? res.data : [...prev, ...res.data]
-      );
-      setPage(res.meta.page);
-      setHasNext(res.meta.has_next);
+
+      // pastikan meta ada, kalau nggak kasih default
+      const page = res.meta?.page ?? 1;
+      const hasNext = res.meta?.has_next ?? false;
+      const newData = res.data ?? [];
+
+      setCurrentData((prev) => (page === 1 ? newData : [...prev, ...newData]));
+      setPage(page);
+      setHasNext(hasNext);
     } else {
       setCurrentData(data);
     }
@@ -90,7 +110,7 @@ const RemoteDropdown = <T,>({
 
   // Initial fetch or search
   useEffect(() => {
-    if (open && hook) fetchData(1, search);
+    if (open && hook) fetchData?.(1, search);
   }, [open, search]);
 
   // Infinite scroll
@@ -98,7 +118,7 @@ const RemoteDropdown = <T,>({
     if (!listRef.current || !hasNext || hook?.isLoading) return;
     const { scrollTop, scrollHeight, clientHeight } = listRef.current;
     if (scrollTop + clientHeight >= scrollHeight - 10) {
-      fetchData(page + 1, search);
+      fetchData?.(page + 1, search);
     }
   };
 
