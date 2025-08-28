@@ -120,6 +120,7 @@ const RemoteDropdown = <T,>({
                 size="xs"
                 styleType="soft"
                 className="text-error hover:text-base-100"
+                onMouseDown={(e) => e.preventDefault()}
               >
                 &times;
               </Button>

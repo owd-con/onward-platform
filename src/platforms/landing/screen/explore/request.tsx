@@ -19,21 +19,15 @@ const RequestScreen = () => {
   const { getServicesCategory, getServicesCategoryResult } =
     useServicesCategory();
 
-  const [category, setCategory] = useState<ServiceCategory | null>({
-    id: "f27e09cb-48d3-4aba-a48a-bedbaa9cfb0b",
-    parent_id: "00000000-0000-0000-0000-000000000000",
-    hs_code: "89",
-    name_id: "Kapal, perahu, dan struktur terapung",
-    name_en: "Ships, boats and floating structures",
-    hs_level: "chapter",
-    is_deleted: false,
-    parent: null,
-  });
+  const [category, setCategory] = useState<ServiceCategory | null>(null);
   const [type, setType] = useState<string>("");
 
   // hazardous
-  // const [imo_class, setIC] = useState<string>("");
-  // const [um_number, setUN] = useState<string>("");
+  const [imo_class, setIC] = useState<string>("");
+  const [um_number, setUN] = useState<number | null>(null);
+
+  // hazardous
+  // const [temperature_regime, setTR] = useState<string>("");
 
   const options = [
     { label: "Hazardous Cargo", value: "hazardous" },
@@ -117,8 +111,21 @@ const RequestScreen = () => {
 
               {type === "hazardous" && (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                  <Input label="imo class" placeholder="Select category" />
-                  <Input label="um number" placeholder="Select category" />
+                  <Input
+                    label="imo class"
+                    placeholder=""
+                    value={imo_class}
+                    onChange={(e) => setIC(e.target.value)}
+                  />
+                  <Input
+                    label="um number"
+                    placeholder="0"
+                    type="number"
+                    value={um_number ?? undefined}
+                    onChange={(e) =>
+                      setUN((e.target as HTMLInputElement).valueAsNumber)
+                    }
+                  />
                 </div>
               )}
 
@@ -126,7 +133,13 @@ const RequestScreen = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                   <Input
                     label="temperature_regime"
-                    placeholder="&& temperature_controller"
+                    suffix="temperature_controller"
+                    placeholder="0"
+                    type="number"
+                    value={um_number ?? undefined}
+                    onChange={(e) =>
+                      setUN((e.target as HTMLInputElement).valueAsNumber)
+                    }
                   />
                   <Input label="humidity" placeholder="Select category" />
                 </div>
