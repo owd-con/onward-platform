@@ -1,4 +1,5 @@
 import type { Dayjs } from "dayjs";
+import type { ReactNode } from "react";
 
 export type DatePickerMode = "single" | "range";
 
@@ -10,4 +11,9 @@ export type DatePickerProps = {
   format?: string;
   className?: string;
   disablePast?: boolean;
+  label?: string;
+  prefix?: ReactNode;
+  suffix?: ReactNode;
+  error?: string;
+  required?: boolean;
 };

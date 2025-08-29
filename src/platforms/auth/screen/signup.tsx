@@ -10,7 +10,7 @@ const SignUpScreen = () => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
 
-  const redirectTo = params.get("fallback") || "/"; // default ke home
+  const redirectTo = params.get("fallback") || "/a/dashboard"; // default ke dashboard
 
   const { getUsergroup } = useUsergroup();
   const {

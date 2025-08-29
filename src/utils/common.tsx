@@ -1,3 +1,5 @@
+import dayjs from "dayjs";
+
 export const currencyFormat = (
   value: string | number | null | undefined,
   usingText = true,
@@ -13,3 +15,23 @@ export const currencyFormat = (
 
   return `${p}${new Intl.NumberFormat("id-ID").format(num as number)}`;
 };
+
+export function dateFormat(
+  v?: string | Date | dayjs.Dayjs | null,
+  format: string = "DD/MM/YYYY HH:mm",
+  nullText: string = "-"
+): string {
+  if (!v) return nullText;
+
+  const date = dayjs(v);
+
+  // Kalau invalid → return nullText
+  if (!date.isValid()) return nullText;
+
+  const year = date.year();
+  if (year === 1 || year === 1970) {
+    return nullText;
+  }
+
+  return date.format(format);
+}

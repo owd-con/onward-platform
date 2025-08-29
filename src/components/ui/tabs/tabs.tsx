@@ -36,8 +36,6 @@ export const Tabs = ({
     bottom: "tabs-bottom",
   }[position];
 
-  const current = items.find((i) => i.value === value);
-
   return (
     <div
       className={clsx(
@@ -64,43 +62,45 @@ export const Tabs = ({
         }[item?.indicatorPosition ?? "top-end"];
 
         return (
-          <label
-            key={index}
-            className={clsx(
-              "tab",
-              item?.indicator && "indicator",
-              tabClass,
-              isActive && activeClass
-            )}
-          >
-            <input
-              type="radio"
-              name={groupName}
-              value={item.value}
-              checked={isActive}
-              onChange={() => onChange?.(item.value)}
-            />
-            {item.icon && <span className="me-1">{item.icon}</span>}
-            {item.label}
-            {item.indicator && (
-              <span className={clsx("indicator-item", indicatorPositionClass)}>
-                {item.indicator}
-              </span>
-            )}
-          </label>
+          <>
+            <label
+              key={index}
+              className={clsx(
+                "tab",
+                item?.indicator && "indicator",
+                tabClass,
+                isActive && activeClass
+              )}
+            >
+              <input
+                type="radio"
+                name={groupName}
+                value={item.value}
+                checked={isActive}
+                onChange={() => onChange?.(item.value)}
+              />
+              {item.icon && <span className="me-1">{item.icon}</span>}
+              {item.label}
+              {item.indicator && (
+                <span
+                  className={clsx("indicator-item", indicatorPositionClass)}
+                >
+                  {item.indicator}
+                </span>
+              )}
+            </label>
+
+            <div
+              className={clsx(
+                "tab-content bg-base-100 border-base-300 p-6",
+                contentClass
+              )}
+            >
+              {item.content}
+            </div>
+          </>
         );
       })}
-
-      {current?.content && (
-        <div
-          className={clsx(
-            "tab-content bg-base-100 border-base-300 p-6 block",
-            contentClass
-          )}
-        >
-          {current.content}
-        </div>
-      )}
     </div>
   );
 };

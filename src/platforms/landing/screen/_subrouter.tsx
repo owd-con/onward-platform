@@ -1,3 +1,4 @@
+import RequestSuccessScreen from "./explore/success";
 import LandingPage from "./home";
 
 import AboutUsScreen from "./about";
@@ -13,6 +14,10 @@ import RequestScreen from "./explore/request";
 import { withGuard } from "@/utils/guard";
 
 const GuardedRequestScreen = withGuard(RequestScreen, "/auth/unified");
+const GuardedRequestSuccessScreen = withGuard(
+  RequestSuccessScreen,
+  "/auth/unified"
+);
 
 const routes = [
   { path: "/", element: LandingPage },
@@ -22,6 +27,7 @@ const routes = [
   { path: "/about-us", element: AboutUsScreen },
   { path: "/explore", element: ExploreScreen },
   { path: "/explore/request", element: GuardedRequestScreen },
+  { path: "/explore/request/success", element: GuardedRequestSuccessScreen },
 ];
 
 export default routes;

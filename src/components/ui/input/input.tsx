@@ -54,22 +54,22 @@ export const Input: React.FC<InputProps> = ({
 
   const renderLabel = () =>
     label && (
-      <label htmlFor={id} className='pb-2 block'>
-        <span className='text-base-content text-[10px] leading-[1.2] uppercase font-semibold tracking-[.6px]'>
-          {label} {required && <span className='text-error'>*</span>}
+      <label htmlFor={id} className="pb-2 block">
+        <span className="text-base-content text-[10px] leading-[1.2] uppercase font-semibold tracking-[.6px]">
+          {label} {required && <span className="text-error">*</span>}
         </span>
       </label>
     );
 
   const renderError = () =>
     error && (
-      <div className='text-error text-xs font-medium leading-[1.66] pt-1'>
+      <div className="text-error text-xs font-medium leading-[1.66] pt-1">
         {error}
       </div>
     );
 
   const inputClass = clsx(
-    "input",
+    "input no-spinner ",
     sizeClassMap,
     variantClassMap,
     {
@@ -109,7 +109,7 @@ export const Input: React.FC<InputProps> = ({
         <input
           {...rest}
           id={id}
-          type='text'
+          type="text"
           className={inputClass}
           value={currencyFormat(value)}
           onChange={handleCurrencyChange}
@@ -127,7 +127,7 @@ export const Input: React.FC<InputProps> = ({
         <input
           {...rest}
           id={id}
-          type='text'
+          type="text"
           value={value}
           className={inputClass}
           disabled={disabled}
@@ -170,15 +170,15 @@ export const Input: React.FC<InputProps> = ({
   };
 
   return (
-    <div className='w-full'>
+    <div className="w-full">
       {renderLabel()}
-      <div className='relative w-full flex items-center'>
-        {prefix && <div className='absolute left-3'>{prefix}</div>}
+      <div className="relative w-full flex items-center">
+        {prefix && <div className="absolute left-3">{prefix}</div>}
 
         {renderField()}
 
         {type === "password" ? (
-          <div className='absolute right-3 cursor-pointer'>
+          <div className="absolute right-3 cursor-pointer">
             {secured === "password" ? (
               <FaRegEyeSlash onClick={() => setSecured("text")} />
             ) : (
@@ -186,7 +186,7 @@ export const Input: React.FC<InputProps> = ({
             )}
           </div>
         ) : (
-          suffix && <div className='absolute right-3'>{suffix}</div>
+          suffix && <div className="absolute right-3">{suffix}</div>
         )}
       </div>
       {renderError()}

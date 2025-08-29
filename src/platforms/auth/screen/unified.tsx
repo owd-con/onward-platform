@@ -13,7 +13,7 @@ const UnifiedScreen = () => {
   const { patchAuthSocial, patchAuthSocialResult } = useAuth();
   const [user, setUser] = useState<GoogleUser | null>(null);
 
-  const redirectTo = params.get("fallback") || "/"; // default ke home
+  const redirectTo = params.get("fallback") || "/a/dashboard"; // default ke dashboard
 
   const handleLoginSuccess = (user: GoogleUser) => {
     setUser(user);

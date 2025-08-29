@@ -23,7 +23,7 @@ const ResultCard: React.FC<ResultPricingProps> = ({ data }) => {
 
   const iconBadge = {
     ROAD: "bg-primary",
-    AIR: "bg-error",
+    AIR: "bg-accent",
     SEA: "bg-info",
   }[data?.service?.mode ?? "ROAD"];
 

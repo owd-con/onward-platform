@@ -33,14 +33,14 @@ type RemoteDropdownProps<T, M extends RemoteMetaBase = RemoteMetaDefault> = {
   placeholder?: string;
   suffix?: ReactNode;
   prefix?: ReactNode;
+  error?: string;
+  required?: boolean;
 
   renderItem?: (item: T) => ReactNode;
   getLabel?: (item: T) => string;
 
   fetchData?: (page?: number, search?: string) => void;
-
   hook?: AsyncState<PaginatedPayload<T, M>>;
-
   data?: T[];
 
   /** Optional classNames */
@@ -62,6 +62,8 @@ const RemoteDropdown = <T,>({
   fetchData,
   hook,
   data = [],
+  error,
+  required,
 }: RemoteDropdownProps<T>) => {
   const [open, setOpen] = useState(false);
   const [currentData, setCurrentData] = useState<T[]>([]);
@@ -126,11 +128,13 @@ const RemoteDropdown = <T,>({
     <Dropdown
       trigger={
         <Input
+          required={required}
           label={label}
           placeholder={placeholder}
           className="flex-1"
           value={(value ? getLabel?.(value) ?? String(value) : "") || search}
           prefix={prefix}
+          error={error}
           suffix={
             value ? (
               <Button

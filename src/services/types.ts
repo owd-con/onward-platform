@@ -37,6 +37,7 @@ export interface ParentService {
   updated_at?: string | null;
   is_deleted: boolean;
   parent?: ParentService | null;
+  alias_name?: string | null;
 }
 
 export interface Service {
@@ -49,6 +50,7 @@ export interface Service {
   updated_at?: string | null;
   is_deleted: boolean;
   parent?: ParentService | null;
+  alias_name?: string | null;
 }
 
 // ---------- Route ----------
@@ -165,4 +167,153 @@ export interface ServiceType {
   is_deleted?: boolean;
   alias_name?: boolean;
   parent?: ServiceType;
+}
+
+export interface OrderDashboard {
+  summary?: {
+    active_request?: number;
+    active_orders?: number;
+    completed_bid?: number;
+    unpaid_invoice?: number;
+  };
+  active_order?: OrderRequest[];
+  active_request?: OrderRequest[];
+}
+
+// ---------- Company & User ----------
+export interface CompanyUser {
+  id?: string;
+  usergroup_id?: string | null;
+  username?: string;
+  email?: string;
+  first_name?: string;
+  last_name?: string;
+  display_name?: string;
+  phone?: string;
+  status?: string;
+  is_verified?: boolean;
+  social_id?: string;
+  created_at?: string;
+  updated_at?: string;
+  last_login_at?: string;
+  last_activity_at?: string;
+  is_deleted?: boolean;
+}
+
+export interface Company {
+  id?: string;
+  owner_user?: CompanyUser | null;
+  service_types?: string[] | null;
+  type?: string;
+  name?: string;
+  brand?: string;
+  entities?: string;
+  phone?: string;
+  terms_of_payment?: number;
+  files?: unknown | null;
+  logo?: string;
+  account_number?: string;
+  account_name?: string;
+  bank_name?: string;
+  created_at?: string;
+  updated_at?: string;
+  verified_at?: string;
+  is_owner?: boolean;
+  is_pkp?: boolean;
+  is_siupjpt?: boolean;
+  is_pph23?: boolean;
+  is_verified?: boolean;
+}
+
+// ---------- Type Category Detail ----------
+export interface TypeCategoryDetail {
+  imo_class?: string;
+  un_number?: number;
+  files?: unknown | null;
+  temperature_regime?: number;
+  temperature_controller?: string;
+  humidity?: number;
+  dimensions_width?: number;
+  dimensions_height?: number;
+  dimensions_length?: number;
+  unit_dimension?: string;
+}
+
+// ---------- Associated Services ----------
+export interface AssociatedServices {
+  is_insurance?: boolean;
+  is_customs_clearance?: boolean;
+  is_certification?: boolean;
+  is_inspection_services?: boolean;
+  inscurance_amount?: number;
+}
+
+export interface Customer {
+  id?: string;
+  name?: string;
+  contact_person?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+  finance_name?: string;
+  finance_emails?: string[] | null;
+  finance_address?: string;
+  is_active?: boolean;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface FreightTerm {
+  id?: string;
+  code?: string;
+  description?: string;
+  delivery_modes?: string[];
+  created_at?: string;
+  updated_at?: string;
+  is_deleted?: boolean;
+}
+
+// ---------- Shipping Request ----------
+export interface OrderRequest {
+  id?: string;
+  company?: Company | null;
+  carrier?: Company | null;
+  customer?: Customer | null;
+  vendor?: Company | null;
+  reff_id?: string;
+  freight_terms_id?: string;
+  freight_terms?: FreightTerm | null;
+  service?: Service | null;
+  category?: ServiceCategory | null;
+  code?: string;
+  delivery_type?: string;
+  type_category?: string;
+  type_category_detail?: TypeCategoryDetail | null;
+  origin?: Area | null;
+  origin_port?: Area | null;
+  destination?: Area | null;
+  destination_port?: Area | null;
+  container_quantity?: number;
+  quantity_of_truck?: number;
+  weight?: number;
+  volume?: number;
+  total_offers?: number;
+  total_charges?: number;
+  shipping_date?: string;
+  eta_date?: string;
+  expired_date?: string;
+  note?: string;
+  associated_services?: AssociatedServices | null;
+  status?: string;
+  document_status?: string;
+  invoice_status?: string;
+  payable_status?: string;
+  received_by?: string;
+  is_shipper_accepted?: boolean;
+  is_carrier_accepted?: boolean;
+  by_units?: boolean;
+  created_at?: string;
+  created_by?: string;
+  updated_at?: string;
+  delivered_at?: string;
 }

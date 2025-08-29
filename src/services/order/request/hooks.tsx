@@ -1,5 +1,13 @@
 import { useFormActions } from "@/services/form/hooks";
-import { useCreateOrderRequestMutation } from "./api";
+import {
+  useCreateOrderRequestMutation,
+  useLazyGetOrderRequestQuery,
+  useLazyShowOrderRequestQuery,
+  useUpdateOrderRequestMutation,
+  useRemoveOrderRequestMutation,
+  useUpdateOrderRequestCloseMutation,
+  useUpdateOrderRequestReopenMutation,
+} from "./api";
 
 export const useOrderRequest = () => {
   const { failureWithTimeout } = useFormActions();
@@ -15,5 +23,115 @@ export const useOrderRequest = () => {
     }
   };
 
-  return { createOrderRequest, createOrderRequestResult };
+  const [triggerGetOrderRequest, getOrderRequestResult] =
+    useLazyGetOrderRequestQuery();
+
+  const getOrderRequest = async (params: object) => {
+    try {
+      await triggerGetOrderRequest(params).unwrap();
+    } catch (err) {
+      if (import.meta.env.DEV) console.error("error:", err);
+    }
+  };
+
+  const [triggerShowOrderRequest, showOrderRequestResult] =
+    useLazyShowOrderRequestQuery();
+
+  const showOrderRequest = async ({
+    id,
+    params,
+  }: {
+    id: string | number;
+    params: object;
+  }) => {
+    try {
+      await triggerShowOrderRequest({ id, params }).unwrap();
+    } catch (err) {
+      if (import.meta.env.DEV) console.error("error:", err);
+    }
+  };
+
+  const [updateOrderRequestMutation, updateOrderRequestResult] =
+    useUpdateOrderRequestMutation();
+
+  const updateOrderRequest = async ({
+    id,
+    payload,
+  }: {
+    id: string | number;
+    payload: object;
+  }) => {
+    try {
+      await updateOrderRequestMutation({ id, payload }).unwrap();
+    } catch (err) {
+      failureWithTimeout(err);
+    }
+  };
+
+  const [removeOrderRequestMutation, removeOrderRequestResult] =
+    useRemoveOrderRequestMutation();
+
+  const removeOrderRequest = async ({
+    id,
+    payload,
+  }: {
+    id: string | number;
+    payload: object;
+  }) => {
+    try {
+      await removeOrderRequestMutation({ id, payload }).unwrap();
+    } catch (err) {
+      failureWithTimeout(err);
+    }
+  };
+
+  const [updateOrderRequestCloseMutation, updateOrderRequestCloseResult] =
+    useUpdateOrderRequestCloseMutation();
+
+  const updateOrderRequestClose = async ({
+    id,
+    payload,
+  }: {
+    id: string | number;
+    payload: object;
+  }) => {
+    try {
+      await updateOrderRequestCloseMutation({ id, payload }).unwrap();
+    } catch (err) {
+      failureWithTimeout(err);
+    }
+  };
+
+  const [updateOrderRequestReopenMutation, updateOrderRequestReopenResult] =
+    useUpdateOrderRequestReopenMutation();
+
+  const updateOrderRequestReopen = async ({
+    id,
+    payload,
+  }: {
+    id: string | number;
+    payload: object;
+  }) => {
+    try {
+      await updateOrderRequestReopenMutation({ id, payload }).unwrap();
+    } catch (err) {
+      failureWithTimeout(err);
+    }
+  };
+  return {
+    createOrderRequest,
+    createOrderRequestResult,
+    getOrderRequest,
+    getOrderRequestResult,
+    showOrderRequest,
+    showOrderRequestResult,
+    updateOrderRequest,
+    updateOrderRequestResult,
+    removeOrderRequest,
+    removeOrderRequestResult,
+    updateOrderRequestClose,
+    updateOrderRequestCloseResult,
+    updateOrderRequestReopen,
+    updateOrderRequestReopenResult,
+  };
 };

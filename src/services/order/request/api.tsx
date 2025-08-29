@@ -1,19 +1,69 @@
-import { createApi } from '@reduxjs/toolkit/query/react';
-import { baseQuery } from '@/services/baseQuery';
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "@/services/baseQuery";
 
 export const orderRequestApi = createApi({
-  reducerPath: 'orderRequestApi',
+  reducerPath: "orderRequestApi",
   baseQuery,
   endpoints: (builder) => ({
-   createOrderRequest: builder.mutation({
-        query: (payload) => ({
-          url: '/order/request',
-          method: 'POST',
-          body: payload
-        })
+    createOrderRequest: builder.mutation({
+      query: (payload) => ({
+        url: "/order/request",
+        method: "POST",
+        body: payload,
       }),
+    }),
+    getOrderRequest: builder.query({
+      query: (params) => ({
+        url: `/order/request`,
+        method: "GET",
+        params,
+      }),
+    }),
+    showOrderRequest: builder.query({
+      query: ({ id, params }) => ({
+        url: `/order/request/${id}`,
+        method: "GET",
+        params,
+      }),
+    }),
+    updateOrderRequest: builder.mutation({
+      query: ({ id, payload }) => ({
+        url: `/order/request/${id}`,
+        method: "PUT",
+        body: payload,
+      }),
+    }),
+    removeOrderRequest: builder.mutation({
+      query: ({ id, payload }) => ({
+        url: `/order/request/${id}`,
+        method: "DELETE",
+        body: payload,
+      }),
+    }),
+    updateOrderRequestClose: builder.mutation({
+      query: ({ id, payload }) => ({
+        url: `/order/request/${id}/close`,
+        method: "PUT",
+        body: payload,
+      }),
+    }),
+    updateOrderRequestReopen: builder.mutation({
+      query: ({ id, payload }) => ({
+        url: `/order/request/${id}/reopen`,
+        method: "PUT",
+        body: payload,
+      }),
+    }),
   }),
 });
 
 // export hooks RTK Query
-export const { useCreateOrderRequestMutation } = orderRequestApi;
+export const {
+  useCreateOrderRequestMutation,
+  useLazyGetOrderRequestQuery,
+  useLazyShowOrderRequestQuery,
+  useUpdateOrderRequestMutation,
+  useRemoveOrderRequestMutation,
+  useUpdateOrderRequestCloseMutation,
+  useUpdateOrderRequestReopenMutation,
+} = orderRequestApi;

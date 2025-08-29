@@ -12,6 +12,10 @@ const AreaOptions: React.FC<AreaOptionsProps> = ({
   onChange,
   placeholder,
   prefix,
+  label,
+  type,
+  error,
+  required,
 }) => {
   const { getLocationAreaFind, getLocationAreaFindResult } = useLocation();
 
@@ -24,11 +28,11 @@ const AreaOptions: React.FC<AreaOptionsProps> = ({
     if (query === "" || getLocationAreaFindResult.isLoading) return;
 
     const handler = setTimeout(() => {
-      getLocationAreaFind({ search: query });
+      getLocationAreaFind({ search: query, type });
     }, 500);
 
     return () => clearTimeout(handler);
-  }, [query]);
+  }, [query, type]);
 
   useEffect(() => {
     if (getLocationAreaFindResult.isSuccess) {
@@ -93,11 +97,14 @@ const AreaOptions: React.FC<AreaOptionsProps> = ({
     <Dropdown
       trigger={
         <Input
+          required={required}
+          label={label}
           placeholder={placeholder}
           className="flex-1"
           value={value?.name || query}
           prefix={prefix}
           suffix={inputSuffix}
+          error={error}
           onChange={(e) => {
             onChange(null);
             setQuery(e.target.value);

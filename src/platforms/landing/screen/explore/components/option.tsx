@@ -67,7 +67,11 @@ export const categoryOptions = [
 ];
 
 export const serviceOptions = [
-  { label: "ROAD", value: "ROAD", icon: <IconShippingFast /> },
-  { label: "SEA", value: "SEA", icon: <IconShipFill /> },
-  { label: "AIR", value: "AIR", icon: <IconPlane /> },
+  {
+    label: "ROAD",
+    value: "ROAD",
+    icon: <IconShippingFast className="h-5 w-5" />,
+  },
+  { label: "SEA", value: "SEA", icon: <IconShipFill className="h-5 w-5" /> },
+  { label: "AIR", value: "AIR", icon: <IconPlane className="h-5 w-5" /> },
 ];

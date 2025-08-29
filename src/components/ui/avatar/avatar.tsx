@@ -36,8 +36,8 @@ export const Avatar = ({
   }[status];
 
   const variantClass = {
-    default: "bg-neutral text-base-content",
-    primary: "bg-primary text-primary-content",
+    default: "bg-neutral",
+    primary: "bg-primary",
     secondary: "bg-secondary",
     accent: "bg-accent",
     info: "bg-info",
