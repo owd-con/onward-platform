@@ -69,7 +69,7 @@ const DashboardScreen = () => {
   ];
 
   useEffect(() => {
-    getOrderDashboard({});
+    getOrderDashboard();
   }, []);
 
   useEffect(() => {
@@ -92,27 +92,26 @@ const DashboardScreen = () => {
         </div>
       </Page.Header>
 
-      <Page.Body className="flex-1 flex flex-col space-y-6 min-h-0">
-        <div className="grid grid-cols-2 lg:grid-cols-4 w-full gap-5">
+      <Page.Body className="flex-1 flex flex-col space-y-3 lg:space-y-6 min-h-0">
+        <div className="grid grid-cols-1 lg:grid-cols-4 w-full gap-2 lg:gap-5">
           {stats.map((s, i) => (
             <CountCard key={i} icon={s.icon} title={s.title} count={s.count} />
           ))}
         </div>
 
         <div className="bg-base-100 rounded-xl p-4 shadow-sm flex-1 flex min-h-0 gap-5">
-          <div className="flex flex-col w-full lg:w-1/3 border p-4 border-base-300 rounded-md shadow-xs">
+          <div className="flex flex-col w-full lg:w-1/3 lg:border lg:p-4 border-base-300 rounded-md shadow-xs">
             <h2 className="font-semibold mb-3">Recent activities</h2>
             <Tabs
               value={tab}
               onChange={setTab}
               items={items}
-              className="flex-1 min-h-0 !bg-base-200 !shadow-none !rounded-xl !p-0 "
-              tabClass="flex-1 mt-1 mx-1"
+              tabClass="flex-1"
               variant="boxed"
-              contentClass="min-h-0 overflow-y-auto !p-0 mt-1 !border-0 scrollbar-hide h-full"
+              contentClass="min-h-0 overflow-y-auto mt-2 !border-0 scrollbar-hide h-full w-full"
             />
           </div>
-          <div className="rounded-md p-4 border border-base-300 flex-1">
+          <div className="rounded-md p-4 border border-base-300 flex-1 hidden lg:block">
             map
           </div>
         </div>

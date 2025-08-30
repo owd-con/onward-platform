@@ -18,6 +18,7 @@ export interface InputProps
   suffix?: ReactNode;
   placeholder?: string;
   className?: string;
+  hidden?: boolean;
   onChange?: (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => void;

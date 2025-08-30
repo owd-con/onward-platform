@@ -1,5 +1,6 @@
 import {
   Avatar,
+  Button,
   Dropdown,
   Footer,
   Menu,
@@ -42,28 +43,28 @@ const routes: RouteConfig[] = Object.values(pages).flatMap(
 const LandingRouter = () => {
   const dispatch = useDispatch<AppDispatch>();
 
-  const navigation = useNavigate();
+  const navigate = useNavigate();
   const AuthState = useSelector((state: RootState) => state.auth);
 
   const menuItems: MenuItem[] = [
     {
       label: "Beranda",
-      onClick: () => navigation("/"),
+      onClick: () => navigate("/"),
       active: !!useMatch("/"),
     },
     {
       label: "Tentang Kami",
-      onClick: () => navigation("/about-us"),
+      onClick: () => navigate("/about-us"),
       active: !!useMatch("/about-us"),
     },
     {
       label: "Onward Connect",
-      onClick: () => navigation("/connect"),
+      onClick: () => navigate("/connect"),
       active: !!useMatch("/connect/*"),
     },
     {
       label: "FAQ",
-      onClick: () => navigation("/faq"),
+      onClick: () => navigate("/faq"),
       active: !!useMatch("/faq"),
     },
   ];
@@ -106,13 +107,26 @@ const LandingRouter = () => {
               >
                 <div
                   className="py-3 px-1 hover:bg-base-200 cursor-pointer"
+                  onClick={() => navigate("/a/dashboard", { replace: true })}
+                >
+                  App
+                </div>
+                <div
+                  className="py-3 px-1 hover:bg-base-200 cursor-pointer"
                   onClick={() => dispatch(signout())}
                 >
                   Log Out
                 </div>
               </Dropdown>
             ) : (
-              ""
+              <Button
+                variant="primary"
+                styleType="outline"
+                size="sm"
+                onClick={() => navigate("/auth/unified")}
+              >
+                Sign in
+              </Button>
             )}
           </Navbar.Actions>
         </div>

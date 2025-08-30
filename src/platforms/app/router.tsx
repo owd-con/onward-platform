@@ -1,4 +1,4 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import {
   Routes,
   Route,
@@ -18,8 +18,16 @@ import {
 } from "react-icons/hi2";
 
 import Logo from "@/assets/logo_dark.svg";
-import { Avatar, Badge, Menu, type MenuItem } from "@/components";
-import type { RootState } from "@/services/store";
+import {
+  Avatar,
+  Badge,
+  Dropdown,
+  Menu,
+  Navbar,
+  type MenuItem,
+} from "@/components";
+import type { AppDispatch, RootState } from "@/services/store";
+import { signout } from "@/services/auth/slice";
 
 interface RouteConfig<T = unknown> {
   path: string;
@@ -35,51 +43,52 @@ const routes: RouteConfig[] = Object.values(pages).flatMap(
 );
 
 const AppRouter = () => {
-  const navigation = useNavigate();
+  const dispatch = useDispatch<AppDispatch>();
+  const navigate = useNavigate();
   const UserState = useSelector((state: RootState) => state.auth?.session);
 
   const menuOverview: MenuItem[] = [
     {
       label: "Dashboard",
-      onClick: () => navigation("/a/dashboard"),
+      onClick: () => navigate("/a/dashboard"),
       active: !!useMatch("/a/dashboard"),
       icon: <HiRectangleGroup size={18} />,
     },
     {
       label: "Request",
-      onClick: () => navigation("/a/request"),
+      onClick: () => navigate("/a/request"),
       active: !!useMatch("/a/request/*"),
       icon: <HiClipboardDocument size={18} />,
     },
     {
       label: "Orders",
-      onClick: () => navigation("/a/orders"),
+      onClick: () => navigate("/a/orders"),
       active: !!useMatch("/a/orders/*"),
       icon: <HiDocumentText size={18} />,
     },
     {
       label: "Billing & Payments",
-      onClick: () => navigation("/a/billings"),
+      onClick: () => navigate("/a/billings"),
       active: !!useMatch("/a/billings/*"),
       icon: <HiMiniCreditCard size={18} />,
     },
     {
       label: "Companies",
-      onClick: () => navigation("/a/companies"),
+      onClick: () => navigate("/a/companies"),
       active: !!useMatch("/a/companies/*"),
       icon: <HiMiniBuildingOffice size={18} />,
     },
     {
       label: "Settings",
-      onClick: () => navigation("/a/settings"),
+      onClick: () => navigate("/a/settings"),
       active: !!useMatch("/a/settings/*"),
       icon: <HiAdjustmentsVertical size={18} />,
     },
   ];
 
   return (
-    <div className="flex w-full h-screen overflow-hidden">
-      <aside className="w-64 bg-secondary border-r border-white lg:flex flex-col space-y-5">
+    <div className="flex w-full min-h-screen h-auto lg:h-screen lg:overflow-hidden">
+      <aside className="w-64 bg-secondary border-r border-white hidden lg:flex flex-col space-y-5">
         <div className="flex flex-col items-center mt-4">
           <div className="bg-primary shadow rounded-full p-2 h-10 w-10">
             <img src={Logo} alt="Logo" className="object-center" />
@@ -139,7 +148,43 @@ const AppRouter = () => {
         </div>
       </aside>
 
-      <main className="bg-base-200 w-full flex-1 h-screen">
+      <main className="bg-base-200 w-full flex-1 min-h-screen h-auto lg:h-screen">
+        <Navbar className="flex lg:hidden bg-secondary">
+          <div className="flex w-full items-center !text-base-100">
+            <Navbar.MobileToggle items={menuOverview} />
+            <Navbar.Brand>
+              <div className="bg-primary shadow rounded-full p-2 h-10 w-10">
+                <img src={Logo} alt="Logo" className="object-center" />
+              </div>
+            </Navbar.Brand>
+            <Navbar.Actions className="gap-3">
+              <Dropdown
+                position="end"
+                trigger={
+                  <Avatar
+                    status="online"
+                    className="uppercase"
+                    placeholder
+                    size="xs"
+                    mask="circle"
+                    variant="primary"
+                  >
+                    {UserState?.user?.username?.[0] ?? ""}
+                  </Avatar>
+                }
+                contentClassName="min-w-46 !p-0"
+              >
+                <div
+                  className="py-3 px-1 !text-base-content hover:bg-base-200 cursor-pointer"
+                  onClick={() => dispatch(signout())}
+                >
+                  Log Out
+                </div>
+              </Dropdown>
+            </Navbar.Actions>
+          </div>
+        </Navbar>
+
         <Routes>
           {routes.map((r, i) => (
             <Route key={i} path={r.path} element={<r.element />} />

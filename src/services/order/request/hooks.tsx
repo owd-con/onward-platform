@@ -26,7 +26,7 @@ export const useOrderRequest = () => {
   const [triggerGetOrderRequest, getOrderRequestResult] =
     useLazyGetOrderRequestQuery();
 
-  const getOrderRequest = async (params: object) => {
+  const getOrderRequest = async (params?: object) => {
     try {
       await triggerGetOrderRequest(params).unwrap();
     } catch (err) {
@@ -42,7 +42,7 @@ export const useOrderRequest = () => {
     params,
   }: {
     id: string | number;
-    params: object;
+    params?: object;
   }) => {
     try {
       await triggerShowOrderRequest({ id, params }).unwrap();
@@ -76,7 +76,7 @@ export const useOrderRequest = () => {
     payload,
   }: {
     id: string | number;
-    payload: object;
+    payload?: object;
   }) => {
     try {
       await removeOrderRequestMutation({ id, payload }).unwrap();
@@ -93,7 +93,7 @@ export const useOrderRequest = () => {
     payload,
   }: {
     id: string | number;
-    payload: object;
+    payload?: object;
   }) => {
     try {
       await updateOrderRequestCloseMutation({ id, payload }).unwrap();
@@ -110,7 +110,7 @@ export const useOrderRequest = () => {
     payload,
   }: {
     id: string | number;
-    payload: object;
+    payload?: object;
   }) => {
     try {
       await updateOrderRequestReopenMutation({ id, payload }).unwrap();

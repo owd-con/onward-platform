@@ -59,7 +59,7 @@ const ExploreScreen = () => {
   };
 
   useEffect(() => {
-    getServices({});
+    getServices();
   }, []);
 
   useEffect(() => {

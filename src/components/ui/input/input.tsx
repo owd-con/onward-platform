@@ -26,6 +26,7 @@ export const Input: React.FC<InputProps> = ({
   value,
   onChange,
   className,
+  hidden,
   ...rest
 }) => {
   const [secured, setSecured] = React.useState("password");
@@ -168,6 +169,8 @@ export const Input: React.FC<InputProps> = ({
       />
     );
   };
+
+  if (hidden) return null;
 
   return (
     <div className="w-full">

@@ -4,7 +4,7 @@ export const useLocation = () => {
   const [triggerGetLocationAreaFind, getLocationAreaFindResult] =
     useLazyGetLocationAreaFindQuery();
 
-  const getLocationAreaFind = async (params: object) => {
+  const getLocationAreaFind = async (params?: object) => {
     try {
       await triggerGetLocationAreaFind(params).unwrap();
     } catch (err) {

@@ -5,3 +5,66 @@ export const toNum = (val: string | number | null | undefined) => {
   const parsed = Number(val);
   return isNaN(parsed) ? null : parsed;
 };
+
+export const isFieldVisible = (
+  field: string,
+  serviceOpt: string,
+  serviceName?: string,
+  byUnits?: boolean
+): boolean => {
+  if (!serviceName) return false;
+
+  // --- SEA ---
+  if (serviceOpt === "SEA") {
+    if (serviceName === "Full Container Load") {
+      return (
+        field === "container_quantity" ||
+        field === "weight" ||
+        field === "freight_terms_id"
+      );
+    }
+    if (serviceName === "Less Container Load") {
+      if (byUnits) {
+        return field === "items";
+      }
+      return field === "volume" || field === "weight";
+    }
+  }
+
+  // --- ROAD ---
+  if (serviceOpt === "ROAD") {
+    if (serviceName === "Full Container Load") {
+      return field === "container_quantity" || field === "weight";
+    }
+    if (serviceName === "Full Truck Load") {
+      return field === "quantity_of_truck" || field === "weight";
+    }
+    if (serviceName === "Less Truck Load") {
+      if (byUnits) {
+        return field === "items";
+      }
+      return field === "volume" || field === "weight";
+    }
+  }
+
+  // --- AIR ---
+  if (serviceOpt === "AIR") {
+    if (serviceName === "Standard Cargo") {
+      if (byUnits) {
+        return field === "items" || field === "freight_terms_id";
+      }
+      return (
+        field === "volume" || field === "weight" || field === "freight_terms_id"
+      );
+    }
+    if (serviceName === "ULD Container") {
+      return (
+        field === "container_quantity" ||
+        field === "weight" ||
+        field === "freight_terms_id"
+      );
+    }
+  }
+
+  return false;
+};

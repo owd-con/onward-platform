@@ -317,3 +317,13 @@ export interface OrderRequest {
   updated_at?: string;
   delivered_at?: string;
 }
+
+export interface FreightTerm {
+  id?: string;
+  delivery_modes?: string[];
+  code?: string;
+  description?: string;
+  created_at?: string;
+  updated_at?: string;
+  is_deleted?: boolean;
+}

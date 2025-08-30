@@ -1,3 +1,4 @@
+import { orderFreightApi } from './order/freight/api';
 import { orderApi } from './order/api';
 import { servicesCategoryApi } from './services/category/api';
 import { orderRequestApi } from './order/request/api';
@@ -34,7 +35,8 @@ const apiMiddleware: Middleware[] = [
   usergroupApi.middleware,
   orderRequestApi.middleware,
   servicesCategoryApi.middleware,
-  orderApi.middleware
+  orderApi.middleware,
+  orderFreightApi.middleware
 ];
 
 const store = configureStore({

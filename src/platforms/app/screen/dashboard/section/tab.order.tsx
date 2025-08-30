@@ -55,7 +55,7 @@ const TabOrderContent: FC<TabContentProps> = ({ data, result }) => {
   }
 
   return (
-    <div>
+    <div className="w-full">
       {data?.map((d, i) => {
         return (
           <div

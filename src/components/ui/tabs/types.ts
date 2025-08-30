@@ -9,7 +9,7 @@ export interface TabsItem {
   label: ReactNode | string;
   value: string;
   icon?: ReactNode;
-  content: ReactNode | string;
+  content?: ReactNode | string;
   indicator?: ReactNode | string;
   indicatorPosition?: IndicatorPosition;
 }
@@ -19,10 +19,11 @@ export interface TabsProps {
   value?: string | number;
   onChange?: (value: string) => void;
   variant?: TabsVariant;
-  position?: TabsPosition;
   size?: TabsSize;
   className?: string;
+  tabWrapperClass?: string;
   tabClass?: string;
   contentClass?: string;
   activeClass?: string;
+  children?: ReactNode;
 }

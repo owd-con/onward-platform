@@ -27,28 +27,28 @@ export const orderRequestApi = createApi({
       }),
     }),
     updateOrderRequest: builder.mutation({
-      query: ({ id, payload }) => ({
+      query: ({ id, ...payload }) => ({
         url: `/order/request/${id}`,
         method: "PUT",
         body: payload,
       }),
     }),
     removeOrderRequest: builder.mutation({
-      query: ({ id, payload }) => ({
+      query: ({ id, ...payload }) => ({
         url: `/order/request/${id}`,
         method: "DELETE",
         body: payload,
       }),
     }),
     updateOrderRequestClose: builder.mutation({
-      query: ({ id, payload }) => ({
+      query: ({ id, ...payload }) => ({
         url: `/order/request/${id}/close`,
         method: "PUT",
         body: payload,
       }),
     }),
     updateOrderRequestReopen: builder.mutation({
-      query: ({ id, payload }) => ({
+      query: ({ id, ...payload }) => ({
         url: `/order/request/${id}/reopen`,
         method: "PUT",
         body: payload,

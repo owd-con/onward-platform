@@ -9,7 +9,10 @@ interface HeaderProps {
 const Header: FC<HeaderProps> = ({ className, children }) => {
   return (
     <div
-      className={clsx("bg-base-100 border-b border-base-300 p-6", className)}
+      className={clsx(
+        "bg-base-100 border-b border-base-300 p-4 lg:p-6",
+        className
+      )}
     >
       {children}
     </div>

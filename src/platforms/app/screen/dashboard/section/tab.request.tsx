@@ -54,7 +54,7 @@ const TabRequestContent: FC<TabContentProps> = ({ data, result }) => {
   }
 
   return (
-    <div>
+    <div className="w-full">
       {data?.map((d, i) => {
         const statusLabel =
           d?.status === "offered" && d?.is_shipper_accepted
@@ -123,8 +123,8 @@ const TabRequestContent: FC<TabContentProps> = ({ data, result }) => {
                   {d?.origin?.name}
                 </div>
               </div>
-              <div className="absolute top-2 left-1/5 w-1/3 px-1">
-                <IconLineArrow />
+              <div className="absolute top-2 left-1/6 w-1/2 px-1">
+                <IconLineArrow className="w-full" />
               </div>
               <div className="w-1/3">
                 <div className="text-xs font-semibold leading-5 text-base-content/70">

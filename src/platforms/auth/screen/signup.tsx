@@ -115,7 +115,7 @@ const SignUpScreen = () => {
 
   useEffect(() => {
     if (step === 1) {
-      getUsergroup({});
+      getUsergroup();
     }
   }, [step]);
 

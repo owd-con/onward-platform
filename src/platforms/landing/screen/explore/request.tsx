@@ -29,16 +29,22 @@ import {
 
 import { useServicesCategory } from "@/services/services/category/hooks";
 import { useServices } from "@/services/services/hooks";
-import type { Area, ServiceCategory, ServiceType } from "@/services/types";
+import type {
+  Area,
+  FreightTerm,
+  ServiceCategory,
+  ServiceType,
+} from "@/services/types";
 
 import RemoteDropdown from "../../components/ui/remote-dropdown";
 import { categoryOptions, imoClass, serviceOptions } from "./components/option";
 import type { SelectOptionValue } from "./components/types";
 import { AreaOptions } from "../../components/ui/area";
-import { toNum } from "./components/helper";
+import { isFieldVisible, toNum } from "./components/helper";
 import { useOrderRequest } from "@/services/order/request/hooks";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/services/store";
+import { useOrderFreight } from "@/services/order/freight/hooks";
 
 const RequestScreen = () => {
   const { i18n } = useTranslation();
@@ -62,6 +68,9 @@ const RequestScreen = () => {
     getServicesList: getServicesListVariant,
     getServicesListResult: servicesVariantResult,
   } = useServices();
+
+  const { getOrderFreightTerms, getOrderFreightTermsResult } =
+    useOrderFreight();
 
   const { createOrderRequest, createOrderRequestResult } = useOrderRequest();
 
@@ -99,10 +108,12 @@ const RequestScreen = () => {
     weight: string;
     container_quantity: string;
     quantity_of_truck: string;
+    volume: string;
   }>({
     weight: "0",
     container_quantity: "0",
     quantity_of_truck: "0",
+    volume: "0",
   });
 
   const [items, setItems] = useState<
@@ -129,6 +140,7 @@ const RequestScreen = () => {
 
   const [origin, setOrigin] = useState<Area | null>(null);
   const [destination, setDestination] = useState<Area | null>(null);
+  const [freight, setFreight] = useState<FreightTerm | null>(null);
 
   const [shippingAt, setShippingAt] = useState<Dayjs | null>(null);
   const [expiredAt, setExpiredAt] = useState<Dayjs | null>(null);
@@ -151,7 +163,7 @@ const RequestScreen = () => {
   const areaType = {
     ROAD: "",
     SEA: "seaport",
-    AIR: "airpot",
+    AIR: "airport",
   }[serviceOpt];
 
   const fetchData = (page?: number, search?: string) => {
@@ -172,6 +184,15 @@ const RequestScreen = () => {
       getServicesListVariant({
         level: "variant",
         parent_id: service?.id,
+        page,
+        search,
+      });
+    }
+  };
+
+  const fetchDataFreight = (page?: number, search?: string) => {
+    if (service) {
+      getOrderFreightTerms({
         page,
         search,
       });
@@ -261,14 +282,13 @@ const RequestScreen = () => {
       shipping_at: shippingAt?.format("YYYY-MM-DD") ?? null,
       expired_at: expiredAt?.format("YYYY-MM-DD") ?? null,
 
-      // location (beda case SEA / non-SEA)
-      origin_id: serviceOpt === "SEA" ? null : origin?.id,
-      origin_port_id: serviceOpt === "SEA" ? origin?.id : null,
-      destination_id: serviceOpt === "SEA" ? null : destination?.id,
-      destination_port_id: serviceOpt === "SEA" ? destination?.id : null,
+      origin_id: origin?.id,
+      // origin_port_id: serviceOpt === "AIR" ? origin?.id : null,
+      destination_id: destination?.id,
+      // destination_port_id: serviceOpt === "AIR" ? destination?.id : null,
 
       // freight terms (lookup setelah aturan)
-      freight_terms_id: null,
+      freight_terms_id: freight?.id,
 
       // shipping option
       by_units: byUnit,
@@ -588,6 +608,7 @@ const RequestScreen = () => {
                 setCont(null);
                 setVD([]);
                 setBU(false);
+                setFreight(null);
               }}
               className="!grid grid-cols-3 lg:grid-cols-3"
               activeClassName="!border-primary !text-primary !font-semibold"
@@ -669,11 +690,11 @@ const RequestScreen = () => {
               </div>
             )}
 
-            {byUnit === false && (
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 mb-2">
+            {/* {byUnit === false && (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-2">
                 <Input
                   required
-                  label="WEIGHT"
+                  label="weight"
                   placeholder="0"
                   suffix="kg"
                   type="number"
@@ -703,6 +724,10 @@ const RequestScreen = () => {
                       "shipping_info.container_quantity"
                     ] as string
                   }
+                  hidden={
+                    service?.name === "Full Truck Load" ||
+                    service?.name === "Less Truck Load"
+                  }
                 />
 
                 <Input
@@ -722,9 +747,164 @@ const RequestScreen = () => {
                       "shipping_info.quantity_of_truck"
                     ] as string
                   }
+                  hidden={
+                    service?.name === "Full Container Load" ||
+                    service?.name === "Less Truck Load"
+                  }
+                />
+
+                <Input
+                  required
+                  label="volume"
+                  placeholder="0"
+                  type="number"
+                  value={shipInfo.volume}
+                  onChange={(e) =>
+                    setSI({
+                      ...shipInfo,
+                      volume: e.target.value,
+                    })
+                  }
+                  error={FormState.errors["shipping_info.volume"] as string}
+                  hidden={
+                    (serviceOpt == "ROAD" &&
+                      (service?.name === "Full Container Load" ||
+                        service?.name === "Full Truck Load")) ||
+                    (serviceOpt == "AIR" && service?.name === "ULD COntainer")
+                  }
                 />
               </div>
-            )}
+            )} */}
+
+            <div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-2">
+                {isFieldVisible(
+                  "weight",
+                  serviceOpt,
+                  service?.name,
+                  byUnit
+                ) && (
+                  <Input
+                    required
+                    label="Weight"
+                    placeholder="0"
+                    suffix="kg"
+                    type="number"
+                    value={shipInfo.weight}
+                    onChange={(e) =>
+                      setSI({
+                        ...shipInfo,
+                        weight: e.target.value,
+                      })
+                    }
+                    error={FormState.errors["shipping_info.weight"] as string}
+                  />
+                )}
+
+                {isFieldVisible(
+                  "container_quantity",
+                  serviceOpt,
+                  service?.name,
+                  byUnit
+                ) && (
+                  <Input
+                    required
+                    label="Container Quantity"
+                    placeholder="0"
+                    type="number"
+                    value={shipInfo.container_quantity}
+                    onChange={(e) =>
+                      setSI({
+                        ...shipInfo,
+                        container_quantity: e.target.value,
+                      })
+                    }
+                    error={
+                      FormState.errors[
+                        "shipping_info.container_quantity"
+                      ] as string
+                    }
+                  />
+                )}
+
+                {isFieldVisible(
+                  "quantity_of_truck",
+                  serviceOpt,
+                  service?.name,
+                  byUnit
+                ) && (
+                  <Input
+                    required
+                    label="Quantity of Truck"
+                    placeholder="0"
+                    type="number"
+                    value={shipInfo.quantity_of_truck}
+                    onChange={(e) =>
+                      setSI({
+                        ...shipInfo,
+                        quantity_of_truck: e.target.value,
+                      })
+                    }
+                    error={
+                      FormState.errors[
+                        "shipping_info.quantity_of_truck"
+                      ] as string
+                    }
+                  />
+                )}
+
+                {isFieldVisible(
+                  "volume",
+                  serviceOpt,
+                  service?.name,
+                  byUnit
+                ) && (
+                  <Input
+                    required
+                    label="Volume"
+                    placeholder="0"
+                    type="number"
+                    value={shipInfo.volume}
+                    onChange={(e) =>
+                      setSI({
+                        ...shipInfo,
+                        volume: e.target.value,
+                      })
+                    }
+                    error={FormState.errors["shipping_info.volume"] as string}
+                  />
+                )}
+
+                {/* {isFieldVisible(
+                  "freight_terms_id",
+                  serviceOpt,
+                  service?.name,
+                  byUnit
+                ) && (
+                  <Select
+                    required
+                    label="Freight Terms"
+                    value={shipInfo.freight_terms_id}
+                    onChange={(val) =>
+                      setSI({
+                        ...shipInfo,
+                        freight_terms_id: val,
+                      })
+                    }
+                    error={
+                      FormState.errors[
+                        "shipping_info.freight_terms_id"
+                      ] as string
+                    }
+                    // isi options dari API: /order/freight-terms?type=DTD|DTP|PTD|PTP
+                    options={freightTerms.map((f) => ({
+                      label: f.name,
+                      value: f.id,
+                    }))}
+                  />
+                )} */}
+              </div>
+            </div>
 
             {byUnit === true && (
               <div>
@@ -845,27 +1025,6 @@ const RequestScreen = () => {
             )}
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3">
-              <AreaOptions
-                required
-                label="From"
-                placeholder="Pengambilan"
-                value={origin}
-                onChange={setOrigin}
-                prefix={<IconDot className="h-5 w-5 text-info" />}
-                type={areaType}
-                error={FormState.errors?.origin_id as string}
-              />
-              <AreaOptions
-                required
-                label="To"
-                placeholder="Tujuan"
-                value={destination}
-                onChange={setDestination}
-                prefix={<IconLocation className="h-5 w-5 text-accent" />}
-                type={areaType}
-                error={FormState.errors?.destination_id as string}
-              />
-
               <DatePicker
                 required
                 label="shipping at"
@@ -897,6 +1056,55 @@ const RequestScreen = () => {
                 className="flex-1"
                 error={FormState.errors?.expired_at as string}
               />
+
+              <AreaOptions
+                required
+                label="From"
+                placeholder="Pengambilan"
+                value={origin}
+                onChange={setOrigin}
+                prefix={<IconDot className="h-5 w-5 text-info" />}
+                type={areaType}
+                error={FormState.errors?.origin_id as string}
+              />
+
+              <AreaOptions
+                required
+                label="To"
+                placeholder="Tujuan"
+                value={destination}
+                onChange={setDestination}
+                prefix={<IconLocation className="h-5 w-5 text-accent" />}
+                type={areaType}
+                error={FormState.errors?.destination_id as string}
+              />
+
+              {isFieldVisible(
+                "freight_terms_id",
+                serviceOpt,
+                service?.name,
+                byUnit
+              ) && (
+                <RemoteDropdown<FreightTerm>
+                  prefix={<IconSearch className="h-5 w-5" />}
+                  label="freight terms"
+                  placeholder="select or search from dropdown"
+                  value={freight}
+                  onChange={setFreight}
+                  onClear={() => {
+                    setFreight(null);
+                  }}
+                  getLabel={(item) => `${item?.code} - ${item?.description}`}
+                  renderItem={(item) => (
+                    <div className={clsx("flex place-items-center")}>
+                      {item?.code} - {item?.description}
+                    </div>
+                  )}
+                  fetchData={fetchDataFreight}
+                  hook={getOrderFreightTermsResult}
+                  error={FormState.errors?.freight_terms_id as string}
+                />
+              )}
             </div>
           </div>
 

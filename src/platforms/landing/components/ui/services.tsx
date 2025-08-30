@@ -55,7 +55,7 @@ const ServicesOptions: React.FC<ServicesOptionsProps> = ({
             }
           }}
           onFocus={() => {
-            getServices({});
+            getServices();
             setOpen(true);
           }}
         />

@@ -1,3 +1,4 @@
+import { orderFreightApi } from './order/freight/api';
 import { orderApi } from './order/api';
 import { servicesCategoryApi } from './services/category/api';
 import { orderRequestApi } from './order/request/api';
@@ -27,7 +28,8 @@ const apiReducers = {
   [usergroupApi.reducerPath]: usergroupApi.reducer,
   [orderRequestApi.reducerPath]: orderRequestApi.reducer,
   [servicesCategoryApi.reducerPath]: servicesCategoryApi.reducer,
-  [orderApi.reducerPath]: orderApi.reducer
+  [orderApi.reducerPath]: orderApi.reducer,
+  [orderFreightApi.reducerPath]: orderFreightApi.reducer
 };
 
 const sliceReducers = {

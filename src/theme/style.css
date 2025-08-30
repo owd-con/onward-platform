@@ -11,7 +11,7 @@
 
 @plugin 'daisyui' {
   logs: true;
-  exclude: input, modal, drawer, table;;
+  exclude: input, modal, drawer, table;
 }
 
 @plugin "daisyui/theme" {

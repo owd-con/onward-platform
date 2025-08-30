@@ -3,6 +3,7 @@ export { default as IconAirport } from "./airport.svg?react";
 export { default as IconAnchor } from "./anchor.svg?react";
 export { default as IconArrowTopRight } from "./arrow-top-right.svg?react";
 export { default as IconBox } from "./box.svg?react";
+export { default as IconBoxWing } from "./box-wing.svg?react";
 export { default as IconBuildingFill } from "./building-fill.svg?react";
 export { default as IconCashOff } from "./cash-off.svg?react";
 export { IconCheckCircle } from "./check-circle";

@@ -1,7 +1,16 @@
+import clsx from "clsx";
 import type { ReactNode } from "react";
 
-const Footer = ({ children }: { children: ReactNode }) => {
-  return <div className="flex justify-end gap-2">{children}</div>;
+const Footer = ({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) => {
+  return (
+    <div className={clsx("flex justify-end gap-2", className)}>{children}</div>
+  );
 };
 
 export default Footer;

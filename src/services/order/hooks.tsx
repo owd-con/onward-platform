@@ -4,7 +4,7 @@ export const useOrder = () => {
   const [triggerGetOrderDashboard, getOrderDashboardResult] =
     useLazyGetOrderDashboardQuery();
 
-  const getOrderDashboard = async (params: object) => {
+  const getOrderDashboard = async (params?: object) => {
     try {
       await triggerGetOrderDashboard(params).unwrap();
     } catch (err) {

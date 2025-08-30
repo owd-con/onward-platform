@@ -73,7 +73,7 @@ function buildEndpointSnippet(endpointName, httpMethod, apiPath) {
       query: ({ ${apiPath
         .match(/:([a-zA-Z_]+)/g)
         .map((p) => p.slice(1))
-        .join(", ")}, params }) => ({
+        .join(", ")}, ...params }) => ({
           url: \`${apiPath.replace(/:([a-zA-Z_]+)/g, "${$1}")}\`,
           method: '${httpMethod}',
           params
@@ -94,7 +94,7 @@ function buildEndpointSnippet(endpointName, httpMethod, apiPath) {
         query: ({ ${apiPath
           .match(/:([a-zA-Z_]+)/g)
           .map((p) => p.slice(1))
-          .join(", ")}, payload }) => ({
+          .join(", ")}, ...payload }) => ({
           url: \`${apiPath.replace(/:([a-zA-Z_]+)/g, "${$1}")}\`,
           method: '${httpMethod}',
           body: payload
@@ -204,7 +204,7 @@ const generateHookFunction = (endpointName, type) => {
       fnName
     )}, ${fnName}Result] = useLazy${toPascalCase(fnName)}Query();
 
-    const ${fnName} = async ({id, params}: {id: string | number; params: object}) => {
+    const ${fnName} = async ({id, params}: {id: string | number; params?: object}) => {
       try {
         await trigger${toPascalCase(fnName)}({id, params}).unwrap();
       } catch(err) {
@@ -218,7 +218,7 @@ const generateHookFunction = (endpointName, type) => {
       fnName
     )}, ${fnName}Result] = useLazy${toPascalCase(fnName)}Query();
 
-    const ${fnName} = async (params: object) => {
+    const ${fnName} = async (params?: object) => {
       try {
         await trigger${toPascalCase(fnName)}(params).unwrap();
       } catch(err) {
@@ -235,7 +235,7 @@ const generateHookFunction = (endpointName, type) => {
 
   const ${fnName} = async (${
       hasParams
-        ? "{ id, payload }: { id: string | number; payload: object }"
+        ? "{ id, payload }: { id: string | number; payload?: object }"
         : "payload: object"
     }) => {
     try {

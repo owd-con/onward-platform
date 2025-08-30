@@ -1,7 +1,18 @@
+import clsx from "clsx";
 import type { ReactNode } from "react";
 
-const Header = ({ children }: { children: ReactNode }) => {
-  return <div className="text-lg font-semibold mb-4">{children}</div>;
+const Header = ({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) => {
+  return (
+    <div className={clsx("text-lg font-semibold mb-4", className)}>
+      {children}
+    </div>
+  );
 };
 
 export default Header;

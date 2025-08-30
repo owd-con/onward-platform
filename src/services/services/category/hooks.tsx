@@ -13,7 +13,7 @@ export const useServicesCategory = () => {
   const [triggerGetServicesCategory, getServicesCategoryResult] =
     useLazyGetServicesCategoryQuery();
 
-  const getServicesCategory = async (params: object) => {
+  const getServicesCategory = async (params?: object) => {
     try {
       await triggerGetServicesCategory(params).unwrap();
     } catch (err) {
@@ -29,7 +29,7 @@ export const useServicesCategory = () => {
     params,
   }: {
     id: string | number;
-    params: object;
+    params?: object;
   }) => {
     try {
       await triggerShowServicesCategory({ id, params }).unwrap();
@@ -63,7 +63,7 @@ export const useServicesCategory = () => {
     payload,
   }: {
     id: string | number;
-    payload: object;
+    payload?: object;
   }) => {
     try {
       await removeServicesCategoryMutation({ id, payload }).unwrap();

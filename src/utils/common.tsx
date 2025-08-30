@@ -1,4 +1,5 @@
 import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
 
 export const currencyFormat = (
   value: string | number | null | undefined,
@@ -34,4 +35,10 @@ export function dateFormat(
   }
 
   return date.format(format);
+}
+
+export function postedAgo(date: string | Date): string {
+  dayjs.extend(relativeTime);
+
+  return `Posted ${dayjs(date).fromNow()}`;
 }
