@@ -55,10 +55,9 @@ export const orderRequestApi = createApi({
       }),
     }),
     showOrderRequestOffer: builder.query({
-      query: ({ id, ...params }) => ({
+      query: ({ id }) => ({
         url: `/order/request/${id}/offer`,
         method: "GET",
-        params,
       }),
     }),
   }),

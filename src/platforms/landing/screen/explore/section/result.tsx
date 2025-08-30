@@ -61,7 +61,7 @@ const ResultCard: React.FC<ResultPricingProps> = ({ data }) => {
       </div>
 
       <div className="flex place-items-end mt-5">
-        <div className="flex-1">
+        <div className="pe-20 flex-1">
           <RouteLine routes={data?.routes ?? undefined} />
         </div>
         <div>

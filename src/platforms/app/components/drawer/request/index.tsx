@@ -1,4 +1,4 @@
-import { Button, Drawer } from "@/components";
+import { Badge, Button, Drawer, Tabs, type TabsItem } from "@/components";
 import { type FC, useEffect, useState } from "react";
 
 import { RequestDetailBody, RequestDetailHeader } from "./detail";
@@ -17,6 +17,24 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
   const [data, setData] = useState<OrderRequest | null>(null);
 
   const [view, setView] = useState<string>("detail");
+
+  const items: TabsItem[] = [
+    {
+      label: "Informarion",
+      value: "detail",
+    },
+    {
+      label: (
+        <div className="flex gap-2.5">
+          Offer List{" "}
+          {(data?.total_offers as number) > 0 && (
+            <Badge size="xs">{data?.total_offers}</Badge>
+          )}
+        </div>
+      ),
+      value: "offer",
+    },
+  ];
 
   useEffect(() => {
     showOrderRequest({ id });
@@ -49,38 +67,24 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
         <div className="flex-1 flex flex-col py-6 space-y-6 bg-base min-h-0">
           <RequestDetailHeader data={data} />
 
-          <div className="bg-base-200 border-t border-b border-base-300 px-6 py-2 flex justify-start gap-2">
-            <Button
-              size="xs"
-              variant="primary"
-              className={
-                view === "detail" ? "bg-primary text-primary-content" : ""
-              }
-              styleType="ghost"
-              onClick={() => changeView("detail")}
-            >
-              Details
-            </Button>
-            <Button
-              size="xs"
-              variant="primary"
-              className={
-                view === "offer" ? "bg-primary text-primary-content" : ""
-              }
-              styleType="ghost"
-              onClick={() => changeView("offer")}
-            >
-              See Offers
-            </Button>
-          </div>
-
-          <div className="flex-1 overflow-y-auto min-h-0 h-full scrollbar-hide">
-            {view === "detail" ? (
-              <RequestDetailBody data={data} />
-            ) : (
-              <RequestOffer id={id} />
-            )}
-          </div>
+          <Tabs
+            size="sm"
+            value={view}
+            onChange={changeView}
+            items={items}
+            tabWrapperClass="flex-row border-b border-base-200 px-4 mb-5"
+            tabClass="py-2 lg:py-0 "
+            variant="bordered"
+            className="h-full"
+          >
+            <div className="w-full overflow-y-auto scrollbar-hide space-y-3">
+              {view === "detail" ? (
+                <RequestDetailBody data={data} />
+              ) : (
+                <RequestOffer id={id} />
+              )}
+            </div>
+          </Tabs>
         </div>
       </div>
     </Drawer>

@@ -1,39 +1,62 @@
-import { dateFormat } from "@/utils/common";
 import React from "react";
-import { modaIcon, statusBadge } from "../../utils";
-import type { OrderRequest } from "@/services/types";
 import clsx from "clsx";
+
+import { postedAgo } from "@/utils/common";
+import type { OrderRequest, Route } from "@/services/types";
+import RouteLine from "@/platforms/landing/components/ui/routeLine";
+
+import { modaIcon, statusBadge } from "../../utils";
+import { fieldCargo, fieldTypeDetail } from "./helper";
 
 export const RequestDetailHeader = ({ data }: { data: OrderRequest }) => {
   return (
-    <div className="px-6 flex items-start justify-between gap-4">
-      <div className="flex items-center gap-4">
-        <div className="flex-shrink-0">
-          {modaIcon(data.service?.mode ?? "ROAD")}
-        </div>
-        <div className="space-y-1">
-          <div className="text-xl font-bold text-primary">{data.code}</div>
-          <div className="flex flex-wrap gap-2 text-xs">
-            {data.service?.alias_name && (
-              <span className="badge badge-ghost border border-base-300 badge-xs">
-                {data.service.alias_name}
-              </span>
-            )}
-            {data.delivery_type && (
-              <span className="badge badge-ghost border border-base-300 badge-xs">
-                {data.delivery_type}
-              </span>
-            )}
-            {statusBadge(data.status ?? "")}
+    <div className="px-6 flex flex-col gap-4 ">
+      <div className="bg-base-200 px-4 py-2 rounded-xl space-y-2">
+        <div className="flex place-items-center place-content-between">
+          <div className="text-xs font-semibold leading-4 text-base-content/70">
+            {postedAgo(data?.created_at as string)}
           </div>
+          <div>{statusBadge(data.status as string)}</div>
         </div>
-      </div>
-      <div className="flex items-center gap-2 h-full self-center">
-        <div className="rounded-field bg-info text-info-content flex flex-col items-center px-2 py-1">
-          <span className="text-sm font-semibold">
-            {data.total_offers ?? 0}
-          </span>
-          <span className="text-[10px] font-semibold opacity-80">offers</span>
+        <div className="font-bold text-base leading-6 text-primary">
+          Request Information
+        </div>
+        <div className="grid grid-cols-5 lg:grid-cols-9">
+          <div className="">{modaIcon(data?.service?.mode as string)}</div>
+          <div className="col-span-4 lg:col-span-8 grid grid-cols-2 lg:grid-cols-4">
+            <div className={clsx("px-3 py-1 border-s border-base-300")}>
+              <div className="text-xs font-semibold leading-4 text-base-content/50">
+                Request ID
+              </div>
+              <div className="text-xs font-bold leading-4 text-base-content">
+                {data?.code || "-"}
+              </div>
+            </div>
+            <div className={clsx("px-3 py-1 border-s border-base-300")}>
+              <div className="text-xs font-semibold leading-4 text-base-content/50 ">
+                Request by
+              </div>
+              <div className="text-xs font-bold leading-4 text-base-content capitalize">
+                {data?.company?.name || "-"}
+              </div>
+            </div>
+            <div className={clsx("px-3 py-1 border-s border-base-300")}>
+              <div className="text-xs font-semibold leading-4 text-base-content/50">
+                Bussiness
+              </div>
+              <div className="text-xs font-bold leading-4 text-base-content">
+                {data?.company?.entities || "-"}
+              </div>
+            </div>
+            <div className={clsx("px-3 py-1 border-s border-base-300")}>
+              <div className="text-xs font-semibold leading-4 text-base-content/50">
+                Big Offer
+              </div>
+              <div className="text-xs font-bold leading-4 text-base-content">
+                {data?.total_offers} Offer(s)
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -44,183 +67,47 @@ export const RequestDetailBody = ({ data }: { data: OrderRequest }) => {
   const isCarrierWinner = !!data.carrier;
 
   return (
-    <div className="space-y-6">
-      <div className="px-6">
-        <div className="grid grid-cols-2 md:grid-cols-2 gap-6">
-          <Section title="Request Information">
-            <InfoItem label="Company" value={data.company?.name} />
-            <InfoItem label="Phone" value={data.company?.phone} />
-            <InfoItem
-              label="Owner"
-              value={data.company?.owner_user?.display_name}
-            />
-            <InfoItem label="Email" value={data.company?.owner_user?.email} />
-          </Section>
+    <div className="px-6 space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Section
+          title="Shipment Overview"
+          className="grid grid-cols-2 lg:grid-cols-1"
+        >
+          {fieldTypeDetail(data).map((render, i) => (
+            <InfoItem label={render.title} value={render.field} key={i} />
+          ))}
+        </Section>
 
-          <Section
-            title={
-              isCarrierWinner ? "Carrier (Winner Bid)" : "Bidding Information"
-            }
-          >
-            {isCarrierWinner ? (
-              <>
-                <InfoItem label="Company" value={data.carrier?.name} />
-                <InfoItem label="Phone" value={data.carrier?.phone} />
-                <InfoItem
-                  label="Owner"
-                  value={data.carrier?.owner_user?.display_name}
-                />
-                <InfoItem
-                  label="Email"
-                  value={data.carrier?.owner_user?.email}
-                />
-              </>
-            ) : (
-              <>
-                <InfoItem
-                  label="Created At"
-                  value={dateFormat(data.created_at)}
-                />
-                <InfoItem
-                  label="Expired Date"
-                  value={dateFormat(data.expired_date, "DD/MM/YYYY")}
-                />
-              </>
-            )}
-          </Section>
-        </div>
-      </div>
-
-      {/* Shipment Information */}
-      <div className="p-6 bg-base-200 border-t border-b border-base-300">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
-          <InfoItem label="Origin" value={data.origin?.alias_name as string} />
-          <InfoItem
-            label="Destination"
-            value={data.destination?.alias_name as string}
-          />
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 border-t pt-4 border-base-300 gap-6 mb-4">
-          <InfoItem label="Delivery Type" value={data.delivery_type} />
-          <InfoItem label="Service" value={data.service?.name as string} />
-          <InfoItem label="Mode" value={data.service?.mode as string} />
-          <InfoItem
-            label="Freight Terms"
-            value={data.freight_terms?.description}
-          />
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-4">
-          <InfoItem
-            label="Shipping Date"
-            value={dateFormat(data.shipping_date, "DD/MM/YYYY")}
-          />
-          <InfoItem
-            label="Insurance"
-            value={data.associated_services?.is_insurance ? "Yes" : "No"}
-          />
-          <InfoItem
-            label="Certification"
-            value={data.associated_services?.is_certification ? "Yes" : "No"}
-          />
-          <InfoItem
-            label="Inspection"
-            value={
-              data.associated_services?.is_inspection_services ? "Yes" : "No"
-            }
-          />
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          <InfoItem label="Total Volume" value={data.volume?.toString()} />
-          <InfoItem label="Total Weight" value={data.weight?.toString()} />
-          {data.service?.mode === "ROAD" &&
-            data.service.alias_name === "FTL" && (
-              <InfoItem
-                label="Quantity of Truck"
-                value={data.quantity_of_truck?.toString()}
-              />
-            )}
-          {data.service?.mode === "SEA" &&
-            data.service.alias_name === "FCL" && (
-              <InfoItem
-                label="Quantity of Container"
-                value={data.container_quantity}
-              />
-            )}
-        </div>
-      </div>
-
-      {/* Cargo Info and Notes */}
-      <div className="px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
         <Section
           title="Cargo Information"
-          className="grid grid-cols-2 md:grid-cols-1"
+          className="grid grid-cols-2 lg:grid-cols-1"
         >
-          {data.category?.hs_code && (
-            <InfoItem label="HS Code" value={data.category.hs_code} />
-          )}
-          {data.category?.name_en && (
-            <InfoItem label="HS Category" value={data.category.name_en} />
-          )}
-          <InfoItem label="Category" value={data.type_category} />
-
-          {data.type_category === "hazardous" && (
-            <>
-              <InfoItem
-                label="IMO Class"
-                value={data.type_category_detail?.imo_class || "-"}
-              />
-              <InfoItem
-                label="UN Number"
-                value={data.type_category_detail?.un_number?.toString() || "-"}
-              />
-            </>
-          )}
-
-          {data.type_category === "perishable" && (
-            <>
-              <InfoItem
-                label="Temperature Regime"
-                value={`${
-                  data.type_category_detail?.temperature_regime ?? "-"
-                } °C`}
-              />
-              <InfoItem
-                label="Humidity"
-                value={`${data.type_category_detail?.humidity ?? "-"} %`}
-              />
-            </>
-          )}
-
-          {data.type_category === "oversized" && (
-            <>
-              <InfoItem
-                label="Height"
-                value={`${
-                  data.type_category_detail?.dimensions_height ?? "-"
-                } m`}
-              />
-              <InfoItem
-                label="Length"
-                value={`${
-                  data.type_category_detail?.dimensions_length ?? "-"
-                } m`}
-              />
-              <InfoItem
-                label="Width"
-                value={`${
-                  data.type_category_detail?.dimensions_width ?? "-"
-                } m`}
-              />
-            </>
-          )}
+          {fieldCargo(data).map((render, i) => (
+            <InfoItem label={render.title} value={render.field} key={i} />
+          ))}
         </Section>
 
-        <Section title="Notes">
-          <div className="p-4 border rounded bg-base-100 border-base-300 text-xs text-base-content/80">
-            {data.note || "-"}
-          </div>
-        </Section>
+        {isCarrierWinner && (
+          <Section
+            title="Carrier (Winner Bid)"
+            className="grid grid-cols-2 lg:grid-cols-1"
+          >
+            <InfoItem label="Company" value={data.carrier?.name} />
+            <InfoItem label="Phone" value={data.carrier?.phone} />
+            <InfoItem
+              label="Owner"
+              value={data.carrier?.owner_user?.display_name}
+            />
+            <InfoItem label="Email" value={data.carrier?.owner_user?.email} />
+          </Section>
+        )}
       </div>
+
+      <Section title="Route">
+        <div className="mt-8">
+          <RouteLine routes={data?.routes as Route[]} />
+        </div>
+      </Section>
     </div>
   );
 };
@@ -235,7 +122,9 @@ const Section = ({
   className?: string;
 }) => (
   <div>
-    <div className="text-primary font-semibold mb-2">{title}</div>
+    <div className="text-primary font-bold text-base leading-6 mb-2">
+      {title}
+    </div>
     <div className={clsx("space-y-2", className)}>{children}</div>
   </div>
 );
@@ -245,7 +134,7 @@ const InfoItem = ({
   value,
 }: {
   label: string;
-  value?: string | number | undefined;
+  value?: string | number | undefined | null;
 }) => (
   <div>
     <div className="font-light">{label}</div>

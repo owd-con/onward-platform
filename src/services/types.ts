@@ -316,6 +316,7 @@ export interface OrderRequest {
   created_by?: string;
   updated_at?: string;
   delivered_at?: string;
+  routes?: Route[] | null;
 }
 
 export interface FreightTerm {

@@ -117,7 +117,13 @@ function renderDot(
           </div>
         </div>
       }
-      position="top"
+      position={
+        index === 0
+          ? "right" // titik awal → tooltip di kanan
+          : index === routes.length - 1
+          ? "left" // titik akhir → tooltip di kiri
+          : "bottom" // titik tengah → tooltip di bawah
+      }
     >
       <div
         key={index}
@@ -130,19 +136,24 @@ function renderDot(
           className={clsx(
             "absolute text-center whitespace-nowrap",
             isEndpoint
-              ? "-top-6 text-sm font-semibold"
+              ? "-top-6 text-xs md:text-sm font-semibold"
               : "text-xs text-base-content/70 top-4",
-            index === 0 ? "left-0" : "left-1/2 -translate-x-1/2"
+            index === 0
+              ? "left-0" // titik awal → tooltip di kanan
+              : index === routes.length - 1
+              ? "right-0" // titik akhir → tooltip di kiri
+              : "left-1/2 -translate-x-1/2" // titik tengah → tooltip di bawah
           )}
         >
           <div className="flex items-center gap-1">
-            {getIcon(stop.area?.type)}
+            {index !== routes.length - 1 && getIcon(stop.area?.type)}
             <span>
               {stop.area?.name}
               {/* {stop.area?.administrative_area?.country
               ? `, ${stop.area?.administrative_area.country}`
               : ""} */}
             </span>
+            {index === routes.length - 1 && getIcon(stop.area?.type)}
           </div>
         </div>
       </div>
@@ -161,7 +172,7 @@ const RouteLine: React.FC<RouteLineProps> = ({ routes = [] }) => {
   }
 
   return (
-    <div className="relative flex items-center w-5/6 pb-2">
+    <div className="relative flex items-center pb-2">
       {routes.map((stop, i) => (
         <React.Fragment key={i}>
           {/* Titik */}

@@ -123,15 +123,9 @@ export const useOrderRequest = () => {
   const [triggerShowOrderRequestOffer, showOrderRequestOfferResult] =
     useLazyShowOrderRequestOfferQuery();
 
-  const showOrderRequestOffer = async ({
-    id,
-    params,
-  }: {
-    id: string | number;
-    params?: object;
-  }) => {
+  const showOrderRequestOffer = async ({ id }: { id: string | number }) => {
     try {
-      await triggerShowOrderRequestOffer({ id, params }).unwrap();
+      await triggerShowOrderRequestOffer({ id }).unwrap();
     } catch (err) {
       if (import.meta.env.DEV) console.error("error:", err);
     }

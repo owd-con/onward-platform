@@ -8,13 +8,14 @@ import {
   type BadgeVariant,
 } from "@/components";
 
-import type { OrderRequest } from "@/services/types";
+import type { OrderRequest, Route } from "@/services/types";
 import { IconPlane, IconShipFill, IconShippingFast } from "@/assets/icons";
 import { fieldType } from "./helper";
 import clsx from "clsx";
 import { postedAgo } from "@/utils/common";
 import { useOrderRequest } from "@/services/order/request/hooks";
 import { useDrawerDetail } from "@/platforms/app/components/drawer";
+import RouteLine from "@/platforms/landing/components/ui/routeLine";
 
 interface CardRequestProps {
   data: OrderRequest;
@@ -215,7 +216,16 @@ const CardRequest: FC<CardRequestProps> = ({ data, reload }) => {
           </div>
         </div>
 
-        <div>rute</div>
+        <div className="mt-8">
+          <RouteLine
+            routes={
+              [
+                { area: { ...data.origin } },
+                { area: { ...data.destination } },
+              ] as Route[]
+            }
+          />
+        </div>
       </div>
 
       <div className="px-4 py-2 border-t border-base-200 bg-base-200 grid grid-cols-1 lg:grid-cols-3 items-center gap-3 lg:gap-0">

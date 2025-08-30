@@ -52,7 +52,7 @@ export const Tabs = ({
             "top-center": "-ms-2 indicator-center",
             "top-end": "indicator-top indicator-end",
             "middle-start": "-mt-2 indicator-middle indicator-start",
-            "middle-center": "-ms-2 -mt-2 indicator-middle indicator-center",
+            "middle-center": "-mt-2 indicator-middle indicator-center",
             "middle-end": "-mt-2 indicator-middle indicator-end",
             "bottom-start": "indicator-bottom indicator-start",
             "bottom-center": "-ms-2 indicator-bottom indicator-center",
