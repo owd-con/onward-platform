@@ -1,21 +1,17 @@
-import { useEffect, type FC, type JSX } from "react";
-
-import {
-  Badge,
-  Button,
-  Modal,
-  useEnigmaUI,
-  type BadgeVariant,
-} from "@/components";
-
-import type { OrderRequest, Route } from "@/services/types";
-import { IconPlane, IconShipFill, IconShippingFast } from "@/assets/icons";
-import { fieldType } from "./helper";
+import { useEffect, type FC } from "react";
 import clsx from "clsx";
+
+import { fieldType } from "./helper";
+
 import { postedAgo } from "@/utils/common";
+import type { OrderRequest, Route } from "@/services/types";
 import { useOrderRequest } from "@/services/order/request/hooks";
+
+import { Button, Modal, useEnigmaUI } from "@/components";
+
 import { useDrawerDetail } from "@/platforms/app/components/drawer";
 import RouteLine from "@/platforms/landing/components/ui/routeLine";
+import { modaIcon, statusBadge } from "@/platforms/app/components/utils";
 
 interface CardRequestProps {
   data: OrderRequest;
@@ -32,25 +28,6 @@ const CardRequest: FC<CardRequestProps> = ({ data, reload }) => {
     updateOrderRequestReopen,
     updateOrderRequestReopenResult,
   } = useOrderRequest();
-
-  const icon: Record<string, JSX.Element> = {
-    ROAD: <IconShippingFast className="h-8 w-8" />,
-    SEA: <IconShipFill className="h-8 w-8" />,
-    AIR: <IconPlane className="h-8 w-8" />,
-  };
-
-  const iconBadge: Record<string, string> = {
-    ROAD: "bg-primary",
-    AIR: "bg-accent",
-    SEA: "bg-info",
-  };
-
-  const badge: Record<string, string> = {
-    submitted: "info",
-    offered: "accent",
-    accepted: "primary",
-    "waiting carrier approval": "warning",
-  };
 
   const statusLabel =
     data?.status === "offered" && data?.is_shipper_accepted
@@ -173,28 +150,12 @@ const CardRequest: FC<CardRequestProps> = ({ data, reload }) => {
           <div className="text-xs font-semibold leading-4 text-base-content/70">
             {postedAgo(data?.created_at as string)}
           </div>
-          <div>
-            <Badge
-              variant={badge[statusLabel ?? "submitted"] as BadgeVariant}
-              appearance="soft"
-              className="capitalize"
-              size="sm"
-            >
-              {statusLabel}
-            </Badge>
-          </div>
+          <div>{statusBadge(statusLabel as string)}</div>
         </div>
 
         <div className="grid grid-cols-8 items-center ">
-          <div className="row-span-2 hidden lg:block">
-            <div
-              className={clsx(
-                "h-19 w-19 flex place-items-center place-content-center text-base-100 rounded",
-                iconBadge[data?.service?.mode ?? "ROAD"]
-              )}
-            >
-              {icon[data?.service?.mode ?? "ROAD"]}
-            </div>
+          <div className="row-span-2 hidden lg:block ">
+            {modaIcon(data?.service?.mode as string, "lg")}
           </div>
           <div className="col-span-8 lg:col-span-7 grid lg:grid-cols-3 grid-cols-2">
             {fieldType(data).map((field, ix) => (

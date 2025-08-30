@@ -22,7 +22,9 @@ export const RequestDetailHeader = ({ data }: { data: OrderRequest }) => {
           Request Information
         </div>
         <div className="grid grid-cols-5 lg:grid-cols-9">
-          <div className="">{modaIcon(data?.service?.mode as string)}</div>
+          <div className="">
+            {modaIcon(data?.service?.mode as string, "sm")}
+          </div>
           <div className="col-span-4 lg:col-span-8 grid grid-cols-2 lg:grid-cols-4">
             <div className={clsx("px-3 py-1 border-s border-base-300")}>
               <div className="text-xs font-semibold leading-4 text-base-content/50">

@@ -59,14 +59,21 @@ export const Drawer = ({
   const positionClass = position === "right" ? "right-0" : "left-0";
 
   return createPortal(
-    <div className="fixed inset-0 z-40 bg-black/40" onClick={onClose}>
+    <div className="fixed inset-0 z-40">
+      {/* Backdrop drawer */}
+      <div
+        className="absolute inset-0 bg-black/40"
+        onClick={() => closeOnOutsideClick && onClose?.()}
+      />
+
+      {/* Drawer panel */}
       <div
         ref={ref}
         onClick={(e) => e.stopPropagation()}
         onAnimationEnd={handleAnimationEnd}
         className={`${baseDrawerClass} ${positionClass} ${animClass} ${
           className ?? ""
-        }`}
+        } z-50`}
       >
         {closeButton && (
           <button
@@ -77,7 +84,6 @@ export const Drawer = ({
             &times;
           </button>
         )}
-
         {children}
       </div>
     </div>,

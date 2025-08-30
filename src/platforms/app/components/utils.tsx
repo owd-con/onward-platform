@@ -1,41 +1,76 @@
 import { IconPlane, IconShipFill, IconShippingFast } from "@/assets/icons";
 import { Badge, type BadgeVariant } from "@/components";
+import clsx from "clsx";
 import type React from "react";
 
-export function modaIcon(moda: string): React.ReactNode {
+export function modaIcon(moda: string, size: "sm" | "lg"): React.ReactNode {
+  const sizeClass = {
+    sm: "w-10 h-10",
+    lg: "w-19 h-19",
+  }[size];
+
+  const iconSizeClass = {
+    sm: "w-5 h-5",
+    lg: "w-8 h-8",
+  }[size];
+
   switch (moda) {
     case "AIR":
       return (
-        <div className="w-10 h-10 flex items-center justify-center rounded bg-accent">
-          <IconPlane className="w-5 h-5 text-accent-content" />
+        <div
+          className={clsx(
+            "flex place-items-center place-content-center rounded bg-accent",
+            sizeClass
+          )}
+        >
+          <IconPlane className={clsx("text-accent-content", iconSizeClass)} />
         </div>
       );
 
     case "SEA":
       return (
-        <div className="w-10 h-10 flex items-center justify-center rounded bg-info">
-          <IconShipFill className="w-5 h-5 text-info-content" />
+        <div
+          className={clsx(
+            "flex place-items-center place-content-center rounded bg-info",
+            sizeClass
+          )}
+        >
+          <IconShipFill className={clsx("text-info-content", iconSizeClass)} />
         </div>
       );
 
     case "ROAD":
       return (
-        <div className="w-10 h-10 flex items-center justify-center rounded bg-primary">
-          <IconShippingFast className="w-5 h-5 text-primary-content" />
+        <div
+          className={clsx(
+            "flex place-items-center place-content-center rounded bg-primary",
+            sizeClass
+          )}
+        >
+          <IconShippingFast
+            className={clsx("text-primary-content", iconSizeClass)}
+          />
         </div>
       );
 
     default:
       return (
-        <div className="w-10 h-10 flex items-center justify-center rounded bg-primary">
-          <IconShippingFast className="w-5 h-5 text-primary-content" />
+        <div
+          className={clsx(
+            "flex place-items-center place-content-center rounded bg-primary",
+            sizeClass
+          )}
+        >
+          <IconShippingFast
+            className={clsx("text-primary-content", iconSizeClass)}
+          />
         </div>
       );
   }
 }
 
 const statusVariantMap: Record<string, BadgeVariant> = {
-  submitted: "default",
+  submitted: "info",
   offered: "accent",
   accepted: "success",
   closed: "error",
@@ -51,6 +86,7 @@ const statusVariantMap: Record<string, BadgeVariant> = {
   process: "info",
   cancelled: "error",
   completed: "success",
+  "waiting carrier approval": "warning",
 };
 
 export function statusBadge(status: string): React.ReactNode {
@@ -59,7 +95,7 @@ export function statusBadge(status: string): React.ReactNode {
   const label = normalized.replace(/_/g, " ");
 
   return (
-    <Badge variant={variant} size="xs">
+    <Badge variant={variant} size="sm" appearance="soft">
       {label}
     </Badge>
   );

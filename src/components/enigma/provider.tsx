@@ -119,7 +119,6 @@ export const EnigmaProvider = ({ children }: { children: ReactNode }) => {
     >
       {state.modal && <div key={state.modal.id}>{state.modal.content}</div>}
       {state.drawer && <div key={state.drawer.id}>{state.drawer.content}</div>}
-
       {children}
     </EnigmaContext.Provider>
   );

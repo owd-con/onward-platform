@@ -53,7 +53,12 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
   if (!data) return null;
 
   return (
-    <Drawer className="lg:w-xl w-full" open={true} onClose={onClose}>
+    <Drawer
+      className="lg:w-xl w-full"
+      open={true}
+      onClose={onClose}
+      closeOnOutsideClick={false}
+    >
       <Button
         size="sm"
         styleType="link"

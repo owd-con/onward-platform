@@ -328,3 +328,19 @@ export interface FreightTerm {
   updated_at?: string;
   is_deleted?: boolean;
 }
+
+// ---------- Pricing Offer ----------
+export interface PricingOffer {
+  id?: string;
+  request_id?: string;
+  company?: Company | null;
+  price?: number;
+  valid_until?: string;
+  sla?: number;
+  note?: string;
+  status?: string;
+  created_at?: string;
+  created_by?: string;
+  updated_at?: string;
+  request?: OrderRequest | null;
+}
