@@ -9,6 +9,7 @@ export const Drawer = ({
   position = "right",
   closeOnOutsideClick = true,
   className,
+  closeButton = false,
 }: DrawerProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [shouldRender, setShouldRender] = useState(open);
@@ -67,13 +68,16 @@ export const Drawer = ({
           className ?? ""
         }`}
       >
-        <button
-          onClick={onClose}
-          className="absolute top-3 right-3 text-gray-400 hover:text-gray-600 text-xl"
-          aria-label="Close drawer"
-        >
-          &times;
-        </button>
+        {closeButton && (
+          <button
+            onClick={onClose}
+            className="absolute top-3 right-3 text-gray-400 hover:text-gray-600 text-xl"
+            aria-label="Close drawer"
+          >
+            &times;
+          </button>
+        )}
+
         {children}
       </div>
     </div>,

@@ -7,4 +7,5 @@ export type DrawerProps = {
   position?: "left" | "right";
   closeOnOutsideClick?: boolean;
   className?: string;
+  closeButton?: boolean;
 };

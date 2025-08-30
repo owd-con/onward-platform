@@ -46,7 +46,7 @@ export const RequestDetailBody = ({ data }: { data: OrderRequest }) => {
   return (
     <div className="space-y-6">
       <div className="px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 gap-6">
           <Section title="Request Information">
             <InfoItem label="Company" value={data.company?.name} />
             <InfoItem label="Phone" value={data.company?.phone} />
@@ -100,7 +100,7 @@ export const RequestDetailBody = ({ data }: { data: OrderRequest }) => {
             value={data.destination?.alias_name as string}
           />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-4 border-t pt-4 border-base-300 gap-6 mb-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 border-t pt-4 border-base-300 gap-6 mb-4">
           <InfoItem label="Delivery Type" value={data.delivery_type} />
           <InfoItem label="Service" value={data.service?.name as string} />
           <InfoItem label="Mode" value={data.service?.mode as string} />
@@ -109,7 +109,7 @@ export const RequestDetailBody = ({ data }: { data: OrderRequest }) => {
             value={data.freight_terms?.description}
           />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-4">
           <InfoItem
             label="Shipping Date"
             value={dateFormat(data.shipping_date, "DD/MM/YYYY")}
@@ -129,7 +129,7 @@ export const RequestDetailBody = ({ data }: { data: OrderRequest }) => {
             }
           />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           <InfoItem label="Total Volume" value={data.volume?.toString()} />
           <InfoItem label="Total Weight" value={data.weight?.toString()} />
           {data.service?.mode === "ROAD" &&
@@ -151,7 +151,10 @@ export const RequestDetailBody = ({ data }: { data: OrderRequest }) => {
 
       {/* Cargo Info and Notes */}
       <div className="px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Section title="Cargo Information">
+        <Section
+          title="Cargo Information"
+          className="grid grid-cols-2 md:grid-cols-1"
+        >
           {data.category?.hs_code && (
             <InfoItem label="HS Code" value={data.category.hs_code} />
           )}
@@ -225,13 +228,15 @@ export const RequestDetailBody = ({ data }: { data: OrderRequest }) => {
 const Section = ({
   title,
   children,
+  className,
 }: {
   title: string;
   children: React.ReactNode;
+  className?: string;
 }) => (
   <div>
     <div className="text-primary font-semibold mb-2">{title}</div>
-    <div className="space-y-2">{children}</div>
+    <div className={clsx("space-y-2", className)}>{children}</div>
   </div>
 );
 

@@ -35,7 +35,7 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
   if (!data) return null;
 
   return (
-    <Drawer className="w-xl " open={true} onClose={onClose}>
+    <Drawer className="lg:w-xl w-full" open={true} onClose={onClose}>
       <Button
         size="sm"
         styleType="link"
@@ -74,8 +74,7 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
             </Button>
           </div>
 
-          {/* scroll aktif di sini */}
-          <div className="flex-1 overflow-y-auto min-h-0 scrollbar-hide">
+          <div className="flex-1 overflow-y-auto min-h-0 h-full scrollbar-hide">
             {view === "detail" ? (
               <RequestDetailBody data={data} />
             ) : (
