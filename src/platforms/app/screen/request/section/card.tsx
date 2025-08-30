@@ -14,6 +14,7 @@ import { fieldType } from "./helper";
 import clsx from "clsx";
 import { postedAgo } from "@/utils/common";
 import { useOrderRequest } from "@/services/order/request/hooks";
+import { useDrawerDetail } from "@/platforms/app/components/drawer";
 
 interface CardRequestProps {
   data: OrderRequest;
@@ -22,6 +23,7 @@ interface CardRequestProps {
 
 const CardRequest: FC<CardRequestProps> = ({ data, reload }) => {
   const { openModal, closeModal } = useEnigmaUI();
+  const { show } = useDrawerDetail();
 
   const {
     updateOrderRequestClose,
@@ -226,7 +228,7 @@ const CardRequest: FC<CardRequestProps> = ({ data, reload }) => {
           </div>
         </div>
 
-        <div className="col-span-2 grid grid-cols-2 gap-3">
+        <div className="col-span-2 flex gap-3 place-content-end">
           <Button
             size="sm"
             className="flex-1 btn-block lg:btn-wide rounded-full"
@@ -252,6 +254,7 @@ const CardRequest: FC<CardRequestProps> = ({ data, reload }) => {
             className="flex-1 btn-block lg:btn-wide rounded-full"
             styleType="outline"
             variant="primary"
+            onClick={() => show({ id: data.id as string, type: "request" })}
           >
             See detail
           </Button>

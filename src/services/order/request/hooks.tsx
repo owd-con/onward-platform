@@ -7,6 +7,7 @@ import {
   useRemoveOrderRequestMutation,
   useUpdateOrderRequestCloseMutation,
   useUpdateOrderRequestReopenMutation,
+  useLazyShowOrderRequestOfferQuery,
 } from "./api";
 
 export const useOrderRequest = () => {
@@ -118,6 +119,23 @@ export const useOrderRequest = () => {
       failureWithTimeout(err);
     }
   };
+
+  const [triggerShowOrderRequestOffer, showOrderRequestOfferResult] =
+    useLazyShowOrderRequestOfferQuery();
+
+  const showOrderRequestOffer = async ({
+    id,
+    params,
+  }: {
+    id: string | number;
+    params?: object;
+  }) => {
+    try {
+      await triggerShowOrderRequestOffer({ id, params }).unwrap();
+    } catch (err) {
+      if (import.meta.env.DEV) console.error("error:", err);
+    }
+  };
   return {
     createOrderRequest,
     createOrderRequestResult,
@@ -133,5 +151,7 @@ export const useOrderRequest = () => {
     updateOrderRequestCloseResult,
     updateOrderRequestReopen,
     updateOrderRequestReopenResult,
+    showOrderRequestOffer,
+    showOrderRequestOfferResult,
   };
 };

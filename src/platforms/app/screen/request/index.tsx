@@ -72,7 +72,7 @@ const RequestScreen = () => {
         </Button>
       </Page.Header>
       <Page.Body className="flex flex-col lg:flex-row flex-1 space-y-6 lg:space-y-0 min-h-0 lg:gap-5">
-        <div className="bg-base-100 rounded-xl p-4 shadow-xs flex-1 min-h-0 w-full h-full">
+        <div className="bg-base-100 rounded-xl p-4 shadow-xs w-full ">
           <Tabs
             value={status}
             onChange={setStatus}
@@ -128,7 +128,7 @@ const RequestScreen = () => {
             </div>
           </Tabs>
         </div>
-        <div className="bg-base-100 rounded-xl p-4 shadow-sm w-xs h-fit space-y-4">
+        <div className="bg-base-100 rounded-xl p-4 shadow-sm w-full lg:w-xs lg:h-fit space-y-4">
           <div className="border-b-2 border-base-300 border-dashed pb-4">
             <div className="text-xl font-bold leading-8">
               Reminders & Updates
