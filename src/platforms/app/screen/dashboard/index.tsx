@@ -1,19 +1,20 @@
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
 import { HiDocumentText } from "react-icons/hi2";
+import { useSelector } from "react-redux";
 
-import { Tabs, type TabsItem } from "@/components";
 import { IconHub, IconReceiptDone, IconReceiptUnpaid } from "@/assets/icons";
+import { Tabs, type TabsItem } from "@/components";
 
-import type { RootState } from "@/services/store";
 import { useOrder } from "@/services/order/hooks";
+import type { RootState } from "@/services/store";
 import type { OrderDashboard } from "@/services/types";
 
 import TabOrderContent from "./section/tab.order";
 import TabRequestContent from "./section/tab.request";
 
-import { Page } from "../../components/layout";
 import CountCard from "../../components/countCard";
+import { Page } from "../../components/layout";
+import MapContainer from "./section/maps";
 
 const DashboardScreen = () => {
   const UserState = useSelector((state: RootState) => state.auth.session);
@@ -24,22 +25,22 @@ const DashboardScreen = () => {
 
   const stats = [
     {
-      icon: <HiDocumentText size={30} className="text-base-content/80" />,
+      icon: <HiDocumentText size={30} className='text-base-content/80' />,
       title: "Active Request",
       count: data?.summary?.active_request ?? 0,
     },
     {
-      icon: <IconReceiptDone className="h-[30px] w-[30px]" />,
+      icon: <IconReceiptDone className='h-[30px] w-[30px]' />,
       title: "Active Orders",
       count: data?.summary?.active_orders ?? 0,
     },
     {
-      icon: <IconHub className="h-[30px] w-[30px]" />,
+      icon: <IconHub className='h-[30px] w-[30px]' />,
       title: "Complete Bid",
       count: data?.summary?.completed_bid ?? 0,
     },
     {
-      icon: <IconReceiptUnpaid className="h-[30px] w-[30px]" />,
+      icon: <IconReceiptUnpaid className='h-[30px] w-[30px]' />,
       title: "Unpaid Invoice",
       count: data?.summary?.unpaid_invoice ?? 0,
     },
@@ -79,40 +80,43 @@ const DashboardScreen = () => {
   }, [getOrderDashboardResult]);
 
   return (
-    <Page className="h-full flex flex-col min-h-0">
+    <Page className='h-full flex flex-col min-h-0'>
       <Page.Header>
         <div>
-          <h1 className="text-2xl font-bold leading-8 flex gap-1">
+          <h1 className='text-2xl font-bold leading-8 flex gap-1'>
             Welcome to Onward,
-            <div className="!capitalize"> {UserState?.user?.first_name}</div>
+            <div className='!capitalize'> {UserState?.user?.first_name}</div>
           </h1>
-          <p className="text-sm font-normal leading-5 text-base-content/50">
+          <p className='text-sm font-normal leading-5 text-base-content/50'>
             See the latest updates, so you never miss a step.
           </p>
         </div>
       </Page.Header>
 
-      <Page.Body className="flex-1 flex flex-col space-y-3 lg:space-y-6 min-h-0">
-        <div className="grid grid-cols-1 lg:grid-cols-4 w-full gap-2 lg:gap-5">
+      <Page.Body className='flex-1 flex flex-col space-y-3 lg:space-y-6 min-h-0'>
+        <div className='grid grid-cols-1 lg:grid-cols-4 w-full gap-2 lg:gap-5'>
           {stats.map((s, i) => (
             <CountCard key={i} icon={s.icon} title={s.title} count={s.count} />
           ))}
         </div>
 
-        <div className="bg-base-100 rounded-xl p-4 shadow-sm flex-1 flex min-h-0 gap-5">
-          <div className="flex flex-col w-full lg:w-1/3 lg:border lg:p-4 border-base-300 rounded-md shadow-xs">
-            <h2 className="font-semibold mb-3">Recent activities</h2>
+        <div className='bg-base-100 rounded-xl p-4 shadow-sm flex-1 flex min-h-0 gap-5'>
+          <div className='flex flex-col w-full lg:w-1/3 lg:border lg:p-4 border-base-300 rounded-md shadow-xs'>
+            <h2 className='font-semibold mb-3'>Recent activities</h2>
             <Tabs
               value={tab}
               onChange={setTab}
               items={items}
-              tabClass="flex-1"
-              variant="boxed"
-              contentClass="min-h-0 overflow-y-auto mt-2 !border-0 scrollbar-hide h-full w-full"
+              tabClass='flex-1'
+              variant='boxed'
+              contentClass='min-h-0 overflow-y-auto mt-2 !border-0 scrollbar-hide h-full w-full'
             />
           </div>
-          <div className="rounded-md p-4 border border-base-300 flex-1 hidden lg:block">
-            map
+          <div className='rounded-md p-4 border border-base-300 flex-1 hidden lg:block'>
+            <MapContainer
+              data={data?.active_request ?? []}
+              result={getOrderDashboardResult}
+            />
           </div>
         </div>
       </Page.Body>
