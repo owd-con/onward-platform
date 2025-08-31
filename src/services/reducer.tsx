@@ -1,25 +1,27 @@
-import { orderFreightApi } from './order/freight/api';
-import { orderApi } from './order/api';
-import { servicesCategoryApi } from './services/category/api';
-import { orderRequestApi } from './order/request/api';
-import { usergroupApi } from "./usergroup/api";
-import { subscribeReducer } from "./subscribe/slice";
-import { subscribeApi } from "./subscribe/api";
-import { authReducer } from "./auth/slice";
+import { combineReducers } from "@reduxjs/toolkit";
 import { authApi } from "./auth/api";
+import { authReducer } from "./auth/slice";
+import { locationApi } from "./location/api";
+import { orderApi } from "./order/api";
+import { orderFreightApi } from "./order/freight/api";
+import { orderRequestApi } from "./order/request/api";
 import { pricingApi } from "./pricing/api";
 import { servicesApi } from "./services/api";
-import { locationApi } from "./location/api";
-import { combineReducers } from "@reduxjs/toolkit";
+import { servicesCategoryApi } from "./services/category/api";
+import { subscribeApi } from "./subscribe/api";
+import { subscribeReducer } from "./subscribe/slice";
+import { usergroupApi } from "./usergroup/api";
 
 import { tableApi } from "./table/api";
 
-import { tableReducer } from "./table/slice";
+import { chatApi } from "./chat/api";
+import { chatReducer } from "./chat/slice";
 import { formReducer } from "./form/slice";
+import { tableReducer } from "./table/slice";
 
 // gabungkan semua API slice reducers
 const apiReducers = {
-[tableApi.reducerPath]: tableApi.reducer,
+  [tableApi.reducerPath]: tableApi.reducer,
   [locationApi.reducerPath]: locationApi.reducer,
   [servicesApi.reducerPath]: servicesApi.reducer,
   [pricingApi.reducerPath]: pricingApi.reducer,
@@ -29,7 +31,8 @@ const apiReducers = {
   [orderRequestApi.reducerPath]: orderRequestApi.reducer,
   [servicesCategoryApi.reducerPath]: servicesCategoryApi.reducer,
   [orderApi.reducerPath]: orderApi.reducer,
-  [orderFreightApi.reducerPath]: orderFreightApi.reducer
+  [orderFreightApi.reducerPath]: orderFreightApi.reducer,
+  [chatApi.reducerPath]: chatApi.reducer,
 };
 
 const sliceReducers = {
@@ -37,6 +40,7 @@ const sliceReducers = {
   table: tableReducer,
   auth: authReducer,
   subscribe: subscribeReducer,
+  chat: chatReducer,
 };
 
 // gabungkan semua reducer

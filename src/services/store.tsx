@@ -1,16 +1,17 @@
-import { orderFreightApi } from './order/freight/api';
-import { orderApi } from './order/api';
-import { servicesCategoryApi } from './services/category/api';
-import { orderRequestApi } from './order/request/api';
-import { usergroupApi } from "./usergroup/api";
-import { subscribeApi } from "./subscribe/api";
 import { authApi } from "./auth/api";
+import { chatApi } from "./chat/api";
+import { locationApi } from "./location/api";
+import { orderApi } from "./order/api";
+import { orderFreightApi } from "./order/freight/api";
+import { orderRequestApi } from "./order/request/api";
 import { pricingApi } from "./pricing/api";
 import { servicesApi } from "./services/api";
-import { locationApi } from "./location/api";
+import { servicesCategoryApi } from "./services/category/api";
+import { subscribeApi } from "./subscribe/api";
+import { usergroupApi } from "./usergroup/api";
 
 import { configureStore, type Middleware } from "@reduxjs/toolkit";
-import { persistStore, persistReducer } from "redux-persist";
+import { persistReducer, persistStore } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 import rootReducer from "./reducer";
 
@@ -36,7 +37,8 @@ const apiMiddleware: Middleware[] = [
   orderRequestApi.middleware,
   servicesCategoryApi.middleware,
   orderApi.middleware,
-  orderFreightApi.middleware
+  orderFreightApi.middleware,
+  chatApi.middleware,
 ];
 
 const store = configureStore({
@@ -51,7 +53,7 @@ const store = configureStore({
 
 const persistor = persistStore(store);
 
-export { store, persistor };
+export { persistor, store };
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
