@@ -8,27 +8,6 @@ import type { TabContentProps } from "./helper";
 mapboxgl.accessToken =
   "pk.eyJ1IjoiZW52aW9pZCIsImEiOiJja3g0bWx5NjgwN3MwMm9wYXB0cnpxdm43In0.F4GEDaOI0_o6fwWkL2r0lQ";
 
-interface PopupOrderProps {
-  id?: string;
-  code: string;
-  origin: string;
-  destination: string;
-}
-
-const PopupOrder: FC<PopupOrderProps> = ({ code, origin, destination }) => {
-  return (
-    <div className='text-xs space-y-1'>
-      <div className='font-semibold'>{code}</div>
-      <div>
-        <span className='font-medium'>From:</span> {origin}
-      </div>
-      <div>
-        <span className='font-medium'>To:</span> {destination}
-      </div>
-    </div>
-  );
-};
-
 const MapContainer: FC<TabContentProps> = ({ data }) => {
   const mapContainer = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
