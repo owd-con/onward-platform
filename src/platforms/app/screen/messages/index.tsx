@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
-import { LuMessageSquare } from "react-icons/lu";
 import { useSelector } from "react-redux";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
+import { MessageEmpty } from "@/assets/icons";
 import { useChat } from "@/services/chat/hooks";
 import { ThreadList } from "./section/thread";
 import { ThreadDetail } from "./section/thread.detail";
 
 import type { ThreadID, ThreadItem } from "@/services/chat/types";
 import type { RootState } from "@/services/store";
+import EmptySection from "../../components/empty";
 
 const selectThreadById = (
   state: RootState,
@@ -18,8 +19,10 @@ const selectThreadById = (
 
 const EmptyState = () => (
   <div className='flex flex-col items-center justify-center h-full w-full text-neutral-500 space-y-3'>
-    <LuMessageSquare className='w-34 h-34 opacity-40' />
-    <div className='text-lg font-medium'>Select a conversation</div>
+    <EmptySection
+      title='Select a conversation'
+      icon={<MessageEmpty className='w-34 h-34 opacity-40' />}
+    />
   </div>
 );
 
