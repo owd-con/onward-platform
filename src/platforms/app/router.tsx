@@ -32,6 +32,7 @@ import { signout } from "@/services/auth/slice";
 interface RouteConfig<T = unknown> {
   path: string;
   element: React.ComponentType<T>;
+  hidden?: string;
 }
 
 const pages = import.meta.glob<{ default: RouteConfig[] }>(
@@ -53,6 +54,13 @@ const AppRouter = () => {
       onClick: () => navigate("/a/dashboard"),
       active: !!useMatch("/a/dashboard"),
       icon: <HiRectangleGroup size={18} />,
+    },
+    {
+      label: "Bid",
+      onClick: () => navigate("/a/bid"),
+      active: !!useMatch("/a/bid/*"),
+      icon: <HiClipboardDocument size={18} />,
+      hidden: UserState?.user.usergroup_name === "shipper",
     },
     {
       label: "Request",
@@ -186,9 +194,12 @@ const AppRouter = () => {
         </Navbar>
 
         <Routes>
-          {routes.map((r, i) => (
-            <Route key={i} path={r.path} element={<r.element />} />
-          ))}
+          {routes.map((r, i) => {
+            if (r.hidden === UserState?.user.usergroup_name) {
+              return;
+            }
+            return <Route key={i} path={r.path} element={<r.element />} />;
+          })}
           <Route path="*" element={<Navigate to="/a/dashboard" replace />} />
         </Routes>
       </main>

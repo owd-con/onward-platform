@@ -48,8 +48,19 @@ const MenuItem = ({
   activeClass?: string;
   inactiveClass?: string;
 }) => {
-  const { label, icon, badge, disabled, active, title, children, onClick } =
-    item;
+  const {
+    label,
+    icon,
+    badge,
+    disabled,
+    active,
+    title,
+    children,
+    onClick,
+    hidden,
+  } = item;
+
+  if (hidden) return;
 
   const baseClass = clsx(
     disabled && "menu-disabled",

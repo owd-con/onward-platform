@@ -1,16 +1,32 @@
 import { type FC, useEffect } from "react";
-
-import { useOrderRequest } from "@/services/order/request/hooks";
-import type { PricingOffer } from "@/services/types";
-import { Button, Modal, useEnigmaUI } from "@/components";
 import { HiCheck, HiXMark } from "react-icons/hi2";
+
+import { useOrderOffer } from "@/services/order/offer/hooks";
+import type { OrderRequest, PricingOffer } from "@/services/types";
+
+import { Button, Modal, useEnigmaUI } from "@/components";
 import { currencyFormat } from "@/utils/common";
 
+import { statusBadge } from "../../utils";
+import LoadingDock from "../../loading";
+
 type Props = {
-  id: string;
+  data: OrderRequest;
+  reload?: () => void;
+  onDetailView?: (v: string) => void;
 };
 
-export const RequestOffersList = ({ offers }: { offers: PricingOffer[] }) => {
+export const RequestOffersList = ({
+  offers,
+  status,
+  reload,
+  onDetailView,
+}: {
+  offers: PricingOffer[];
+  status: string;
+  reload?: () => void;
+  onDetailView?: (v: string) => void;
+}) => {
   const { openModal, closeModal } = useEnigmaUI();
 
   const {
@@ -18,7 +34,7 @@ export const RequestOffersList = ({ offers }: { offers: PricingOffer[] }) => {
     updateOrderRequestOfferAcceptResult,
     updateOrderRequestOfferReject,
     updateOrderRequestOfferRejectResult,
-  } = useOrderRequest();
+  } = useOrderOffer();
 
   const handleAccept = (id: string) => {
     updateOrderRequestOfferAccept({ id });
@@ -116,6 +132,93 @@ export const RequestOffersList = ({ offers }: { offers: PricingOffer[] }) => {
     });
   };
 
+  const handleAcceptedModal = () => {
+    openModal({
+      id: "accepted-modal",
+      content: (
+        <Modal.Wrapper
+          open
+          onClose={() => closeModal("accepted-modal")}
+          closeOnOutsideClick={false}
+        >
+          <Modal.Body className="flex place-items-center flex-col">
+            <img src="/images/icons-accepted.png" className="h-40 w-auto" />
+            <h1 className="text-xl font-bold leading-7 text-primary">
+              Offer selected!
+            </h1>
+            <p className="text-sm font-normal leading-5">
+              This carrier must approve your selection. If rejected, you can
+              select another offer.
+            </p>
+          </Modal.Body>
+          <Modal.Footer className="flex-1">
+            <Button
+              className="flex-1 rounded-xl"
+              variant="secondary"
+              onClick={() => closeModal("accepted-modal")}
+            >
+              Back to Offer list
+            </Button>
+          </Modal.Footer>
+        </Modal.Wrapper>
+      ),
+    });
+  };
+
+  const handleRejectedModal = () => {
+    openModal({
+      id: "rejected-modal",
+      content: (
+        <Modal.Wrapper
+          open
+          onClose={() => closeModal("rejected-modal")}
+          closeOnOutsideClick={false}
+        >
+          <Modal.Body className="flex place-items-center flex-col">
+            <img src="/images/icons-rejected.png" className="h-40 w-auto" />
+            <h1 className="text-xl font-bold leading-7 text-secondary">
+              Offer cancelled!
+            </h1>
+            <p className="text-sm font-normal leading-5">
+              We’ve notified the carrier about this cancelation.
+            </p>
+          </Modal.Body>
+          <Modal.Footer className="flex-1">
+            <Button
+              className="flex-1 rounded-xl"
+              variant="secondary"
+              onClick={() => closeModal("rejected-modal")}
+            >
+              Back to Offer list
+            </Button>
+          </Modal.Footer>
+        </Modal.Wrapper>
+      ),
+    });
+  };
+
+  useEffect(() => {
+    if (
+      updateOrderRequestOfferAcceptResult.isSuccess ||
+      updateOrderRequestOfferRejectResult.isSuccess
+    ) {
+      reload?.();
+      closeModal("reject-modal");
+      closeModal("accept-modal");
+
+      if (updateOrderRequestOfferAcceptResult.isSuccess) {
+        handleAcceptedModal();
+      }
+
+      if (updateOrderRequestOfferRejectResult.isSuccess) {
+        handleRejectedModal();
+      }
+    }
+  }, [
+    updateOrderRequestOfferAcceptResult,
+    updateOrderRequestOfferRejectResult,
+  ]);
+
   if (!offers?.length) {
     return (
       <div className="text-sm text-neutral-500">No offers submitted yet.</div>
@@ -164,6 +267,11 @@ export const RequestOffersList = ({ offers }: { offers: PricingOffer[] }) => {
                 variant="error"
                 className="rounded-xl h-8 w-8 !p-0"
                 onClick={() => handleRejectModal(offer.id as string)}
+                disabled={
+                  status === "waiting carrier approval" ||
+                  offer.status === "rejected" ||
+                  offer.status === "accepted"
+                }
               >
                 <HiXMark />
               </Button>
@@ -171,6 +279,10 @@ export const RequestOffersList = ({ offers }: { offers: PricingOffer[] }) => {
                 variant="primary"
                 className="rounded-xl h-8 w-8 !p-0"
                 onClick={() => handleAcceptModal(offer.id as string)}
+                disabled={
+                  status === "waiting carrier approval" ||
+                  offer.status !== "active"
+                }
               >
                 <HiCheck />
               </Button>
@@ -206,15 +318,41 @@ export const RequestOffersList = ({ offers }: { offers: PricingOffer[] }) => {
             </div>
           </div>
 
-          <div className="self-end pt-2">
-            <Button
-              variant="primary"
-              styleType="outline"
-              size="sm"
-              className="rounded-2xl px-8"
-            >
-              See detail
-            </Button>
+          <div className="flex flex-1 items-center">
+            {offer.status !== "active" && (
+              <div className="text-xs font-semibold leading-4 px-2">
+                <div className="text-base-content/70">Bid Status:</div>
+                <div className="text-base-content mt-1">
+                  {statusBadge(
+                    offer.status === "accepted" &&
+                      !offer.request?.is_carrier_accepted
+                      ? "waiting for approval"
+                      : (offer.status as string)
+                  )}
+                </div>
+              </div>
+            )}
+            <div className="flex gap-2 ml-auto items-center">
+              {offer.status !== "active" && offer.status !== "rejected" && (
+                <Button
+                  variant="primary"
+                  styleType="outline"
+                  size="sm"
+                  className="rounded-2xl px-8"
+                >
+                  Message Carrier
+                </Button>
+              )}
+              <Button
+                variant="primary"
+                styleType="outline"
+                size="sm"
+                className="rounded-2xl px-8"
+                onClick={() => onDetailView?.(offer.id as string)}
+              >
+                See detail
+              </Button>
+            </div>
           </div>
         </div>
       ))}
@@ -222,9 +360,9 @@ export const RequestOffersList = ({ offers }: { offers: PricingOffer[] }) => {
   );
 };
 
-const RequestOffer: FC<Props> = ({ id }) => {
+const RequestOffer: FC<Props> = ({ data, reload, onDetailView }) => {
   const { showOrderRequestOffer, showOrderRequestOfferResult } =
-    useOrderRequest();
+    useOrderOffer();
 
   // const lastFetchedId = useRef<string | null>(null);
 
@@ -236,27 +374,37 @@ const RequestOffer: FC<Props> = ({ id }) => {
   // }, [id]);
 
   useEffect(() => {
-    if (id) {
-      showOrderRequestOffer({ id });
+    if (data.id) {
+      showOrderRequestOffer({ id: data.id });
     }
-  }, [id]);
+  }, [data]);
 
-  const { isLoading, isError, data } = showOrderRequestOfferResult;
+  const { isLoading, isError, data: detail } = showOrderRequestOfferResult;
 
   return (
     <div className="px-6 space-y-6">
-      {isLoading && (
-        <div className="text-xs text-base-content/60">Loading offers...</div>
-      )}
+      {isLoading && <LoadingDock />}
 
-      {!isLoading && !data?.data && (
+      {!isLoading && !detail?.data && (
         <div className="text-info text-xs border border-info bg-info/10 px-4 py-3 rounded">
           No offer submitted yet
         </div>
       )}
 
-      {!isLoading && !isError && data?.data?.length > 0 && (
-        <RequestOffersList offers={data.data} />
+      {!isLoading && !isError && detail?.data?.length > 0 && (
+        <RequestOffersList
+          offers={detail.data}
+          status={
+            data.status === "accepted" && !data.is_carrier_accepted
+              ? "waiting carrier approval"
+              : (data.status as string)
+          }
+          reload={() => {
+            reload?.();
+            showOrderRequestOffer({ id: data.id as string });
+          }}
+          onDetailView={onDetailView}
+        />
       )}
     </div>
   );

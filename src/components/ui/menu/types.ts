@@ -10,6 +10,7 @@ export type MenuItem = {
   collapsible?: boolean;
   children?: MenuItem[];
   onClick?: (item: MenuItem) => void;
+  hidden?: boolean;
 };
 
 export type MenuSize = "xs" | "sm" | "md" | "lg" | "xl";

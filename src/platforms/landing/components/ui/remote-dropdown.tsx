@@ -157,7 +157,7 @@ const RemoteDropdown = <T,>({
         />
       }
       open={open}
-      className="flex-1"
+      className="flex-1 w-full"
       contentClassName="px-0 w-full"
     >
       <div

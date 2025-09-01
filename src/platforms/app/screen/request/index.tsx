@@ -1,15 +1,22 @@
-import { Button, Input, Tabs, type TabsItem } from "@/components";
-import { Page } from "../../components/layout";
-import { HiPlus } from "react-icons/hi2";
-import { useOrderRequest } from "@/services/order/request/hooks";
 import { useEffect, useState } from "react";
+import { HiPlus } from "react-icons/hi2";
+import { useSelector } from "react-redux";
+
+import { Alert, Button, Input, Tabs, type TabsItem } from "@/components";
+
+import type { RootState } from "@/services/store";
 import type { OrderRequest } from "@/services/types";
+import { useOrderRequest } from "@/services/order/request/hooks";
+import { IconBoxWing, IconSearch } from "@/assets/icons";
+
+import { Page } from "../../components/layout";
 import EmptySection from "../../components/empty";
 import { IconBoxReceipt } from "../../components/vector";
-import { IconBoxWing, IconSearch } from "@/assets/icons";
 import CardRequest from "./section/card";
+import LoadingDock from "../../components/loading";
 
 const RequestScreen = () => {
+  const UserState = useSelector((state: RootState) => state.userProfile.user);
   const { getOrderRequest, getOrderRequestResult } = useOrderRequest();
 
   const [search, setSearch] = useState<string>("");
@@ -27,11 +34,11 @@ const RequestScreen = () => {
     },
     {
       label: "Pending Payments",
-      value: "pending",
+      value: "accepted",
     },
     {
       label: "Request History",
-      value: "finished",
+      value: "completed",
     },
   ];
 
@@ -60,22 +67,23 @@ const RequestScreen = () => {
 
   return (
     <Page className="h-full flex flex-col min-h-0">
-      <Page.Header className="flex flex-col space-y-3 lg:space-y-0 lg:flex-row lg:place-items-center place-content-between">
-        <div>
-          <h1 className="text-xl font-bold leading-8">Request</h1>
-          <p className="text-sm font-normal leading-5 text-base-content/50">
-            Create and manage all your shipment request
-          </p>
-        </div>
-        <Button>
-          <HiPlus /> Create Shipment Request
-        </Button>
-      </Page.Header>
+      <Page.Header
+        title="Request"
+        subtitle="Create and manage all your shipment request"
+        action={
+          <Button>
+            <HiPlus /> Create Shipment Request
+          </Button>
+        }
+      />
       <Page.Body className="flex flex-col lg:flex-row flex-1 space-y-6 lg:space-y-0 min-h-0 lg:gap-5">
         <div className="bg-base-100 rounded-xl p-4 shadow-xs w-full ">
           <Tabs
             value={status}
-            onChange={setStatus}
+            onChange={(v) => {
+              setData([]);
+              setStatus(v);
+            }}
             items={items}
             tabWrapperClass="flex-col lg:flex-row"
             tabClass="flex-1 py-2 lg:py-0"
@@ -108,24 +116,32 @@ const RequestScreen = () => {
                 }
               />
             </div>
-            <EmptySection
-              icon={<IconBoxReceipt className="text-primary" />}
-              title="You don’t have any active request"
-              show={
-                getOrderRequestResult?.isSuccess &&
-                (data?.length === 0 || !data)
-              }
-            />
 
-            <div className="w-full overflow-y-auto scrollbar-hide space-y-3">
-              {data?.map((d, i) => (
-                <CardRequest
-                  data={d}
-                  key={i}
-                  reload={() => getOrderRequest({ search, status })}
+            {getOrderRequestResult.isFetching ||
+            getOrderRequestResult.isLoading ? (
+              <LoadingDock />
+            ) : (
+              <>
+                <EmptySection
+                  icon={<IconBoxReceipt className="text-primary" />}
+                  title="You don’t have any active request"
+                  show={
+                    getOrderRequestResult?.isSuccess &&
+                    (data?.length === 0 || !data)
+                  }
                 />
-              ))}
-            </div>
+                <div className="w-full overflow-y-auto scrollbar-hide space-y-3">
+                  {data?.map((d, i) => (
+                    <CardRequest
+                      data={d}
+                      view={status}
+                      key={i}
+                      reload={() => getOrderRequest({ search, status })}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
           </Tabs>
         </div>
         <div className="bg-base-100 rounded-xl p-4 shadow-sm w-full lg:w-xs lg:h-fit space-y-4">
@@ -139,12 +155,31 @@ const RequestScreen = () => {
           </div>
 
           <div>
-            <EmptySection
-              icon={
-                <IconBoxWing className="[--color-1:theme(colors.gray.500)] [--color-2:theme(colors.gray.300)] [--color-3:theme(colors.gray.700)]" />
-              }
-              title="It’s empty now"
-            />
+            {!UserState?.is_verified ? (
+              <Alert
+                className="!border-warning !text-warning-content mb-3"
+                appearance="soft"
+                title="Verify your email"
+                variant="warning"
+                message="Please verify your email to create shipment requests and manage orders."
+              >
+                <Button
+                  className="rounded-2xl"
+                  shape="block"
+                  size="sm"
+                  variant="warning"
+                >
+                  Verify now
+                </Button>
+              </Alert>
+            ) : (
+              <EmptySection
+                icon={
+                  <IconBoxWing className="[--color-1:theme(colors.gray.500)] [--color-2:theme(colors.gray.300)] [--color-3:theme(colors.gray.700)]" />
+                }
+                title="It’s empty now"
+              />
+            )}
           </div>
         </div>
       </Page.Body>

@@ -1,11 +1,15 @@
 import { Badge, Button, Drawer, Tabs, type TabsItem } from "@/components";
 import { type FC, useEffect, useState } from "react";
+import { HiArrowLeft } from "react-icons/hi2";
 
-import { RequestDetailBody, RequestDetailHeader } from "./detail";
-import RequestOffer from "./offer";
 import { useOrderRequest } from "@/services/order/request/hooks";
 import type { OrderRequest } from "@/services/types";
-import { HiArrowLeft } from "react-icons/hi2";
+
+import { RequestDetailBody, RequestDetailHeader } from "./detail";
+
+import RequestOffer from "./offer";
+import OfferDetail from "../offer/detail";
+import LoadingDock from "../../loading";
 
 type DetailDrawerProps = {
   id: string;
@@ -17,6 +21,7 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
   const [data, setData] = useState<OrderRequest | null>(null);
 
   const [view, setView] = useState<string>("detail");
+  const [offerID, setOfferID] = useState<string>("");
 
   const items: TabsItem[] = [
     {
@@ -54,44 +59,75 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
 
   return (
     <Drawer
-      className="lg:w-xl w-full"
+      className="lg:w-xl w-full bg-base-100"
       open={true}
       onClose={onClose}
       closeOnOutsideClick={false}
     >
-      <Button
-        size="sm"
-        styleType="link"
-        onClick={onClose}
-        className="mt-2 !text-base-content"
-      >
-        <HiArrowLeft /> Close
-      </Button>
-
-      <div className="flex flex-col h-[calc(100vh-30px)] text-xs bg-base">
-        <div className="flex-1 flex flex-col py-6 space-y-6 bg-base min-h-0">
-          <RequestDetailHeader data={data} />
-
-          <Tabs
+      {view === "offerDetail" ? (
+        <>
+          <Button
             size="sm"
-            value={view}
-            onChange={changeView}
-            items={items}
-            tabWrapperClass="flex-row border-b border-base-200 px-4 mb-5"
-            tabClass="py-2 lg:py-0 "
-            variant="bordered"
-            className="h-full"
+            styleType="link"
+            onClick={() => changeView("offer")}
+            className="mt-2 !text-primary"
           >
-            <div className="w-full overflow-y-auto scrollbar-hide space-y-3">
-              {view === "detail" ? (
-                <RequestDetailBody data={data} />
-              ) : (
-                <RequestOffer id={id} />
-              )}
-            </div>
-          </Tabs>
-        </div>
-      </div>
+            <HiArrowLeft /> Back to Offer List
+          </Button>
+
+          <div className="flex flex-col h-[calc(100vh-40px)] text-xs ">
+            <OfferDetail id={offerID} />
+          </div>
+        </>
+      ) : (
+        <>
+          <Button
+            size="sm"
+            styleType="link"
+            onClick={onClose}
+            className="mt-2 !text-base-content"
+          >
+            <HiArrowLeft /> Close
+          </Button>
+
+          <div className="flex flex-col h-[calc(100vh-30px)] text-xs ">
+            {showOrderRequestResult.isLoading ||
+            showOrderRequestResult.isFetching ? (
+              <LoadingDock />
+            ) : (
+              <div className="flex-1 flex flex-col py-6 space-y-6 min-h-0">
+                <RequestDetailHeader data={data} />
+
+                <Tabs
+                  size="sm"
+                  value={view}
+                  onChange={changeView}
+                  items={items}
+                  tabWrapperClass="flex-row border-b border-base-200 px-4 mb-5"
+                  tabClass="py-2 lg:py-0 "
+                  variant="bordered"
+                  className="h-full"
+                >
+                  <div className="w-full overflow-y-auto scrollbar-hide space-y-3">
+                    {view === "detail" ? (
+                      <RequestDetailBody data={data} />
+                    ) : (
+                      <RequestOffer
+                        data={data}
+                        reload={() => showOrderRequest({ id })}
+                        onDetailView={(v) => {
+                          changeView("offerDetail");
+                          setOfferID(v);
+                        }}
+                      />
+                    )}
+                  </div>
+                </Tabs>
+              </div>
+            )}
+          </div>
+        </>
+      )}
     </Drawer>
   );
 };

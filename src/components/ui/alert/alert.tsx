@@ -55,17 +55,19 @@ export const Alert = ({
         sizeClass,
         shadow && "shadow",
         border && "border",
-        "flex items-start gap-3",
+        "flex flex-col place-items-start",
         className
       )}
     >
-      <div className="pt-1">{icon ?? getDefaultIcon(variant)}</div>
-      <div className="flex-1">
-        {title && <h4 className="font-semibold">{title}</h4>}
-        {message && <p className="text-sm opacity-80">{message}</p>}
-        {children}
+      <div className={clsx("flex items-start gap-3")}>
+        <div className="pt-1">{icon ?? getDefaultIcon(variant)}</div>
+        <div className="flex-1">
+          {title && <h4 className="font-bold">{title}</h4>}
+          {message && <p className="text-sm opacity-80">{message}</p>}
+        </div>
+        {dismissible && <AlertCloseButton onClick={onDismiss} />}
       </div>
-      {dismissible && <AlertCloseButton onClick={onDismiss} />}
+      {children}
     </div>
   );
 };

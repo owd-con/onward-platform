@@ -11,7 +11,7 @@ export interface AlertProps {
   layout?: AlertLayout;
   size?: AlertSize;
   title?: string;
-  message?: string;
+  message?: ReactNode;
   children?: ReactNode;
   icon?: ReactNode;
   dismissible?: boolean;

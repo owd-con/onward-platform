@@ -7,9 +7,6 @@ import {
   useRemoveOrderRequestMutation,
   useUpdateOrderRequestCloseMutation,
   useUpdateOrderRequestReopenMutation,
-  useLazyShowOrderRequestOfferQuery,
-  useUpdateOrderRequestOfferAcceptMutation,
-  useUpdateOrderRequestOfferRejectMutation,
 } from "./api";
 
 export const useOrderRequest = () => {
@@ -122,54 +119,6 @@ export const useOrderRequest = () => {
     }
   };
 
-  const [triggerShowOrderRequestOffer, showOrderRequestOfferResult] =
-    useLazyShowOrderRequestOfferQuery();
-
-  const showOrderRequestOffer = async ({ id }: { id: string | number }) => {
-    try {
-      await triggerShowOrderRequestOffer({ id }).unwrap();
-    } catch (err) {
-      if (import.meta.env.DEV) console.error("error:", err);
-    }
-  };
-
-  const [
-    updateOrderRequestOfferAcceptMutation,
-    updateOrderRequestOfferAcceptResult,
-  ] = useUpdateOrderRequestOfferAcceptMutation();
-
-  const updateOrderRequestOfferAccept = async ({
-    id,
-    payload,
-  }: {
-    id: string | number;
-    payload?: object;
-  }) => {
-    try {
-      await updateOrderRequestOfferAcceptMutation({ id, ...payload }).unwrap();
-    } catch (err) {
-      failureWithTimeout(err);
-    }
-  };
-
-  const [
-    updateOrderRequestOfferRejectMutation,
-    updateOrderRequestOfferRejectResult,
-  ] = useUpdateOrderRequestOfferRejectMutation();
-
-  const updateOrderRequestOfferReject = async ({
-    id,
-    payload,
-  }: {
-    id: string | number;
-    payload?: object;
-  }) => {
-    try {
-      await updateOrderRequestOfferRejectMutation({ id, ...payload }).unwrap();
-    } catch (err) {
-      failureWithTimeout(err);
-    }
-  };
   return {
     createOrderRequest,
     createOrderRequestResult,
@@ -185,11 +134,5 @@ export const useOrderRequest = () => {
     updateOrderRequestCloseResult,
     updateOrderRequestReopen,
     updateOrderRequestReopenResult,
-    showOrderRequestOffer,
-    showOrderRequestOfferResult,
-    updateOrderRequestOfferAccept,
-    updateOrderRequestOfferAcceptResult,
-    updateOrderRequestOfferReject,
-    updateOrderRequestOfferRejectResult,
   };
 };

@@ -118,13 +118,25 @@ export interface Route {
 
 export interface User {
   id?: string;
+  usergroup_id?: string;
+  usergroup?: Usergroup;
   username?: string;
   email?: string;
   first_name?: string;
   last_name?: string;
   full_name?: string;
+  display_name?: string;
+  phone?: string;
+  status?: string | "active" | "inactive" | "suspended";
   usergroup_name?: string;
   permissions?: string[];
+  is_verified?: boolean;
+  social_id?: string;
+  created_at?: string; // ISO datetime string
+  updated_at?: string;
+  last_login_at?: string;
+  last_activity_at?: string;
+  is_deleted?: boolean;
 }
 
 export interface Usergroup {

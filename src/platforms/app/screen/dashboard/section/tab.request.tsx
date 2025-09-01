@@ -10,6 +10,7 @@ import {
 } from "@/platforms/app/components/vector";
 import EmptySection from "../../../components/empty";
 import type { TabContentProps } from "./helper";
+import LoadingDock from "@/platforms/app/components/loading";
 
 const TabRequestContent: FC<TabContentProps> = ({ data, result }) => {
   const icon: Record<string, JSX.Element> = {
@@ -30,8 +31,8 @@ const TabRequestContent: FC<TabContentProps> = ({ data, result }) => {
     "waiting carrier approval": "primary",
   };
 
-  if (result?.isFetching) {
-    return <div>loading ...</div>;
+  if (result?.isFetching || result?.isLoading) {
+    return <LoadingDock />;
   }
 
   if (result?.isSuccess && data?.length === 0) {

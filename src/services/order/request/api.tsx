@@ -54,28 +54,16 @@ export const orderRequestApi = createApi({
         body: payload,
       }),
     }),
-    showOrderRequestOffer: builder.query({
-      query: ({ id }) => ({
-        url: `/order/request/${id}/offer`,
-        method: "GET",
-      }),
-    }),
-     updateOrderRequestOfferAccept: builder.mutation({
-        query: ({ id, ...payload }) => ({
-          url: `/order/request/offer/${id}/accept`,
-          method: 'PUT',
-          body: payload
-        })
-      }),
-   updateOrderRequestOfferReject: builder.mutation({
-        query: ({ id, ...payload }) => ({
-          url: `/order/request/offer/${id}/reject`,
-          method: 'PUT',
-          body: payload
-        })
-      }),
-}),
+  }),
 });
 
 // export hooks RTK Query
-export const { useCreateOrderRequestMutation, useLazyGetOrderRequestQuery, useLazyShowOrderRequestQuery, useUpdateOrderRequestMutation, useRemoveOrderRequestMutation, useUpdateOrderRequestCloseMutation, useUpdateOrderRequestReopenMutation, useLazyShowOrderRequestOfferQuery, useUpdateOrderRequestOfferAcceptMutation, useUpdateOrderRequestOfferRejectMutation } = orderRequestApi;
+export const {
+  useCreateOrderRequestMutation,
+  useLazyGetOrderRequestQuery,
+  useLazyShowOrderRequestQuery,
+  useUpdateOrderRequestMutation,
+  useRemoveOrderRequestMutation,
+  useUpdateOrderRequestCloseMutation,
+  useUpdateOrderRequestReopenMutation,
+} = orderRequestApi;

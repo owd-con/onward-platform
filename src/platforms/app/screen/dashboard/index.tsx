@@ -80,17 +80,11 @@ const DashboardScreen = () => {
 
   return (
     <Page className="h-full flex flex-col min-h-0">
-      <Page.Header>
-        <div>
-          <h1 className="text-2xl font-bold leading-8 flex gap-1">
-            Welcome to Onward,
-            <div className="!capitalize"> {UserState?.user?.first_name}</div>
-          </h1>
-          <p className="text-sm font-normal leading-5 text-base-content/50">
-            See the latest updates, so you never miss a step.
-          </p>
-        </div>
-      </Page.Header>
+      <Page.Header
+        title={`Welcome to Onward, ${UserState?.user?.first_name}`}
+        titleClassName="!text-2xl"
+        subtitle="See the latest updates, so you never miss a step."
+      />
 
       <Page.Body className="flex-1 flex flex-col space-y-3 lg:space-y-6 min-h-0">
         <div className="grid grid-cols-1 lg:grid-cols-4 w-full gap-2 lg:gap-5">

@@ -1,3 +1,7 @@
+import { paymentApi } from './payment/api';
+import { orderOfferApi } from './order/offer/api';
+import { userProfileReducer } from './user/profile/slice';
+import { userProfileApi } from './user/profile/api';
 import { orderFreightApi } from './order/freight/api';
 import { orderApi } from './order/api';
 import { servicesCategoryApi } from './services/category/api';
@@ -29,14 +33,18 @@ const apiReducers = {
   [orderRequestApi.reducerPath]: orderRequestApi.reducer,
   [servicesCategoryApi.reducerPath]: servicesCategoryApi.reducer,
   [orderApi.reducerPath]: orderApi.reducer,
-  [orderFreightApi.reducerPath]: orderFreightApi.reducer
+  [orderFreightApi.reducerPath]: orderFreightApi.reducer,
+  [userProfileApi.reducerPath]: userProfileApi.reducer,
+  [orderOfferApi.reducerPath]: orderOfferApi.reducer,
+  [paymentApi.reducerPath]: paymentApi.reducer
 };
 
 const sliceReducers = {
-  form: formReducer,
+form: formReducer,
   table: tableReducer,
   auth: authReducer,
   subscribe: subscribeReducer,
+  userProfile: userProfileReducer
 };
 
 // gabungkan semua reducer

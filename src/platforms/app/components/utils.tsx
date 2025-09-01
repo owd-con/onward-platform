@@ -71,6 +71,7 @@ export function modaIcon(moda: string, size: "sm" | "lg"): React.ReactNode {
 
 const statusVariantMap: Record<string, BadgeVariant> = {
   submitted: "info",
+  active: "info",
   offered: "accent",
   accepted: "success",
   closed: "error",
@@ -85,8 +86,10 @@ const statusVariantMap: Record<string, BadgeVariant> = {
   published: "accent",
   process: "info",
   cancelled: "error",
+  rejected: "error",
   completed: "success",
   "waiting carrier approval": "warning",
+  "waiting for approval": "warning",
 };
 
 export function statusBadge(status: string): React.ReactNode {
@@ -95,7 +98,12 @@ export function statusBadge(status: string): React.ReactNode {
   const label = normalized.replace(/_/g, " ");
 
   return (
-    <Badge variant={variant} size="sm" appearance="soft">
+    <Badge
+      variant={variant}
+      size="sm"
+      appearance="soft"
+      className="!capitalize"
+    >
       {label}
     </Badge>
   );

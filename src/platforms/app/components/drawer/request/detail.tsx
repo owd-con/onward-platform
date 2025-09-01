@@ -16,7 +16,13 @@ export const RequestDetailHeader = ({ data }: { data: OrderRequest }) => {
           <div className="text-xs font-semibold leading-4 text-base-content/70">
             {postedAgo(data?.created_at as string)}
           </div>
-          <div>{statusBadge(data.status as string)}</div>
+          <div>
+            {statusBadge(
+              data.status === "accepted" && !data.is_carrier_accepted
+                ? "waiting carrier approval"
+                : (data.status as string)
+            )}
+          </div>
         </div>
         <div className="font-bold text-base leading-6 text-primary">
           Request Information
@@ -91,7 +97,9 @@ export const RequestDetailBody = ({ data }: { data: OrderRequest }) => {
 
         {isCarrierWinner && (
           <Section
-            title="Carrier (Winner Bid)"
+            title={`Carrier (${
+              data.is_carrier_accepted ? `Winner Bid` : `Waiting for Approval`
+            })`}
             className="grid grid-cols-2 lg:grid-cols-1"
           >
             <InfoItem label="Company" value={data.carrier?.name} />

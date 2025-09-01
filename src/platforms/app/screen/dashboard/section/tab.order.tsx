@@ -11,6 +11,7 @@ import {
 import EmptySection from "../../../components/empty";
 import type { TabContentProps } from "./helper";
 import { dateFormat } from "@/utils/common";
+import LoadingDock from "@/platforms/app/components/loading";
 
 const TabOrderContent: FC<TabContentProps> = ({ data, result }) => {
   const icon: Record<string, JSX.Element> = {
@@ -31,8 +32,8 @@ const TabOrderContent: FC<TabContentProps> = ({ data, result }) => {
     on_delivery: "primary",
   };
 
-  if (result?.isFetching) {
-    return <div>loading ...</div>;
+  if (result?.isFetching || result?.isLoading) {
+    return <LoadingDock />;
   }
 
   if (result?.isSuccess && data?.length === 0) {
