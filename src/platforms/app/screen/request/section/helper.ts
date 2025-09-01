@@ -22,7 +22,7 @@ export const fieldType = (data: OrderRequest) => {
   const serviceOpt = data?.service?.mode || ""; // SEA / ROAD / AIR
 
   const base: Map[] = [
-    { title: "Request ID", field: data?.code },
+    { title: "ID#", field: data?.code },
     { title: "Delivery", field: data?.delivery_type },
     {
       title: "Service",
