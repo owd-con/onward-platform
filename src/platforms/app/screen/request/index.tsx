@@ -20,13 +20,13 @@ const RequestScreen = () => {
   const { getOrderRequest, getOrderRequestResult } = useOrderRequest();
 
   const [search, setSearch] = useState<string>("");
-  const [status, setStatus] = useState<string>("submitted");
+  const [status, setStatus] = useState<string>("active");
   const [data, setData] = useState<OrderRequest[]>([]);
 
   const items: TabsItem[] = [
     {
       label: "Request List",
-      value: "submitted",
+      value: "active",
     },
     {
       label: "Approved Request",
@@ -144,7 +144,7 @@ const RequestScreen = () => {
             )}
           </Tabs>
         </div>
-        <div className="bg-base-100 rounded-xl p-4 shadow-sm w-full lg:w-xs lg:h-fit space-y-4">
+        <div className="bg-base-100 rounded-xl p-4 shadow-sm w-full lg:w-xl lg:h-fit space-y-4">
           <div className="border-b-2 border-base-300 border-dashed pb-4">
             <div className="text-xl font-bold leading-8">
               Reminders & Updates

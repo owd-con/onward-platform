@@ -1,11 +1,3 @@
-import { useDispatch, useSelector } from "react-redux";
-import {
-  Routes,
-  Route,
-  Navigate,
-  useNavigate,
-  useMatch,
-} from "react-router-dom";
 import {
   HiAdjustmentsVertical,
   HiBell,
@@ -16,6 +8,14 @@ import {
   HiMiniCreditCard,
   HiRectangleGroup,
 } from "react-icons/hi2";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  Navigate,
+  Route,
+  Routes,
+  useMatch,
+  useNavigate,
+} from "react-router-dom";
 
 import Logo from "@/assets/logo_dark.svg";
 import {
@@ -26,8 +26,10 @@ import {
   Navbar,
   type MenuItem,
 } from "@/components";
-import type { AppDispatch, RootState } from "@/services/store";
 import { signout } from "@/services/auth/slice";
+import type { AppDispatch, RootState } from "@/services/store";
+import { ws } from "@/services/ws/client";
+import { useEffect } from "react";
 
 interface RouteConfig<T = unknown> {
   path: string;
@@ -94,6 +96,11 @@ const AppRouter = () => {
     },
   ];
 
+  useEffect(() => {
+    if (!UserState?.access_token) return;
+    ws.connect(UserState?.access_token);
+  }, [UserState]);
+
   return (
     <div className="flex w-full min-h-screen h-auto lg:h-screen lg:overflow-hidden">
       <aside className="w-64 bg-secondary border-r border-white hidden lg:flex flex-col space-y-5">
@@ -124,7 +131,10 @@ const AppRouter = () => {
                 3
               </Badge>
             </div>
-            <div className="flex place-items-center place-content-between py-2 px-2 hover:bg-base-200/10 rounded-xl cursor-pointer">
+            <div
+              className="flex place-items-center place-content-between py-2 px-2 hover:bg-base-200/10 rounded-xl cursor-pointer"
+              onClick={() => navigate("/a/message")}
+            >
               <div className="flex gap-2 place-items-center text-base-100 text-sm">
                 <HiChatBubbleLeftRight size={18} />
                 Messages

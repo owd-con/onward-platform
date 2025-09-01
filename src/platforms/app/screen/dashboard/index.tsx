@@ -1,19 +1,20 @@
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
 import { HiDocumentText } from "react-icons/hi2";
+import { useSelector } from "react-redux";
 
-import { Tabs, type TabsItem } from "@/components";
 import { IconHub, IconReceiptDone, IconReceiptUnpaid } from "@/assets/icons";
+import { Tabs, type TabsItem } from "@/components";
 
-import type { RootState } from "@/services/store";
 import { useOrder } from "@/services/order/hooks";
+import type { RootState } from "@/services/store";
 import type { OrderDashboard } from "@/services/types";
 
 import TabOrderContent from "./section/tab.order";
 import TabRequestContent from "./section/tab.request";
 
-import { Page } from "../../components/layout";
 import CountCard from "../../components/countCard";
+import { Page } from "../../components/layout";
+import MapContainer from "./section/maps";
 
 const DashboardScreen = () => {
   const UserState = useSelector((state: RootState) => state.auth.session);
@@ -106,7 +107,10 @@ const DashboardScreen = () => {
             />
           </div>
           <div className="rounded-md p-4 border border-base-300 flex-1 hidden lg:block">
-            map
+            <MapContainer
+              data={data?.active_request ?? []}
+              result={getOrderDashboardResult}
+            />
           </div>
         </div>
       </Page.Body>

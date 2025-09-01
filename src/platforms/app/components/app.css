@@ -8,4 +8,9 @@
         -ms-overflow-style: none;  /* IE & Edge */
         scrollbar-width: none;     /* Firefox */
     }
+
+    .mapboxgl-ctrl-bottom-left,
+    .mapboxgl-ctrl-bottom-right {
+        display: none;
+    }
 }

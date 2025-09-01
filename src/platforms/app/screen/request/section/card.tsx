@@ -1,23 +1,23 @@
 import { useEffect, useState, type FC } from "react";
 import clsx from "clsx";
+import { useSelector } from "react-redux";
 
 import { fieldType } from "./helper";
 
 import type { OrderRequest, Route, ServiceCategory } from "@/services/types";
 import { useOrderRequest } from "@/services/order/request/hooks";
 import { useOrderOffer } from "@/services/order/offer/hooks";
+import { usePayment } from "@/services/payment/hooks";
+import type { RootState } from "@/services/store";
 
 import { Button, Modal, useEnigmaUI } from "@/components";
 import { postedAgo } from "@/utils/common";
+import { IconSearch } from "@/assets/icons";
 
 import { useDrawerDetail } from "@/platforms/app/components/drawer";
 import RouteLine from "@/platforms/landing/components/ui/routeLine";
 import { modaIcon, statusBadge } from "@/platforms/app/components/utils";
 import RemoteDropdown from "@/platforms/landing/components/ui/remote-dropdown";
-import { IconSearch } from "@/assets/icons";
-import { useSelector } from "react-redux";
-import type { RootState } from "@/services/store";
-import { usePayment } from "@/services/payment/hooks";
 
 interface CardRequestProps {
   data: OrderRequest;
@@ -280,14 +280,14 @@ const AcceptedFooter: FC<CardRequestProps> = ({ data, reload }) => {
                 onClear={() => {
                   setPayment(null);
                 }}
-                getLabel={(item) => item.name}
+                getLabel={(item) => item.name_en as string}
                 renderItem={(item) => (
                   <div
                     className={clsx(
                       "flex place-items-center place-content-between"
                     )}
                   >
-                    {item.name}
+                    {item.name_en}
                   </div>
                 )}
                 fetchData={fetchData}

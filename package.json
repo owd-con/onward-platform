@@ -12,6 +12,8 @@
     "generate:api": "node scripts/generate-api.cjs"
   },
   "dependencies": {
+    "@deck.gl/layers": "^9.1.14",
+    "@deck.gl/mapbox": "^9.1.14",
     "@react-oauth/google": "^0.12.2",
     "@reduxjs/toolkit": "^2.8.2",
     "@tailwindcss/vite": "^4.1.11",

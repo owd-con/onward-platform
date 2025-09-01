@@ -2,109 +2,121 @@ export default function LoadingDock() {
   return (
     <div className="flex h-full items-center justify-center">
       <svg
-        width="240"
-        height="240"
-        viewBox="0 0 240 240"
+        width="320"
+        height="120"
+        viewBox="0 0 320 120"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Dock frame */}
-        <rect
-          x="40"
-          y="60"
-          width="160"
-          height="120"
-          fill="none"
-          stroke="var(--color-gray-400)"
-          strokeWidth="4"
-        />
-        <rect
-          x="40"
-          y="170"
-          width="160"
-          height="10"
-          fill="var(--color-gray-400)"
-        />
+        {/* Conveyor belt */}
+        <rect x="0" y="70" width="320" height="20" fill="#555" />
 
-        {/* Dock stripes */}
-        <rect x="40" y="180" width="160" height="12" fill="url(#stripes)" />
-        <defs>
-          <pattern
-            id="stripes"
-            width="10"
-            height="10"
-            patternUnits="userSpaceOnUse"
-            patternTransform="skewX(20)"
-          >
-            <rect width="5" height="10" fill="var(--color-gray-400)" />
-          </pattern>
-        </defs>
+        {/* <!-- Rollers --> */}
+        <g fill="#333">
+          <circle cx="20" cy="80" r="8">
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 20 80"
+              to="360 20 80"
+              dur="1s"
+              repeatCount="indefinite"
+            />
+          </circle>
+          <circle cx="80" cy="80" r="8">
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 80 80"
+              to="360 80 80"
+              dur="1s"
+              repeatCount="indefinite"
+            />
+          </circle>
+          <circle cx="140" cy="80" r="8">
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 140 80"
+              to="360 140 80"
+              dur="1s"
+              repeatCount="indefinite"
+            />
+          </circle>
+          <circle cx="200" cy="80" r="8">
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 200 80"
+              to="360 200 80"
+              dur="1s"
+              repeatCount="indefinite"
+            />
+          </circle>
+          <circle cx="260" cy="80" r="8">
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 260 80"
+              to="360 260 80"
+              dur="1s"
+              repeatCount="indefinite"
+            />
+          </circle>
+          <circle cx="300" cy="80" r="8">
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 300 80"
+              to="360 300 80"
+              dur="1s"
+              repeatCount="indefinite"
+            />
+          </circle>
+        </g>
 
-        {/* Rolling door */}
-        <rect
-          id="door"
-          x="50"
-          y="70"
-          width="140"
-          height="100"
-          fill="var(--color-gray-200)"
-        >
-          <animate
-            attributeName="y"
-            values="70;120;70"
-            dur="2s"
+        {/* <!-- Box with details --> */}
+        <g>
+          <rect
+            x="0"
+            y="30"
+            width="60"
+            height="40"
+            rx="3"
+            fill="#deb887"
+            stroke="#333"
+          />
+          {/* <!-- Box flap line --> */}
+          <line x1="0" y1="50" x2="60" y2="50" stroke="#333" stroke-width="1" />
+          {/* <!-- Label --> */}
+          <g transform="translate(10,35) scale(0.05)">
+            <svg
+              width="277"
+              height="251"
+              viewBox="0 0 277 251"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M276.979 125.25C276.978 137.846 266.767 148.057 254.171 148.058L186.741 148.058L220.732 206.934C227.273 218.262 223.391 232.748 212.062 239.288C200.734 245.828 186.248 241.946 179.708 230.618L126.217 137.969C122.118 130.87 121.991 122.174 125.833 114.976L126.217 114.283L179.708 21.6338C186.248 10.3055 200.734 6.42376 212.062 12.9639C223.391 19.5043 227.273 33.9899 220.732 45.3184L187.753 102.441L254.171 102.441C266.767 102.442 276.979 112.654 276.979 125.25Z"
+                fill="#11664E"
+              />
+              <path
+                d="M140.72 85.2562C151.213 96.2221 169.072 102.829 171.506 119.759C175.578 148.061 153.392 151.609 138.709 167.678C117.977 190.353 124.55 202.569 117.42 227.272C107.873 260.339 58.7206 257.129 53.1616 224.62C46.3523 184.76 108.853 181.685 104.156 119.708C100.54 72.0261 51.5902 63.7805 51.8775 33.7552C52.2492 -5.47873 108.109 -11.2405 117.69 23.6342C125.091 50.5336 117.96 61.4995 140.72 85.2731V85.2562Z"
+                fill="white"
+              />
+              <circle cx="32.8863" cy="125.917" r="32.8863" fill="white" />
+            </svg>
+          </g>
+
+          {/* <!-- Move across conveyor --> */}
+          <animateTransform
+            attributeName="transform"
+            type="translate"
+            values="0 0; 260 0"
+            dur="1s"
             repeatCount="indefinite"
           />
-          <animate
-            attributeName="height"
-            values="100;50;100"
-            dur="2s"
-            repeatCount="indefinite"
-          />
-        </rect>
-
-        {/* Box */}
-        <rect
-          x="100"
-          y="140"
-          width="40"
-          height="30"
-          fill="var(--color-primary)"
-          stroke="var(--color-base-content)"
-          strokeWidth="2"
-        >
-          <animate
-            attributeName="opacity"
-            values="0;1;0"
-            dur="2s"
-            repeatCount="indefinite"
-          />
-        </rect>
-        <line
-          x1="120"
-          y1="140"
-          x2="120"
-          y2="150"
-          stroke="var(--color-base-content)"
-          strokeWidth="1"
-        />
-
-        {/* Loading text */}
-        <text
-          x="120"
-          y="220"
-          textAnchor="middle"
-          fontSize="20"
-          fontFamily="Arial"
-          fill="var(--color-base-content)"
-        >
-          LOADING
-          <animate
-            attributeName="opacity"
-            values="1;0.3;1"
-            dur="1.2s"
-            repeatCount="indefinite"
-          />
-        </text>
+        </g>
       </svg>
     </div>
   );
