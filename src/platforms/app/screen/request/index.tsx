@@ -4,16 +4,16 @@ import { useSelector } from "react-redux";
 
 import { Alert, Button, Input, Tabs, type TabsItem } from "@/components";
 
+import { IconBoxWing, IconSearch } from "@/assets/icons";
+import { useOrderRequest } from "@/services/order/request/hooks";
 import type { RootState } from "@/services/store";
 import type { OrderRequest } from "@/services/types";
-import { useOrderRequest } from "@/services/order/request/hooks";
-import { IconBoxWing, IconSearch } from "@/assets/icons";
 
-import { Page } from "../../components/layout";
 import EmptySection from "../../components/empty";
+import { Page } from "../../components/layout";
+import LoadingDock from "../../components/loading";
 import { IconBoxReceipt } from "../../components/vector";
 import CardRequest from "./section/card";
-import LoadingDock from "../../components/loading";
 
 const RequestScreen = () => {
   const UserState = useSelector((state: RootState) => state.userProfile.user);
@@ -66,18 +66,18 @@ const RequestScreen = () => {
   }, [getOrderRequestResult]);
 
   return (
-    <Page className="h-full flex flex-col min-h-0">
+    <Page className='h-full flex flex-col min-h-0'>
       <Page.Header
-        title="Request"
-        subtitle="Create and manage all your shipment request"
+        title='Request'
+        subtitle='Create and manage all your shipment request'
         action={
           <Button>
             <HiPlus /> Create Shipment Request
           </Button>
         }
       />
-      <Page.Body className="flex flex-col lg:flex-row flex-1 space-y-6 lg:space-y-0 min-h-0 lg:gap-5">
-        <div className="bg-base-100 rounded-xl p-4 shadow-xs w-full ">
+      <Page.Body className='flex flex-col lg:flex-row flex-1 space-y-6 lg:space-y-0 min-h-0 lg:gap-5'>
+        <div className='bg-base-100 rounded-xl p-4 shadow-xs w-full '>
           <Tabs
             value={status}
             onChange={(v) => {
@@ -85,18 +85,18 @@ const RequestScreen = () => {
               setStatus(v);
             }}
             items={items}
-            tabWrapperClass="flex-col lg:flex-row"
-            tabClass="flex-1 py-2 lg:py-0"
-            variant="boxed"
-            className="h-full "
+            tabWrapperClass='flex-col lg:flex-row'
+            tabClass='flex-1 py-2 lg:py-0'
+            variant='boxed'
+            className='h-full '
           >
-            <div className="my-3">
+            <div className='my-3'>
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Cari"
-                className="!rounded-xl"
-                prefix={<IconSearch className="h-5 w-5" />}
+                placeholder='Cari'
+                className='!rounded-xl'
+                prefix={<IconSearch className='h-5 w-5' />}
                 suffix={
                   search && (
                     <Button
@@ -104,11 +104,11 @@ const RequestScreen = () => {
                         e.stopPropagation();
                         setSearch("");
                       }}
-                      variant="error"
-                      shape="circle"
-                      size="xs"
-                      styleType="soft"
-                      className="text-error hover:text-base-100 !p-0"
+                      variant='error'
+                      shape='circle'
+                      size='xs'
+                      styleType='soft'
+                      className='text-error hover:text-base-100 !p-0'
                     >
                       &times;
                     </Button>
@@ -123,14 +123,14 @@ const RequestScreen = () => {
             ) : (
               <>
                 <EmptySection
-                  icon={<IconBoxReceipt className="text-primary" />}
-                  title="You don’t have any active request"
+                  icon={<IconBoxReceipt className='text-primary' />}
+                  title='You don’t have any active request'
                   show={
                     getOrderRequestResult?.isSuccess &&
                     (data?.length === 0 || !data)
                   }
                 />
-                <div className="w-full overflow-y-auto scrollbar-hide space-y-3">
+                <div className='w-full overflow-y-auto scrollbar-hide space-y-3'>
                   {data?.map((d, i) => (
                     <CardRequest
                       data={d}
@@ -144,12 +144,12 @@ const RequestScreen = () => {
             )}
           </Tabs>
         </div>
-        <div className="bg-base-100 rounded-xl p-4 shadow-sm w-full lg:w-xl lg:h-fit space-y-4">
-          <div className="border-b-2 border-base-300 border-dashed pb-4">
-            <div className="text-xl font-bold leading-8">
+        <div className='bg-base-100 rounded-xl p-4 shadow-sm w-full lg:w-xl lg:h-fit space-y-4'>
+          <div className='border-b-2 border-base-300 border-dashed pb-4'>
+            <div className='text-xl font-bold leading-8'>
               Reminders & Updates
             </div>
-            <p className="text-sm font-normal leading-5 text-base-content/50">
+            <p className='text-sm font-normal leading-5 text-base-content/50'>
               Stay informed with the latest actions you need to take
             </p>
           </div>
@@ -157,17 +157,17 @@ const RequestScreen = () => {
           <div>
             {!UserState?.is_verified ? (
               <Alert
-                className="!border-warning !text-warning-content mb-3"
-                appearance="soft"
-                title="Verify your email"
-                variant="warning"
-                message="Please verify your email to create shipment requests and manage orders."
+                className='!border-warning !text-warning-content mb-3'
+                appearance='soft'
+                title='Verify your email'
+                variant='warning'
+                message='Please verify your email to create shipment requests and manage orders.'
               >
                 <Button
-                  className="rounded-2xl"
-                  shape="block"
-                  size="sm"
-                  variant="warning"
+                  className='rounded-2xl'
+                  shape='block'
+                  size='sm'
+                  variant='warning'
                 >
                   Verify now
                 </Button>
@@ -175,9 +175,9 @@ const RequestScreen = () => {
             ) : (
               <EmptySection
                 icon={
-                  <IconBoxWing className="[--color-1:theme(colors.gray.500)] [--color-2:theme(colors.gray.300)] [--color-3:theme(colors.gray.700)]" />
+                  <IconBoxWing className='[--color-1:theme(colors.gray.500)] [--color-2:theme(colors.gray.300)] [--color-3:theme(colors.gray.700)]' />
                 }
-                title="It’s empty now"
+                title='It’s empty now'
               />
             )}
           </div>
