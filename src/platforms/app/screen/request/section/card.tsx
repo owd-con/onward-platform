@@ -95,7 +95,7 @@ const SubmittedFooter: FC<CardRequestProps> = ({ data, reload }) => {
         <Modal.Wrapper
           open
           onClose={() =>
-            updateOrderRequestCloseResult?.isLoading
+            updateOrderRequestReopenResult?.isLoading
               ? null
               : closeModal("reopen-request")
           }
@@ -112,7 +112,7 @@ const SubmittedFooter: FC<CardRequestProps> = ({ data, reload }) => {
               className="flex-1 rounded-xl"
               variant="secondary"
               onClick={() => handleReopen()}
-              isLoading={updateOrderRequestCloseResult?.isLoading}
+              isLoading={updateOrderRequestReopenResult?.isLoading}
             >
               Yes
             </Button>
@@ -121,7 +121,7 @@ const SubmittedFooter: FC<CardRequestProps> = ({ data, reload }) => {
               variant="secondary"
               styleType="outline"
               onClick={() => closeModal("reopen-request")}
-              disabled={updateOrderRequestCloseResult?.isLoading}
+              disabled={updateOrderRequestReopenResult?.isLoading}
             >
               No
             </Button>

@@ -139,7 +139,10 @@ export const fieldCargo = (data: OrderRequest) => {
 
   if (data.type_category === "hazardous") {
     base.push(
-      { title: "IMO Class", field: data.type_category_detail?.imo_class },
+      {
+        title: "IMO Class",
+        field: data.type_category_detail?.imo_class?.replaceAll("_", " "),
+      },
       {
         title: "UN Number",
         field: data.type_category_detail?.un_number,

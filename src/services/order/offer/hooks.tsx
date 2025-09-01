@@ -9,6 +9,7 @@ import {
   useUpdateOrderRequestOfferResponseMutation,
   useRemoveOrderRequestOfferMutation,
   useUpdateOrderRequestOfferCancelMutation,
+  useLazyGetOrderRequestOfferQuery,
 } from "./api";
 
 export const useOrderOffer = () => {
@@ -42,7 +43,7 @@ export const useOrderOffer = () => {
     payload?: object;
   }) => {
     try {
-      await createOrderRequestOfferMutation({ id, payload }).unwrap();
+      await createOrderRequestOfferMutation({ id, ...payload }).unwrap();
     } catch (err) {
       failureWithTimeout(err);
     }
@@ -168,6 +169,17 @@ export const useOrderOffer = () => {
       failureWithTimeout(err);
     }
   };
+
+  const [triggerGetOrderRequestOffer, getOrderRequestOfferResult] =
+    useLazyGetOrderRequestOfferQuery();
+
+  const getOrderRequestOffer = async (params?: object) => {
+    try {
+      await triggerGetOrderRequestOffer(params).unwrap();
+    } catch (err) {
+      if (import.meta.env.DEV) console.error("error:", err);
+    }
+  };
   return {
     showOrderRequestOffer,
     showOrderRequestOfferResult,
@@ -187,5 +199,7 @@ export const useOrderOffer = () => {
     removeOrderRequestOfferResult,
     updateOrderRequestOfferCancel,
     updateOrderRequestOfferCancelResult,
+    getOrderRequestOffer,
+    getOrderRequestOfferResult,
   };
 };

@@ -66,6 +66,13 @@ export const orderOfferApi = createApi({
         body: payload,
       }),
     }),
+    getOrderRequestOffer: builder.query({
+      query: (params) => ({
+        url: `/order/request/offer`,
+        method: "GET",
+        params,
+      }),
+    }),
   }),
 });
 
@@ -80,4 +87,5 @@ export const {
   useUpdateOrderRequestOfferResponseMutation,
   useRemoveOrderRequestOfferMutation,
   useUpdateOrderRequestOfferCancelMutation,
+  useLazyGetOrderRequestOfferQuery,
 } = orderOfferApi;

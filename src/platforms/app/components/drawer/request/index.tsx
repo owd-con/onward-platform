@@ -10,6 +10,9 @@ import { RequestDetailBody, RequestDetailHeader } from "./detail";
 import RequestOffer from "./offer";
 import OfferDetail from "../offer/detail";
 import LoadingDock from "../../loading";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/services/store";
+import FormBids from "./form.bid";
 
 type DetailDrawerProps = {
   id: string;
@@ -17,6 +20,8 @@ type DetailDrawerProps = {
 };
 
 const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
+  const User = useSelector((state: RootState) => state.userProfile.user);
+
   const { showOrderRequest, showOrderRequestResult } = useOrderRequest();
   const [data, setData] = useState<OrderRequest | null>(null);
 
@@ -95,34 +100,47 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
             showOrderRequestResult.isFetching ? (
               <LoadingDock />
             ) : (
-              <div className="flex-1 flex flex-col py-6 space-y-6 min-h-0">
-                <RequestDetailHeader data={data} />
+              <div className="flex-1 flex flex-col pt-6 space-y-6 min-h-0">
+                <RequestDetailHeader data={data} user={User} />
+                {User?.usergroup?.name !== "superuser" && (
+                  <Tabs
+                    size="sm"
+                    value={view}
+                    onChange={changeView}
+                    items={items}
+                    tabWrapperClass="flex-row border-b border-base-200 px-4 mb-5"
+                    tabClass="py-2 lg:py-0 "
+                    variant="bordered"
+                    className="h-full"
+                  >
+                    <div className="w-full overflow-y-auto scrollbar-hide space-y-3">
+                      {view === "detail" ? (
+                        <RequestDetailBody data={data} />
+                      ) : (
+                        <RequestOffer
+                          data={data}
+                          reload={() => showOrderRequest({ id })}
+                          onDetailView={(v) => {
+                            changeView("offerDetail");
+                            setOfferID(v);
+                          }}
+                        />
+                      )}
+                    </div>
+                  </Tabs>
+                )}
 
-                <Tabs
-                  size="sm"
-                  value={view}
-                  onChange={changeView}
-                  items={items}
-                  tabWrapperClass="flex-row border-b border-base-200 px-4 mb-5"
-                  tabClass="py-2 lg:py-0 "
-                  variant="bordered"
-                  className="h-full"
-                >
-                  <div className="w-full overflow-y-auto scrollbar-hide space-y-3">
-                    {view === "detail" ? (
+                {User?.usergroup?.name === "carrier" && (
+                  <div className="flex flex-col h-full min-h-0">
+                    <div className="flex-1 overflow-y-auto scrollbar-hide">
                       <RequestDetailBody data={data} />
-                    ) : (
-                      <RequestOffer
-                        data={data}
-                        reload={() => showOrderRequest({ id })}
-                        onDetailView={(v) => {
-                          changeView("offerDetail");
-                          setOfferID(v);
-                        }}
-                      />
-                    )}
+                    </div>
+                    <FormBids
+                      id={data.id as string}
+                      reload={() => showOrderRequest({ id })}
+                    />
                   </div>
-                </Tabs>
+                )}
               </div>
             )}
           </div>

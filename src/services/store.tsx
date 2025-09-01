@@ -44,7 +44,7 @@ const apiMiddleware: Middleware[] = [
   userProfileApi.middleware,
   orderOfferApi.middleware,
   paymentApi.middleware,
-  chatApi.middleware,
+  chatApi.middleware
 ];
 
 const store = configureStore({

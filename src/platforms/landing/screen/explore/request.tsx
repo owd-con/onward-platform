@@ -38,9 +38,9 @@ import type {
 
 import RemoteDropdown from "../../components/ui/remote-dropdown";
 import { categoryOptions, imoClass, serviceOptions } from "./components/option";
-import type { SelectOptionValue } from "./components/types";
+import type { LocationType, SelectOptionValue } from "./components/types";
 import { AreaOptions } from "../../components/ui/area";
-import { isFieldVisible, toNum } from "./components/helper";
+import { isFieldVisible, SERVICE_MAPPING, toNum } from "./components/helper";
 import { useOrderRequest } from "@/services/order/request/hooks";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/services/store";
@@ -141,6 +141,7 @@ const RequestScreen = () => {
   const [origin, setOrigin] = useState<Area | null>(null);
   const [destination, setDestination] = useState<Area | null>(null);
   const [freight, setFreight] = useState<FreightTerm | null>(null);
+  const [freightType, setFreightType] = useState<string>("");
 
   const [shippingAt, setShippingAt] = useState<Dayjs | null>(null);
   const [expiredAt, setExpiredAt] = useState<Dayjs | null>(null);
@@ -190,11 +191,11 @@ const RequestScreen = () => {
     }
   };
 
-  const fetchDataFreight = (page?: number, search?: string) => {
+  const fetchDataFreight = (page?: number) => {
     if (service) {
       getOrderFreightTerms({
         page,
-        search,
+        search: freightType ?? "",
       });
     }
   };
@@ -329,6 +330,20 @@ const RequestScreen = () => {
     createOrderRequest(payload);
   };
 
+  function getServiceType(
+    origin: "region" | "airport" | "seaport",
+    destination: "region" | "airport" | "seaport"
+  ) {
+    return SERVICE_MAPPING[origin][destination];
+  }
+
+  const freightLabel = {
+    DTD: "Door to Door",
+    PTP: "Port to Port",
+    DTP: "Door to Port",
+    PTD: "Port to Dort",
+  }[freightType];
+
   useEffect(() => {
     fetchDataServices(1); // page 1, search kosong
   }, [serviceOpt]);
@@ -348,6 +363,18 @@ const RequestScreen = () => {
       }
     }
   }, [servicesVariantResult]);
+
+  useEffect(() => {
+    if (origin && destination) {
+      const s = getServiceType(
+        origin.type as LocationType,
+        destination.type as LocationType
+      );
+      setFreightType(s);
+
+      fetchDataFreight(1);
+    }
+  }, [origin, destination]);
 
   useEffect(() => {
     if (createOrderRequestResult?.isSuccess) {
@@ -689,93 +716,6 @@ const RequestScreen = () => {
                   )}
               </div>
             )}
-
-            {/* {byUnit === false && (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-2">
-                <Input
-                  required
-                  label="weight"
-                  placeholder="0"
-                  suffix="kg"
-                  type="number"
-                  value={shipInfo.weight}
-                  onChange={(e) =>
-                    setSI({
-                      ...shipInfo,
-                      weight: e.target.value,
-                    })
-                  }
-                  error={FormState.errors["shipping_info.weight"] as string}
-                />
-                <Input
-                  required
-                  label="container quantity"
-                  placeholder="0"
-                  type="number"
-                  value={shipInfo.container_quantity}
-                  onChange={(e) =>
-                    setSI({
-                      ...shipInfo,
-                      container_quantity: e.target.value,
-                    })
-                  }
-                  error={
-                    FormState.errors[
-                      "shipping_info.container_quantity"
-                    ] as string
-                  }
-                  hidden={
-                    service?.name === "Full Truck Load" ||
-                    service?.name === "Less Truck Load"
-                  }
-                />
-
-                <Input
-                  required
-                  label="quantity of truck"
-                  placeholder="0"
-                  type="number"
-                  value={shipInfo.quantity_of_truck}
-                  onChange={(e) =>
-                    setSI({
-                      ...shipInfo,
-                      quantity_of_truck: e.target.value,
-                    })
-                  }
-                  error={
-                    FormState.errors[
-                      "shipping_info.quantity_of_truck"
-                    ] as string
-                  }
-                  hidden={
-                    service?.name === "Full Container Load" ||
-                    service?.name === "Less Truck Load"
-                  }
-                />
-
-                <Input
-                  required
-                  label="volume"
-                  placeholder="0"
-                  type="number"
-                  value={shipInfo.volume}
-                  onChange={(e) =>
-                    setSI({
-                      ...shipInfo,
-                      volume: e.target.value,
-                    })
-                  }
-                  error={FormState.errors["shipping_info.volume"] as string}
-                  hidden={
-                    (serviceOpt == "ROAD" &&
-                      (service?.name === "Full Container Load" ||
-                        service?.name === "Full Truck Load")) ||
-                    (serviceOpt == "AIR" && service?.name === "ULD COntainer")
-                  }
-                />
-              </div>
-            )} */}
-
             <div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-2">
                 {isFieldVisible(
@@ -874,35 +814,6 @@ const RequestScreen = () => {
                     error={FormState.errors["shipping_info.volume"] as string}
                   />
                 )}
-
-                {/* {isFieldVisible(
-                  "freight_terms_id",
-                  serviceOpt,
-                  service?.name,
-                  byUnit
-                ) && (
-                  <Select
-                    required
-                    label="Freight Terms"
-                    value={shipInfo.freight_terms_id}
-                    onChange={(val) =>
-                      setSI({
-                        ...shipInfo,
-                        freight_terms_id: val,
-                      })
-                    }
-                    error={
-                      FormState.errors[
-                        "shipping_info.freight_terms_id"
-                      ] as string
-                    }
-                    // isi options dari API: /order/freight-terms?type=DTD|DTP|PTD|PTP
-                    options={freightTerms.map((f) => ({
-                      label: f.name,
-                      value: f.id,
-                    }))}
-                  />
-                )} */}
               </div>
             </div>
 
@@ -1087,7 +998,7 @@ const RequestScreen = () => {
               ) && (
                 <RemoteDropdown<FreightTerm>
                   prefix={<IconSearch className="h-5 w-5" />}
-                  label="freight terms"
+                  label={`freight terms (${freightLabel})`}
                   placeholder="select or search from dropdown"
                   value={freight}
                   onChange={setFreight}

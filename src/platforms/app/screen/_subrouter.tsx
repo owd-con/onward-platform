@@ -12,7 +12,7 @@ const routes = [
   { path: "/message", element: MessageScreen },
   { path: "/message/:id", element: MessageScreen },
   { path: "/orders", element: OrderScreen },
-  { path: "/request", element: RequestScreen },
+  { path: "/request", element: RequestScreen, hidden: "carrier" },
   { path: "/billings", element: BillingScreen },
   { path: "/companies", element: CompaniesScreen },
   { path: "/settings", element: SettingScreen },

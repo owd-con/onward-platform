@@ -5,3 +5,6 @@ export type SelectOptionValue = {
   label_id?: string;
   label_en?: string;
 };
+
+export type LocationType = "region" | "airport" | "seaport";
+export type ServiceType = "DTD" | "DTP" | "PTD" | "PTP";

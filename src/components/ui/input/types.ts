@@ -9,6 +9,7 @@ export interface InputProps
   label?: string;
   type?: "text" | "password" | "email" | "number" | "textarea" | "currency";
   error?: string;
+  hint?: string;
   disabled?: boolean;
   required?: boolean;
   value?: string | number;

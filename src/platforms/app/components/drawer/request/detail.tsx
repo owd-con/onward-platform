@@ -2,27 +2,35 @@ import React from "react";
 import clsx from "clsx";
 
 import { postedAgo } from "@/utils/common";
-import type { OrderRequest, Route } from "@/services/types";
+import type { OrderRequest, Route, User } from "@/services/types";
 import RouteLine from "@/platforms/landing/components/ui/routeLine";
 
 import { modaIcon, statusBadge } from "../../utils";
 import { fieldCargo, fieldTypeDetail } from "./helper";
 
-export const RequestDetailHeader = ({ data }: { data: OrderRequest }) => {
+export const RequestDetailHeader = ({
+  data,
+  user,
+}: {
+  data: OrderRequest;
+  user?: User | null;
+}) => {
   return (
-    <div className="px-6 flex flex-col gap-4 ">
-      <div className="bg-base-200 px-4 py-2 rounded-xl space-y-2">
+    <div className="px-6 flex flex-col gap-4 border-b border-base-200 pb-4">
+      <div className="py-2 rounded-xl space-y-2">
         <div className="flex place-items-center place-content-between">
           <div className="text-xs font-semibold leading-4 text-base-content/70">
             {postedAgo(data?.created_at as string)}
           </div>
-          <div>
-            {statusBadge(
-              data.status === "accepted" && !data.is_carrier_accepted
-                ? "waiting carrier approval"
-                : (data.status as string)
-            )}
-          </div>
+          {user?.usergroup?.name === "shipper" && (
+            <div>
+              {statusBadge(
+                data.status === "accepted" && !data.is_carrier_accepted
+                  ? "waiting carrier approval"
+                  : (data.status as string)
+              )}
+            </div>
+          )}
         </div>
         <div className="font-bold text-base leading-6 text-primary">
           Request Information

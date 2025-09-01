@@ -17,6 +17,7 @@ export const Input: React.FC<InputProps> = ({
   label,
   required,
   error,
+  hint,
   type = "text",
   size = "md",
   variant = "default",
@@ -69,6 +70,12 @@ export const Input: React.FC<InputProps> = ({
       </div>
     );
 
+  const renderHint = () =>
+    hint && (
+      <div className="text-base-content text-xs font-normal leading-[1.66] pt-1">
+        {hint}
+      </div>
+    );
   const inputClass = clsx(
     "input no-spinner ",
     sizeClassMap,
@@ -112,7 +119,7 @@ export const Input: React.FC<InputProps> = ({
           id={id}
           type="text"
           className={inputClass}
-          value={currencyFormat(value)}
+          value={value && currencyFormat(value, prefix ? false : true)}
           onChange={handleCurrencyChange}
           disabled={disabled}
         />
@@ -192,6 +199,7 @@ export const Input: React.FC<InputProps> = ({
           suffix && <div className="absolute right-3">{suffix}</div>
         )}
       </div>
+      {renderHint()}
       {renderError()}
     </div>
   );

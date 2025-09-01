@@ -3,6 +3,7 @@ import {
   HiBell,
   HiChatBubbleLeftRight,
   HiClipboardDocument,
+  HiClipboardDocumentList,
   HiDocumentText,
   HiMiniBuildingOffice,
   HiMiniCreditCard,
@@ -61,7 +62,7 @@ const AppRouter = () => {
       label: "Bid",
       onClick: () => navigate("/a/bid"),
       active: !!useMatch("/a/bid/*"),
-      icon: <HiClipboardDocument size={18} />,
+      icon: <HiClipboardDocumentList size={18} />,
       hidden: UserState?.user.usergroup_name === "shipper",
     },
     {
@@ -69,6 +70,7 @@ const AppRouter = () => {
       onClick: () => navigate("/a/request"),
       active: !!useMatch("/a/request/*"),
       icon: <HiClipboardDocument size={18} />,
+      hidden: UserState?.user.usergroup_name === "carrier",
     },
     {
       label: "Orders",

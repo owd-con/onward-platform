@@ -328,7 +328,9 @@ const OfferDetail: FC<OfferDetailProps> = ({ id }) => {
               <div>
                 <div className="text-xs font-semibold leading-4 px-2">
                   <div className="text-base-content/70">Carrier Note:</div>
-                  <div className="text-base-content">{data.note || "-"}</div>
+                  <div className="text-base-content whitespace-pre-line pt-2 font-normal">
+                    {data.note || "-"}
+                  </div>
                 </div>
               </div>
             </div>

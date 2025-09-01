@@ -1,3 +1,5 @@
+import type { LocationType, ServiceType } from "./types";
+
 export const toNum = (val: string | number | null | undefined) => {
   if (val === null || val === undefined) return null;
   if (typeof val === "number") return val;
@@ -67,4 +69,25 @@ export const isFieldVisible = (
   }
 
   return false;
+};
+
+export const SERVICE_MAPPING: Record<
+  LocationType,
+  Record<LocationType, ServiceType>
+> = {
+  region: {
+    region: "DTD", // Door → Door
+    airport: "DTP", // Door → Airport
+    seaport: "DTP", // Door → Seaport
+  },
+  airport: {
+    region: "PTD", // Airport → Door
+    airport: "PTP", // Airport → Airport
+    seaport: "PTP", // Airport → Seaport (jarang, transshipment)
+  },
+  seaport: {
+    region: "PTD", // Seaport → Door
+    airport: "PTP", // Seaport → Airport (jarang, transshipment)
+    seaport: "PTP", // Seaport → Seaport
+  },
 };
