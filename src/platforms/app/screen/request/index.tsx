@@ -4,13 +4,12 @@ import { useSelector } from "react-redux";
 
 import { Alert, Button, Tabs, type TabsItem } from "@/components";
 
-import { IconBoxWing, IconSearch } from "@/assets/icons";
-import { useOrderRequest } from "@/services/order/request/hooks";
 import type { RootState } from "@/services/store";
 import { IconBoxWing } from "@/assets/icons";
 
 import EmptySection from "../../components/empty";
 import TabRequestContent from "./section/tab.content";
+import { Page } from "../../components/layout";
 
 const RequestScreen = () => {
   const UserState = useSelector((state: RootState) => state.userProfile.user);
