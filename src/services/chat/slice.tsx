@@ -4,8 +4,8 @@ import {
   createSlice,
   type PayloadAction,
 } from "@reduxjs/toolkit";
-import type { MessageID, MessageItem, ThreadID, ThreadItem } from "./types";
 import type { RootState } from "../store";
+import type { MessageID, MessageItem, ThreadID, ThreadItem } from "./types";
 
 // ===============================
 // Threads adapter
@@ -36,6 +36,15 @@ const initialState = {
   messages: {} as MessagesByThread,
   provisionals: {} as ProvisionalsIndex,
   typing: {} as TypingIndex,
+  counter: 0,
+};
+
+const recomputeCounter = (state: typeof initialState) => {
+  let total = 0;
+  for (const t of Object.values(state.threads.entities)) {
+    if (t) total += t.unread ?? 0;
+  }
+  state.counter = total;
 };
 
 export const chatSlice = createSlice({
@@ -45,6 +54,7 @@ export const chatSlice = createSlice({
     // ---- Threads
     upsertThreads: (state, { payload }: PayloadAction<ThreadItem[]>) => {
       threadsAdapter.upsertMany(state.threads, payload);
+      recomputeCounter(state);
     },
     upsertThread: (state, { payload }: PayloadAction<ThreadItem>) => {
       const existing = state.threads.entities[payload.id];
@@ -63,6 +73,7 @@ export const chatSlice = createSlice({
       };
 
       threadsAdapter.upsertOne(state.threads, merged);
+      recomputeCounter(state);
     },
 
     // ---- Messages
@@ -155,6 +166,7 @@ export const chatSlice = createSlice({
     ) => {
       const t = state.threads.entities[payload.thread_id];
       if (t) t.unread = payload.unread;
+      recomputeCounter(state);
     },
 
     // ---- Typing
