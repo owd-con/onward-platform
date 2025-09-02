@@ -7,7 +7,9 @@ export type DropdownPosition =
   | "top"
   | "bottom"
   | "left"
-  | "right";
+  | "left-center"
+  | "right"
+  | "right-center";
 
 export interface DropdownProps {
   value?: string;

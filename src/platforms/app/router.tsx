@@ -31,6 +31,8 @@ import { signout } from "@/services/auth/slice";
 import type { AppDispatch, RootState } from "@/services/store";
 import { ws } from "@/services/ws/client";
 import { useEffect } from "react";
+import EmptySection from "./components/empty";
+import { IconBoxReceipt } from "./components/vector";
 
 interface RouteConfig<T = unknown> {
   path: string;
@@ -105,100 +107,139 @@ const AppRouter = () => {
   }, [UserState]);
 
   return (
-    <div className='flex w-full min-h-screen h-auto lg:h-screen lg:overflow-hidden'>
-      <aside className='w-64 bg-secondary border-r border-white hidden lg:flex flex-col space-y-5'>
-        <div className='flex flex-col items-center mt-4'>
-          <div className='bg-primary shadow rounded-full p-2 h-10 w-10'>
-            <img src={Logo} alt='Logo' className='object-center' />
+    <div className="flex w-full min-h-screen h-auto lg:h-screen lg:overflow-hidden">
+      <aside className="w-64 bg-secondary border-r border-white hidden lg:flex flex-col space-y-5">
+        <div className="flex flex-col items-center mt-4">
+          <div className="bg-primary shadow rounded-full p-2 h-10 w-10">
+            <img src={Logo} alt="Logo" className="object-center" />
           </div>
         </div>
 
-        <div className='flex flex-1'>
+        <div className="flex flex-1">
           <Menu
             items={menuOverview}
-            className='bg-transparent text-base-100 w-full gap-1'
-            inactiveClass='py-2'
-            activeClass='bg-base-200/10 py-2'
-            size='md'
+            className="bg-transparent text-base-100 w-full gap-1"
+            inactiveClass="py-2"
+            activeClass="bg-base-200/10 py-2"
+            size="md"
           />
         </div>
 
-        <div className='flex flex-col p-3 '>
-          <div className='mb-5 border-t border-base-100/20 pt-2'>
-            <div className='flex place-items-center place-content-between py-2 px-2 hover:bg-base-200/10 rounded-xl cursor-pointer'>
-              <div className='flex gap-2 place-items-center text-base-100 text-sm'>
-                <HiBell size={18} />
-                Notifikasi
+        <div className="flex flex-col p-3 ">
+          <div className="mb-5 border-t border-base-100/20 pt-2">
+            <Dropdown
+              open={true}
+              position="right-center"
+              trigger={
+                <div className="flex place-items-center place-content-between py-2 px-2 hover:bg-base-200/10 rounded-xl cursor-pointer w-full">
+                  <div className="flex gap-2 place-items-center text-base-100 text-sm">
+                    <HiBell size={18} />
+                    Notification
+                  </div>
+                  {/* <Badge variant="error" size="sm">
+                    3
+                  </Badge> */}
+                </div>
+              }
+              contentClassName="min-w-100 w-full min-h-64 h-full !p-0 overflow-hidden flex-1"
+              className="w-full"
+            >
+              <div className="flex flex-col flex-1 h-full min-h-0">
+                <div className="px-4 py-3 border-b border-base-300 font-bold uppercase">
+                  notification
+                </div>
+
+                <div className="flex-1 h-full min-h-0 overflow-auto">
+                  <EmptySection
+                    icon={<IconBoxReceipt />}
+                    title="you dont have any notification"
+                  />
+                </div>
+
+                {/* <div className="hover:bg-base-200 cursor-pointer py-3 px-4 !text-base-content">
+                  list notification
+                </div> */}
               </div>
-              <Badge variant='error' size='sm'>
-                3
-              </Badge>
-            </div>
+            </Dropdown>
+
             <div
-              className='flex place-items-center place-content-between py-2 px-2 hover:bg-base-200/10 rounded-xl cursor-pointer'
+              className="flex place-items-center place-content-between py-2 px-2 hover:bg-base-200/10 rounded-xl cursor-pointer"
               onClick={() => navigate("/a/message")}
             >
-              <div className='flex gap-2 place-items-center text-base-100 text-sm'>
+              <div className="flex gap-2 place-items-center text-base-100 text-sm">
                 <HiChatBubbleLeftRight size={18} />
                 Messages
               </div>
               {counterMessage > 0 && (
-                <Badge variant='error' size='sm'>
+                <Badge variant="error" size="sm">
                   {counterMessage}
                 </Badge>
               )}
             </div>
           </div>
-          <div className='flex place-items-center p-4 bg-base-100/5 rounded-xl text-base-100 gap-3 w-full'>
-            <Avatar
-              placeholder
-              size='xs'
-              mask='circle'
-              status='online'
-              className='capitalize !text-base-100'
+          <Dropdown
+            position="top"
+            trigger={
+              <div className="flex place-items-center p-4 bg-base-100/5 rounded-xl text-base-100 gap-3 w-full">
+                <Avatar
+                  placeholder
+                  size="xs"
+                  mask="circle"
+                  status="online"
+                  className="capitalize !text-base-100"
+                >
+                  {UserState?.user.username?.[0] ?? ""}
+                </Avatar>
+                <div>
+                  <div className="font-bold text-base leading-6 capitalize">
+                    {UserState?.user.full_name}
+                  </div>
+                  <div className="font-normal text-sm leading-5 capitalize">
+                    {UserState?.user.usergroup_name}
+                  </div>
+                </div>
+              </div>
+            }
+            contentClassName="min-w-4 w-full !p-0 overflow-hidden"
+          >
+            <div
+              className="py-3 px-4 !text-base-content hover:bg-base-200 cursor-pointer"
+              onClick={() => dispatch(signout())}
             >
-              {UserState?.user.username?.[0] ?? ""}
-            </Avatar>
-            <div>
-              <div className='font-bold text-base leading-6 capitalize'>
-                {UserState?.user.full_name}
-              </div>
-              <div className='font-normal text-sm leading-5 capitalize'>
-                {UserState?.user.usergroup_name}
-              </div>
+              Log Out
             </div>
-          </div>
+          </Dropdown>
         </div>
       </aside>
 
-      <main className='bg-base-200 w-full flex-1 min-h-screen h-auto lg:h-screen'>
-        <Navbar className='flex lg:hidden bg-secondary'>
-          <div className='flex w-full items-center !text-base-100'>
+      <main className="bg-base-200 w-full flex-1 min-h-screen h-auto lg:h-screen">
+        <Navbar className="flex lg:hidden bg-secondary">
+          <div className="flex w-full items-center !text-base-100">
             <Navbar.MobileToggle items={menuOverview} />
             <Navbar.Brand>
-              <div className='bg-primary shadow rounded-full p-2 h-10 w-10'>
-                <img src={Logo} alt='Logo' className='object-center' />
+              <div className="bg-primary shadow rounded-full p-2 h-10 w-10">
+                <img src={Logo} alt="Logo" className="object-center" />
               </div>
             </Navbar.Brand>
-            <Navbar.Actions className='gap-3'>
+            <Navbar.Actions className="gap-3">
               <Dropdown
-                position='end'
+                position="end"
                 trigger={
                   <Avatar
-                    status='online'
-                    className='uppercase'
+                    status="online"
+                    className="uppercase"
                     placeholder
-                    size='xs'
-                    mask='circle'
-                    variant='primary'
+                    size="xs"
+                    mask="circle"
+                    variant="primary"
                   >
                     {UserState?.user?.username?.[0] ?? ""}
                   </Avatar>
                 }
-                contentClassName='min-w-46 !p-0'
+                contentClassName="min-w-46 !p-0"
               >
                 <div
-                  className='py-3 px-1 !text-base-content hover:bg-base-200 cursor-pointer'
+                  className="py-3 px-1 !text-base-content hover:bg-base-200 cursor-pointer"
                   onClick={() => dispatch(signout())}
                 >
                   Log Out
@@ -215,7 +256,7 @@ const AppRouter = () => {
             }
             return <Route key={i} path={r.path} element={<r.element />} />;
           })}
-          <Route path='*' element={<Navigate to='/a/dashboard' replace />} />
+          <Route path="*" element={<Navigate to="/a/dashboard" replace />} />
         </Routes>
       </main>
     </div>

@@ -48,7 +48,9 @@ const Dropdown: DropdownComponent = ({
     top: "dropdown-top",
     bottom: "dropdown-bottom",
     left: "dropdown-left",
+    "left-center": "dropdown-left dropdown-center",
     right: "dropdown-right",
+    "right-center": "dropdown-right dropdown-center",
   };
 
   return (
