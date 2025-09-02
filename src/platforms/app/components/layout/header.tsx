@@ -14,6 +14,7 @@ interface HeaderProps {
   titleClassName?: string;
   subtitle?: ReactNode;
   subtitleClassName?: string;
+  children?: React.ReactNode;
 }
 
 const Header: FC<HeaderProps> = ({
@@ -24,6 +25,7 @@ const Header: FC<HeaderProps> = ({
   subtitleClassName,
   title,
   titleClassName,
+  children
 }) => {
   const UserState = useSelector((state: RootState) => state.userProfile.user);
 
@@ -85,6 +87,7 @@ const Header: FC<HeaderProps> = ({
             : action}
         </div>
       </div>
+      {children}
     </div>
   );
 };

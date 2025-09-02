@@ -3,28 +3,30 @@ import type { Reducer, UnknownAction } from "redux";
 
 import storage from "redux-persist/lib/storage";
 
-import { paymentApi } from "./payment/api";
-import { orderOfferApi } from "./order/offer/api";
-import { userProfileReducer } from "./user/profile/slice";
-import { userProfileApi } from "./user/profile/api";
 import { authApi } from "./auth/api";
 import { authReducer, signout } from "./auth/slice";
+import { chatApi } from "./chat/api";
+import { chatReducer } from "./chat/slice";
+import { companyApi } from "./company/api";
+import { formReducer } from "./form/slice";
 import { locationApi } from "./location/api";
 import { orderApi } from "./order/api";
+import { orderBidApi } from "./order/bid/api";
 import { orderFreightApi } from "./order/freight/api";
+import { orderOfferApi } from "./order/offer/api";
 import { orderRequestApi } from "./order/request/api";
+import { paymentApi } from "./payment/api";
 import { pricingApi } from "./pricing/api";
 import { servicesApi } from "./services/api";
 import { servicesCategoryApi } from "./services/category/api";
 import { subscribeApi } from "./subscribe/api";
 import { subscribeReducer } from "./subscribe/slice";
-import { usergroupApi } from "./usergroup/api";
 import { tableApi } from "./table/api";
-import { chatApi } from "./chat/api";
-import { chatReducer } from "./chat/slice";
-import { formReducer } from "./form/slice";
 import { tableReducer } from "./table/slice";
-import { companyApi } from "./company/api";
+import { userProfileApi } from "./user/profile/api";
+import { userProfileReducer } from "./user/profile/slice";
+import { usergroupApi } from "./usergroup/api";
+import { utilsReducer } from "./utils/slice";
 
 // gabungkan semua API slice reducers
 const apiReducers = {
@@ -43,6 +45,7 @@ const apiReducers = {
   [userProfileApi.reducerPath]: userProfileApi.reducer,
   [orderOfferApi.reducerPath]: orderOfferApi.reducer,
   [paymentApi.reducerPath]: paymentApi.reducer,
+  [orderBidApi.reducerPath]: orderBidApi.reducer,
   [companyApi.reducerPath]: companyApi.reducer,
 };
 
@@ -53,6 +56,7 @@ const sliceReducers = {
   subscribe: subscribeReducer,
   userProfile: userProfileReducer,
   chat: chatReducer,
+  utils: utilsReducer,
 };
 
 const appReducer = combineReducers({
