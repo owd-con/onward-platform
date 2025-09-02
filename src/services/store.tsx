@@ -1,16 +1,17 @@
-import { paymentApi } from "./payment/api";
-import { orderOfferApi } from "./order/offer/api";
-import { userProfileApi } from "./user/profile/api";
 import { authApi } from "./auth/api";
 import { chatApi } from "./chat/api";
 import { locationApi } from "./location/api";
 import { orderApi } from "./order/api";
+import { orderBidApi } from "./order/bid/api";
 import { orderFreightApi } from "./order/freight/api";
+import { orderOfferApi } from "./order/offer/api";
 import { orderRequestApi } from "./order/request/api";
+import { paymentApi } from "./payment/api";
 import { pricingApi } from "./pricing/api";
 import { servicesApi } from "./services/api";
 import { servicesCategoryApi } from "./services/category/api";
 import { subscribeApi } from "./subscribe/api";
+import { userProfileApi } from "./user/profile/api";
 import { usergroupApi } from "./usergroup/api";
 
 import { configureStore, type Middleware } from "@reduxjs/toolkit";
@@ -44,7 +45,8 @@ const apiMiddleware: Middleware[] = [
   userProfileApi.middleware,
   orderOfferApi.middleware,
   paymentApi.middleware,
-  chatApi.middleware
+  chatApi.middleware,
+  orderBidApi.middleware,
 ];
 
 const store = configureStore({

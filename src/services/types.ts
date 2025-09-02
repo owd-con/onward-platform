@@ -332,6 +332,7 @@ export interface OrderRequest {
   updated_at?: string;
   delivered_at?: string;
   routes?: Route[] | null;
+  offer?: PricingOffer | null;
 }
 
 export interface FreightTerm {
@@ -346,7 +347,7 @@ export interface FreightTerm {
 
 // ---------- Pricing Offer ----------
 export interface PricingOffer {
-  id?: string;
+  id: string;
   request_id?: string;
   company?: Company | null;
   price?: number;

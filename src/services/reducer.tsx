@@ -1,19 +1,20 @@
-import { paymentApi } from "./payment/api";
-import { orderOfferApi } from "./order/offer/api";
-import { userProfileReducer } from "./user/profile/slice";
-import { userProfileApi } from "./user/profile/api";
 import { combineReducers } from "@reduxjs/toolkit";
 import { authApi } from "./auth/api";
 import { authReducer } from "./auth/slice";
 import { locationApi } from "./location/api";
 import { orderApi } from "./order/api";
+import { orderBidApi } from "./order/bid/api";
 import { orderFreightApi } from "./order/freight/api";
+import { orderOfferApi } from "./order/offer/api";
 import { orderRequestApi } from "./order/request/api";
+import { paymentApi } from "./payment/api";
 import { pricingApi } from "./pricing/api";
 import { servicesApi } from "./services/api";
 import { servicesCategoryApi } from "./services/category/api";
 import { subscribeApi } from "./subscribe/api";
 import { subscribeReducer } from "./subscribe/slice";
+import { userProfileApi } from "./user/profile/api";
+import { userProfileReducer } from "./user/profile/slice";
 import { usergroupApi } from "./usergroup/api";
 
 import { tableApi } from "./table/api";
@@ -40,6 +41,7 @@ const apiReducers = {
   [userProfileApi.reducerPath]: userProfileApi.reducer,
   [orderOfferApi.reducerPath]: orderOfferApi.reducer,
   [paymentApi.reducerPath]: paymentApi.reducer,
+  [orderBidApi.reducerPath]: orderBidApi.reducer,
 };
 
 const sliceReducers = {

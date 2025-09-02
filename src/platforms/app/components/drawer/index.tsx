@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useEnigmaUI } from "@/components";
-import RequestDetailDrawer from "./request";
+import BidDetailDrawer from "./bid";
 import OfferDetailDrawer from "./offer";
+import RequestDetailDrawer from "./request";
 
-export type DetailType = "request" | "offer";
+export type DetailType = "request" | "offer" | "bid";
 export interface DetailIdentifier {
   id: string;
   type: DetailType;
@@ -38,6 +39,9 @@ export const useDrawerDetail = () => {
             id={showId}
             onClose={() => handleClose("request")}
           />
+        ),
+        bid: (
+          <BidDetailDrawer id={showId} onClose={() => handleClose("request")} />
         ),
         offer: (
           <OfferDetailDrawer id={showId} onClose={() => handleClose("offer")} />
