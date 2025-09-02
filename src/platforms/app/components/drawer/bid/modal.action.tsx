@@ -110,7 +110,7 @@ const ResponseModal = ({
     : "You've rejected the request";
   const successMessage = isApprove
     ? `The request is waiting for shipper’s payment. \nYou’ll see it in Orders as soon as payment is made.`
-    : "rejected";
+    : "We will notify the shipper that you've cancelled this request.";
   const status = isApprove ? "accepted" : "rejected";
   const headerClass = isApprove
     ? "text-primary !font-bold leading-7"
@@ -174,6 +174,10 @@ const ResponseModal = ({
 const useBiddingAction = () => {
   const { openModal, closeModal } = useEnigmaUI();
 
+  const handleClose = (modal_name: string) => {
+    closeModal(modal_name);
+  };
+
   const makeAction = ({ id, action }: { id: string; action: ActionType }) => {
     const contentFactory: Record<ActionType, () => React.ReactElement> = {
       cancel: () => (
@@ -183,14 +187,14 @@ const useBiddingAction = () => {
         <ResponseModal
           id={id}
           variant='approve'
-          onClose={() => closeModal("response_modal")}
+          onClose={() => handleClose("response_modal")}
         />
       ),
       reject: () => (
         <ResponseModal
           id={id}
           variant='reject'
-          onClose={() => closeModal("response_modal")}
+          onClose={() => handleClose("response_modal")}
         />
       ),
     };
