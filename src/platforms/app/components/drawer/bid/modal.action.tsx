@@ -1,6 +1,9 @@
 import { MessageEmpty } from "@/assets/icons";
 import { Button, Modal, useEnigmaUI } from "@/components";
 import { useOrderBid } from "@/services/order/bid/hooks";
+import { setFallback } from "@/services/utils/slice";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
 import EmptySection from "../../empty";
 
 type ActionType = "cancel" | "approve" | "reject";
@@ -9,12 +12,10 @@ const SuccessBox = ({
   title,
   message,
   onClose,
-  closeId,
 }: {
   title: string;
   message: string;
   onClose: () => void;
-  closeId: string;
 }) => (
   <>
     <Modal.Body className='text-sm font-normal leading-5'>
@@ -44,6 +45,16 @@ const CancelBidModal = ({
   onClose: () => void;
 }) => {
   const { removeBid, removeBidResult } = useOrderBid();
+  const dispatch = useDispatch();
+
+  const handleOnSucced = () => {
+    dispatch(setFallback("submitted"));
+    onClose();
+  };
+
+  useEffect(() => {
+    dispatch(setFallback(""));
+  }, []);
 
   return (
     <Modal.Wrapper
@@ -55,8 +66,7 @@ const CancelBidModal = ({
         <SuccessBox
           title='Bid canceled'
           message='Your bid offer has been cancelled'
-          onClose={onClose}
-          closeId='cancel_modal'
+          onClose={handleOnSucced}
         />
       ) : (
         <>
@@ -102,6 +112,8 @@ const ResponseModal = ({
   variant: "approve" | "reject";
   onClose: () => void;
 }) => {
+  const dispatch = useDispatch();
+
   const { updateBidResponse, updateBidResponseResult } = useOrderBid();
   const isApprove = variant === "approve";
   const title = isApprove ? "Approve this request?" : "Reject this request?";
@@ -116,18 +128,26 @@ const ResponseModal = ({
     ? "text-primary !font-bold leading-7"
     : "text-red-900 !font-bold leading-7";
 
+  const handleOnSucced = () => {
+    dispatch(setFallback("completed"));
+    onClose();
+  };
+
+  useEffect(() => {
+    dispatch(setFallback(""));
+  }, []);
+
   return (
     <Modal.Wrapper
       open
       onClose={() => (updateBidResponseResult.isLoading ? null : onClose())}
       closeOnOutsideClick={false}
     >
-      {!updateBidResponseResult.isSuccess ? (
+      {updateBidResponseResult.isSuccess ? (
         <SuccessBox
           title={successTitle}
           message={successMessage}
-          onClose={onClose}
-          closeId='response_modal'
+          onClose={handleOnSucced}
         />
       ) : (
         <>
@@ -174,27 +194,39 @@ const ResponseModal = ({
 const useBiddingAction = () => {
   const { openModal, closeModal } = useEnigmaUI();
 
-  const handleClose = (modal_name: string) => {
+  const handleClose = (modal_name: string, fallback?: () => void) => {
     closeModal(modal_name);
+    fallback?.();
   };
 
-  const makeAction = ({ id, action }: { id: string; action: ActionType }) => {
+  const makeAction = ({
+    id,
+    action,
+    fallback,
+  }: {
+    id: string;
+    action: ActionType;
+    fallback?: () => void;
+  }) => {
     const contentFactory: Record<ActionType, () => React.ReactElement> = {
       cancel: () => (
-        <CancelBidModal id={id} onClose={() => closeModal("cancel_modal")} />
+        <CancelBidModal
+          id={id}
+          onClose={() => handleClose("cancel_modal", fallback)}
+        />
       ),
       approve: () => (
         <ResponseModal
           id={id}
           variant='approve'
-          onClose={() => handleClose("response_modal")}
+          onClose={() => handleClose("response_modal", fallback)}
         />
       ),
       reject: () => (
         <ResponseModal
           id={id}
           variant='reject'
-          onClose={() => handleClose("response_modal")}
+          onClose={() => handleClose("response_modal", fallback)}
         />
       ),
     };

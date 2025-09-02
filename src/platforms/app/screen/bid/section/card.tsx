@@ -79,6 +79,14 @@ const CardFooterWinning: FC<CardRequestProps> = ({ data }) => {
   // my offer akan berisi apabila carrier ini sudah mensubmit bid
   const my_offer = data?.offer || null;
 
+  const isCompleted = Boolean(
+    data?.is_carrier_accepted && data?.is_shipper_accepted
+  );
+
+  const status = !isCompleted
+    ? "Waiting Your Approval"
+    : "Waiting Shipper Payment";
+
   return (
     <div className='px-4 py-2 border-t border-base-200 bg-base-200 grid grid-cols-1 lg:grid-cols-3 items-center gap-3 lg:gap-0'>
       {my_offer && (
@@ -91,17 +99,18 @@ const CardFooterWinning: FC<CardRequestProps> = ({ data }) => {
           </div>
         </div>
       )}
-      {!my_offer && (
+      {isCompleted && (
         <div>
           <div className='text-xs font-semibold leading-4 text-base-content/50'>
-            Bid Offer:
+            Bid Status:
           </div>
           <div className='text-xs font-bold leading-4 text-base-content'>
-            {data?.total_offers} Offer{(data?.total_offers || 0 > 1) && "s"}
+            <span className='badge badge-accent text-accent-content font-normal badge-xs'>
+              {status}
+            </span>
           </div>
         </div>
       )}
-      <div></div>
       <div className='flex gap-3 place-content-end'>
         <Button
           size='sm'
@@ -110,7 +119,7 @@ const CardFooterWinning: FC<CardRequestProps> = ({ data }) => {
           variant='primary'
           onClick={() => show({ id: data.id as string, type: "bid" })}
         >
-          Approve Request
+          {isCompleted ? "View Detail" : "Approve Request"}
         </Button>
       </div>
     </div>

@@ -1,35 +1,52 @@
 import { Button, Input } from "@/components";
 import type { OrderRequest, PricingOffer } from "@/services/types";
-import { useState } from "react";
+import { memo, useState } from "react";
 import FormBids from "./form.bid";
 import useBiddingAction from "./modal.action";
 
-const SectionMyBid = ({
-  data,
-  reload,
-}: {
+type Props = {
   data: OrderRequest;
   reload: () => void;
-}) => {
-  const [view, setView] = useState<string>("");
+  onClose: () => void;
+};
+
+const SectionMyBid = ({ data, reload, onClose }: Props) => {
+  const [view, setView] = useState<"" | "update">("");
   const { makeAction } = useBiddingAction();
 
-  const my_offer = data?.offer || null;
-  if (!my_offer) return;
+  const myOffer = data?.offer ?? null;
+  if (!myOffer) return null;
 
-  const needResponse =
-    data?.offer?.status === "accepted" && !data?.is_carrier_accepted;
+  const isCompleted = Boolean(
+    data?.is_carrier_accepted && data?.is_shipper_accepted
+  );
+  const needResponse = Boolean(
+    data?.offer?.status === "accepted" && !data?.is_carrier_accepted
+  );
+  const showEditCancel = !isCompleted && !needResponse;
 
-  return view === "" ? (
+  if (view === "update") {
+    return (
+      <FormBids
+        id={String(data.id)}
+        data={myOffer as PricingOffer}
+        cancel={() => setView("")}
+        reload={reload}
+      />
+    );
+  }
+
+  return (
     <div className='flex flex-col'>
       <div className='p-6 flex flex-col'>
         <div className='border shadow-xs rounded-xl border-base-300 overflow-hidden p-4'>
           <div className='font-bold text-base leading-6 text-primary mb-4'>
             Your Submitted Bid
           </div>
+
           <div className='grid grid-cols-1 lg:grid-cols-2 gap-4'>
             <Input
-              value={my_offer?.price}
+              value={myOffer.price}
               label='Bid Amount'
               type='currency'
               prefix='IDR'
@@ -38,7 +55,7 @@ const SectionMyBid = ({
               disabled
             />
             <Input
-              value={my_offer?.sla}
+              value={myOffer.sla}
               label='SLA'
               placeholder='e.g., 20'
               suffix='Days'
@@ -48,7 +65,7 @@ const SectionMyBid = ({
             />
             <div className='col-span-2'>
               <Input
-                value={my_offer?.note || "-"}
+                value={myOffer.note || "-"}
                 label='Notes to Shipper'
                 type='textarea'
                 placeholder='Add details about your service (optional)'
@@ -60,7 +77,48 @@ const SectionMyBid = ({
           </div>
         </div>
       </div>
-      {!needResponse && (
+
+      {isCompleted && (
+        <div className='flex flex-col items-center bg-base-200 border-t border-base-300 p-6 text-center'>
+          <span className='badge badge-success badge-xs py-3 px-6 text-center'>
+            Waiting payment from shipper
+          </span>
+        </div>
+      )}
+
+      {needResponse && !isCompleted && (
+        <div className='grid grid-cols-2 gap-6 bg-base-200 border-t border-base-300 p-6'>
+          <Button
+            variant='success'
+            onClick={() =>
+              makeAction({
+                id: String(myOffer.id),
+                action: "approve",
+                // adapt to (e: string) => void if your hook expects it
+                fallback: () => onClose(),
+              })
+            }
+          >
+            Approve Request
+          </Button>
+
+          <Button
+            variant='error'
+            styleType='outline'
+            onClick={() =>
+              makeAction({
+                id: String(myOffer.id),
+                action: "reject",
+                fallback: () => onClose(),
+              })
+            }
+          >
+            Reject Request
+          </Button>
+        </div>
+      )}
+
+      {showEditCancel && (
         <div className='grid grid-cols-2 gap-6 bg-base-200 border-t border-base-300 p-6'>
           <Button
             variant='success'
@@ -69,41 +127,24 @@ const SectionMyBid = ({
           >
             Update Bid
           </Button>
+
           <Button
             variant='error'
             styleType='outline'
-            onClick={() => makeAction({ id: my_offer?.id, action: "cancel" })}
+            onClick={() =>
+              makeAction({
+                id: String(myOffer.id),
+                action: "cancel",
+                fallback: () => onClose(),
+              })
+            }
           >
             Cancel Bid
           </Button>
         </div>
       )}
-      {needResponse && (
-        <div className='grid grid-cols-2 gap-6 bg-base-200 border-t border-base-300 p-6'>
-          <Button
-            variant='success'
-            onClick={() => makeAction({ id: my_offer?.id, action: "approve" })}
-          >
-            Approve Request
-          </Button>
-          <Button
-            variant='error'
-            styleType='outline'
-            onClick={() => makeAction({ id: my_offer?.id, action: "reject" })}
-          >
-            Reject Request
-          </Button>
-        </div>
-      )}
     </div>
-  ) : (
-    <FormBids
-      id={data.id as string}
-      data={data?.offer as PricingOffer}
-      cancel={() => setView("")}
-      reload={() => reload?.()}
-    />
   );
 };
 
-export default SectionMyBid;
+export default memo(SectionMyBid);

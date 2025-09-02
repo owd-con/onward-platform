@@ -29,6 +29,8 @@ function labelIndicator(label: string, value: number) {
 
 const BidScreen = () => {
   const User = useSelector((state: RootState) => state.userProfile.user);
+  const fallback = useSelector((state: RootState) => state.utils?.fallback);
+
   const { showBidCount, showBidCountResult } = useOrderBid();
   const [tab, setTab] = useState("active");
 
@@ -69,6 +71,14 @@ const BidScreen = () => {
   useEffect(() => {
     showBidCount();
   }, []);
+
+  useEffect(() => {
+    showBidCount();
+
+    if (fallback != "" && fallback !== tab) {
+      setTab(fallback);
+    }
+  }, [fallback]);
 
   return (
     <Page className='h-full flex flex-col min-h-0'>

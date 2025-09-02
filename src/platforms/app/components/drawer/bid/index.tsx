@@ -9,7 +9,8 @@ import { RequestDetailBody, RequestDetailHeader } from "./detail";
 import { MessageEmpty } from "@/assets/icons";
 import { useOrderBid } from "@/services/order/bid/hooks";
 import type { RootState } from "@/services/store";
-import { useSelector } from "react-redux";
+import { setFallback } from "@/services/utils/slice";
+import { useDispatch, useSelector } from "react-redux";
 import EmptySection from "../../empty";
 import LoadingDock from "../../loading";
 import FormBids from "./form.bid";
@@ -60,7 +61,7 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
         {showBidDetailResult.isLoading || showBidDetailResult.isFetching ? (
           <LoadingDock />
         ) : stateSuccess ? (
-          <SectionSuccess />
+          <SectionSuccess onClose={onClose} />
         ) : (
           <div className='flex-1 flex flex-col pt-6 space-y-0 min-h-0'>
             <RequestDetailHeader data={data} user={User} />
@@ -72,6 +73,7 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
                 <SectionMyBid
                   data={data}
                   reload={() => setStateSuccess(true)}
+                  onClose={onClose}
                 />
               )}
               {!my_offer && (
@@ -88,7 +90,18 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
   );
 };
 
-const SectionSuccess = () => {
+const SectionSuccess = ({ onClose }: { onClose: () => void }) => {
+  const dispatch = useDispatch();
+
+  const handleOnSuceced = () => {
+    dispatch(setFallback("submitted"));
+    onClose();
+  };
+
+  useEffect(() => {
+    dispatch(setFallback(""));
+  }, []);
+
   return (
     <EmptySection
       title=''
@@ -101,7 +114,7 @@ const SectionSuccess = () => {
             The shipper will review your offer. <br /> You can track it in
             Submitted Bids.
           </p>
-          <Button variant='success' size='xs'>
+          <Button variant='success' size='xs' onClick={() => handleOnSuceced()}>
             Go to Submitted Bids
           </Button>
         </div>

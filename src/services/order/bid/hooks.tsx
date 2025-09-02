@@ -210,7 +210,7 @@ export const useOrderBid = () => {
     payload?: object;
   }) => {
     try {
-      await updateBidResponseMutation({ id, payload }).unwrap();
+      await updateBidResponseMutation({ id, ...payload }).unwrap();
     } catch (err) {
       failureWithTimeout(err);
     }

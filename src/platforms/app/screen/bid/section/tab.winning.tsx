@@ -4,14 +4,17 @@ import { useEffect, useState } from "react";
 import EmptySection from "@/platforms/app/components/empty";
 import LoadingDock from "@/platforms/app/components/loading";
 import { IconBoxReceipt } from "@/platforms/app/components/vector";
+import type { RootState } from "@/services/store";
 
 import { IconSearch } from "@/assets/icons";
 import { Button, Input } from "@/components";
 
 import { useOrderBid } from "@/services/order/bid/hooks";
+import { useSelector } from "react-redux";
 import CardRequest from "./card";
 
 const TabBidContent = () => {
+  const fallback = useSelector((state: RootState) => state.utils?.fallback);
   const { getWinning, getWinningResult } = useOrderBid();
   const [data, setData] = useState<OrderRequest[]>([]);
   const [search, setSearch] = useState<string>("");
@@ -38,6 +41,12 @@ const TabBidContent = () => {
       setData(getWinningResult?.data?.data);
     }
   }, [getWinningResult]);
+
+  useEffect(() => {
+    if (fallback !== "") {
+      getWinning();
+    }
+  }, [fallback]);
 
   if (getWinningResult.isFetching || getWinningResult.isLoading) {
     return <LoadingDock />;

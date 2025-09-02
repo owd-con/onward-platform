@@ -1,3 +1,4 @@
+import type { RootState } from "@/services/store";
 import type { OrderRequest } from "@/services/types";
 import { useEffect, useState } from "react";
 
@@ -9,9 +10,11 @@ import { IconSearch } from "@/assets/icons";
 import { Button, Input } from "@/components";
 
 import { useOrderBid } from "@/services/order/bid/hooks";
+import { useSelector } from "react-redux";
 import CardRequest from "./card";
 
 const TabBidContent = () => {
+  const fallback = useSelector((state: RootState) => state.utils?.fallback);
   const { getSubmitted, getSubmittedResult } = useOrderBid();
   const [data, setData] = useState<OrderRequest[]>([]);
   const [search, setSearch] = useState<string>("");
@@ -38,6 +41,12 @@ const TabBidContent = () => {
       setData(getSubmittedResult?.data?.data);
     }
   }, [getSubmittedResult]);
+
+  useEffect(() => {
+    if (fallback !== "") {
+      getSubmitted();
+    }
+  }, [fallback]);
 
   if (getSubmittedResult.isFetching || getSubmittedResult.isLoading) {
     return <LoadingDock />;

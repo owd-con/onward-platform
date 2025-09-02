@@ -26,6 +26,7 @@ import { tableReducer } from "./table/slice";
 import { userProfileApi } from "./user/profile/api";
 import { userProfileReducer } from "./user/profile/slice";
 import { usergroupApi } from "./usergroup/api";
+import { utilsReducer } from "./utils/slice";
 
 // gabungkan semua API slice reducers
 const apiReducers = {
@@ -55,6 +56,7 @@ const sliceReducers = {
   subscribe: subscribeReducer,
   userProfile: userProfileReducer,
   chat: chatReducer,
+  utils: utilsReducer,
 };
 
 const appReducer = combineReducers({
