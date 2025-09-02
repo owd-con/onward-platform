@@ -74,10 +74,6 @@ const BidScreen = () => {
 
   useEffect(() => {
     showBidCount();
-
-    if (fallback != "" && fallback !== tab) {
-      setTab(fallback);
-    }
   }, [fallback]);
 
   return (
