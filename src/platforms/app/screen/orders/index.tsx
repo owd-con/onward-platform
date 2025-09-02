@@ -1,4 +1,132 @@
+import { useEffect, useState } from "react";
+
+import { Button, Input, Tabs, type TabsItem } from "@/components";
+import { IconSearch } from "@/assets/icons";
+import { useOrder } from "@/services/order/hooks";
+import type { OrderRequest } from "@/services/types";
+
+import { Page } from "../../components/layout";
+import MapContainer from "../../components/maps/maps";
+
+import TabOrderContent from "./section/tab.content";
+
 const OrderScreen = () => {
-  return <div>OrderScreen Page</div>;
+  const { getOrder, getOrderResult } = useOrder();
+
+  const [search, setSearch] = useState<string>("");
+  const [tab, setTab] = useState("active");
+  const [data, setData] = useState<OrderRequest[]>([]);
+  const [selectedData, setSelectedData] = useState<OrderRequest>({});
+
+  const mapFocus = (order: OrderRequest) => {
+    setSelectedData(order);
+  };
+
+  useEffect(() => {
+    if (getOrderResult.isLoading) return;
+
+    // kalau search kosong → langsung fetch (ga usah debounce)
+    if (search === "") {
+      getOrder({ status: tab });
+      return;
+    }
+
+    // kalau ada search → pakai debounce
+    const handler = setTimeout(() => {
+      getOrder({ search, status: tab });
+    }, 500);
+
+    return () => clearTimeout(handler);
+  }, [search, tab]);
+
+  useEffect(() => {
+    if (getOrderResult.isSuccess) {
+      setData(getOrderResult?.data?.data);
+      setSelectedData({});
+    }
+  }, [getOrderResult]);
+
+  const items: TabsItem[] = [
+    {
+      label: "Active Order",
+      value: "active",
+      content: (
+        <TabOrderContent
+          data={data}
+          result={getOrderResult}
+          onClick={(item) => mapFocus(item)}
+        />
+      ),
+    },
+    {
+      label: "Closed Order",
+      value: "closed",
+      content: (
+        <TabOrderContent
+          data={data}
+          result={getOrderResult}
+          onClick={(item) => mapFocus(item)}
+        />
+      ),
+    },
+  ];
+
+  return (
+    <Page className="h-full flex flex-col min-h-0">
+      <Page.Header
+        title="Orders"
+        subtitle="Monitor and manage all your ongoing order"
+      />
+      <Page.Body className="flex flex-col lg:flex-row flex-1 space-y-6 lg:space-y-0 min-h-0 lg:gap-5">
+        <div className="flex flex-col w-full lg:w-1/3 lg:border border-base-300 shadow-xs bg-base-100 rounded-xl overflow-hidden">
+          <Tabs
+            value={tab}
+            onChange={setTab}
+            items={items}
+            tabClass="flex-1"
+            tabWrapperClass="mx-4 mt-4"
+            variant="boxed"
+            activeClass="font-semibold"
+            contentClass="flex-1 flex flex-col min-h-0 !border-0"
+          >
+            <div className="px-4 py-3 border-b border-base-300">
+              <Input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Cari"
+                className="!rounded-xl"
+                prefix={<IconSearch className="h-5 w-5" />}
+                suffix={
+                  search && (
+                    <Button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSearch("");
+                      }}
+                      variant="error"
+                      shape="circle"
+                      size="xs"
+                      styleType="soft"
+                      className="text-error hover:text-base-100 !p-0"
+                    >
+                      &times;
+                    </Button>
+                  )
+                }
+              />
+            </div>
+          </Tabs>
+        </div>
+        <div className="p-4 border border-base-300 flex-1 hidden lg:block bg-base-100 rounded-xl">
+          <MapContainer
+            data={data}
+            result={getOrderResult}
+            selectedData={selectedData}
+            render="order"
+          />
+        </div>
+      </Page.Body>
+    </Page>
+  );
 };
 export default OrderScreen;

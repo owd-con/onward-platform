@@ -4,7 +4,7 @@ import type { Route } from "@/services/types";
 import { postedAgo } from "@/utils/common";
 import clsx from "clsx";
 import type { FC } from "react";
-import { fieldType } from "../../request/section/helper";
+import { fieldType } from "../../screen/request/section/helper";
 import type { CardOrderRequestProps } from "./helper";
 
 const CardOrderRequest: FC<CardOrderRequestProps> = ({ data }) => {
@@ -15,20 +15,20 @@ const CardOrderRequest: FC<CardOrderRequestProps> = ({ data }) => {
     : data?.document_status;
 
   return (
-    <div className='border shadow-xs rounded-xl border-base-300 bg-base-100 overflow-hidden'>
-      <div className='p-4 flex flex-col gap-4'>
-        <div className='flex place-items-center place-content-between'>
-          <div className='text-xs font-semibold leading-4 text-base-content/70'>
+    <div className="border shadow-xs rounded-xl border-base-300 bg-base-100 overflow-hidden">
+      <div className="p-4 flex flex-col gap-4">
+        <div className="flex place-items-center place-content-between">
+          <div className="text-xs font-semibold leading-4 text-base-content/70">
             {postedAgo(data?.created_at as string)}
           </div>
           <div>{statusBadge(statusLabel as string)}</div>
         </div>
 
-        <div className='grid grid-cols-8 items-center '>
-          <div className='row-span-2 hidden lg:block '>
+        <div className="grid grid-cols-8 items-center ">
+          <div className="row-span-2 hidden lg:block ">
             {modaIcon(data?.service?.mode as string, "lg")}
           </div>
-          <div className='col-span-8 lg:col-span-7 grid lg:grid-cols-3 grid-cols-2'>
+          <div className="col-span-8 lg:col-span-7 grid lg:grid-cols-3 grid-cols-2">
             {fieldType(data).map((field, ix) => (
               <div
                 className={clsx(
@@ -37,10 +37,10 @@ const CardOrderRequest: FC<CardOrderRequestProps> = ({ data }) => {
                 )}
                 key={ix}
               >
-                <div className='text-xs font-semibold leading-4 text-base-content/50'>
+                <div className="text-xs font-semibold leading-4 text-base-content/50">
                   {field.title}
                 </div>
-                <div className='text-xs font-bold leading-4 text-base-content'>
+                <div className="text-xs font-bold leading-4 text-base-content">
                   {field?.field}
                 </div>
               </div>
@@ -48,7 +48,7 @@ const CardOrderRequest: FC<CardOrderRequestProps> = ({ data }) => {
           </div>
         </div>
 
-        <div className='mt-8'>
+        <div className="mt-8">
           <RouteLine
             routes={
               [

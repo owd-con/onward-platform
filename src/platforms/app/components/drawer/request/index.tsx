@@ -102,7 +102,7 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
             ) : (
               <div className="flex-1 flex flex-col pt-6 space-y-6 min-h-0">
                 <RequestDetailHeader data={data} user={User} />
-                {User?.usergroup?.name !== "superuser" && (
+                {User?.usergroup?.name !== "shipper" && (
                   <Tabs
                     size="sm"
                     value={view}

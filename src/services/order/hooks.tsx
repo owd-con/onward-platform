@@ -1,4 +1,4 @@
-import { useLazyGetOrderDashboardQuery } from "./api";
+import { useLazyGetOrderDashboardQuery, useLazyGetOrderQuery } from "./api";
 
 export const useOrder = () => {
   const [triggerGetOrderDashboard, getOrderDashboardResult] =
@@ -12,5 +12,20 @@ export const useOrder = () => {
     }
   };
 
-  return { getOrderDashboard, getOrderDashboardResult };
+  const [triggerGetOrder, getOrderResult] = useLazyGetOrderQuery();
+
+  const getOrder = async (params?: object) => {
+    try {
+      await triggerGetOrder(params).unwrap();
+    } catch (err) {
+      if (import.meta.env.DEV) console.error("error:", err);
+    }
+  };
+
+  return {
+    getOrderDashboard,
+    getOrderDashboardResult,
+    getOrder,
+    getOrderResult,
+  };
 };

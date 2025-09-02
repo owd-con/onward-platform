@@ -6,20 +6,9 @@ export interface TabContentProps {
     isLoading: boolean;
     isFetching: boolean;
     isSuccess: boolean;
+    isError: boolean;
   };
-  onMouseEnter: (item: OrderRequest) => void;
+  onMouseEnter?: (item: OrderRequest) => void;
+  onClick?: (item: OrderRequest) => void;
 }
 
-export type MapContentProps = {
-  data: OrderRequest[];
-  result: {
-    isLoading: boolean;
-    isFetching: boolean;
-    isSuccess: boolean;
-  };
-  selectedData: OrderRequest | null;
-};
-
-export type CardOrderRequestProps = {
-  data: OrderRequest;
-};

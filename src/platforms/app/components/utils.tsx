@@ -87,6 +87,7 @@ const statusVariantMap: Record<string, BadgeVariant> = {
   process: "info",
   cancelled: "error",
   rejected: "error",
+  disputed: "error",
   completed: "success",
   "waiting carrier approval": "warning",
   "waiting for approval": "warning",
