@@ -23,6 +23,7 @@ import { subscribeApi } from "./subscribe/api";
 import { subscribeReducer } from "./subscribe/slice";
 import { tableApi } from "./table/api";
 import { tableReducer } from "./table/slice";
+import { uploaderApi } from "./uploader/api";
 import { userProfileApi } from "./user/profile/api";
 import { userProfileReducer } from "./user/profile/slice";
 import { usergroupApi } from "./usergroup/api";
@@ -47,6 +48,7 @@ const apiReducers = {
   [paymentApi.reducerPath]: paymentApi.reducer,
   [orderBidApi.reducerPath]: orderBidApi.reducer,
   [companyApi.reducerPath]: companyApi.reducer,
+  [uploaderApi.reducerPath]: uploaderApi.reducer,
 };
 
 const sliceReducers = {
