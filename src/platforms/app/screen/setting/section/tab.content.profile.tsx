@@ -1,4 +1,4 @@
-import { Avatar, Button, FileInput, Input } from "@/components";
+import { Avatar, Button, FileInput, Input, useEnigmaUI } from "@/components";
 import type { RootState } from "@/services/store";
 import { useUserProfile } from "@/services/user/profile/hooks";
 import { useEffect, useState } from "react";
@@ -8,6 +8,7 @@ import { useSelector } from "react-redux";
 const TabContentProfile = () => {
   const User = useSelector((state: RootState) => state.userProfile.user);
   const Form = useSelector((state: RootState) => state.form);
+  const { showToast } = useEnigmaUI();
 
   const [avatar, setAvatar] = useState<string | null>(null);
   const [fName, setFName] = useState<string>("");
@@ -15,7 +16,13 @@ const TabContentProfile = () => {
   const [email, setEmail] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
 
-  const { updateMe, updateMeResult, getMe } = useUserProfile();
+  const {
+    updateMe,
+    updateMeResult,
+    getMe,
+    patchMeVerification,
+    patchMeVerificationResult,
+  } = useUserProfile();
 
   const handleUpdate = () => {
     const payload = {
@@ -28,6 +35,14 @@ const TabContentProfile = () => {
     updateMe(payload);
   };
 
+  const handleReqVerif = () => {
+    const payload = {
+      url: "https://onward.id/user/verification?token=%token%",
+    };
+
+    patchMeVerification(payload);
+  };
+
   useEffect(() => {
     setFName(User?.first_name ?? "");
     setLName(User?.last_name ?? "");
@@ -38,8 +53,25 @@ const TabContentProfile = () => {
   useEffect(() => {
     if (updateMeResult.isSuccess) {
       getMe();
+      showToast({
+        message: "Data saved successfully",
+        type: "success",
+        position: "top-end",
+        duration: 5000,
+      });
     }
   }, [updateMeResult]);
+
+  useEffect(() => {
+    if (patchMeVerificationResult.isSuccess) {
+      showToast({
+        message: patchMeVerificationResult?.data?.message,
+        type: "success",
+        position: "top-end",
+        duration: 5000,
+      });
+    }
+  }, [patchMeVerificationResult]);
 
   return (
     <div className="flex-1 flex flex-col min-h-0">
@@ -115,6 +147,8 @@ const TabContentProfile = () => {
                   variant="primary"
                   styleType="link"
                   className="text-primary"
+                  onClick={handleReqVerif}
+                  isLoading={patchMeVerificationResult.isLoading}
                 >
                   Verify your email
                 </Button>

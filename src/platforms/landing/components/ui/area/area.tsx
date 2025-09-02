@@ -3,9 +3,9 @@ import { useLocation } from "@/services/location/hooks";
 import React, { useEffect, useMemo, useState } from "react";
 import type { Area } from "@/services/types";
 import type { AreaOptionsProps } from "./types";
-
 import { getAreaContextLabel, getAreaIcon, getLatLon } from "./helper";
 import MiniMap from "./minimap";
+import clsx from "clsx";
 
 const AreaOptions: React.FC<AreaOptionsProps> = ({
   value,
@@ -16,6 +16,7 @@ const AreaOptions: React.FC<AreaOptionsProps> = ({
   type,
   error,
   required,
+  multi = false,
 }) => {
   const { getLocationAreaFind, getLocationAreaFindResult } = useLocation();
 
@@ -36,11 +37,11 @@ const AreaOptions: React.FC<AreaOptionsProps> = ({
 
   useEffect(() => {
     if (getLocationAreaFindResult.isSuccess) {
-      setData(getLocationAreaFindResult.data?.data);
+      setData(getLocationAreaFindResult.data?.data ?? []);
     }
   }, [getLocationAreaFindResult]);
 
-  // Points for the mini map
+  // Points untuk minimap
   const points = useMemo(
     () =>
       (data ?? [])
@@ -53,7 +54,10 @@ const AreaOptions: React.FC<AreaOptionsProps> = ({
             lat: pos.lat,
             lon: pos.lon,
             color: "var(--color-primary)",
-            active: (value && (value.id ?? -1) === id) || hoveredId === id,
+            active:
+              (multi
+                ? (value as Area[] | undefined)?.some((v) => v.id === id)
+                : (value as Area | null)?.id === id) || hoveredId === id,
           };
         })
         .filter(Boolean) as {
@@ -63,23 +67,28 @@ const AreaOptions: React.FC<AreaOptionsProps> = ({
         color?: string;
         active?: boolean;
       }[],
-    [data, hoveredId, value]
+    [data, hoveredId, value, multi]
   );
 
   const loading =
     getLocationAreaFindResult.isLoading || getLocationAreaFindResult.isFetching;
 
-  let inputSuffix: React.ReactNode = null; // keep original suffix if you want
+  // Input suffix (clear button / loading)
+  let inputSuffix: React.ReactNode = null;
   if (loading) {
     inputSuffix = (
       <Loading variant="spinner" size="xs" center className="text-base-300" />
     );
-  } else if ((value || query) && !loading) {
+  } else if ((value || query) && !loading && !multi) {
     inputSuffix = (
       <Button
         onClick={(e) => {
           e.stopPropagation();
-          onChange(null);
+          if (multi) {
+            (onChange as (v: Area[]) => void)([]);
+          } else {
+            (onChange as (v: Area | null) => void)(null);
+          }
           setQuery("");
         }}
         variant="error"
@@ -93,80 +102,131 @@ const AreaOptions: React.FC<AreaOptionsProps> = ({
     );
   }
 
+  // Input value
+  const inputValue = multi ? query : (value as Area | null)?.name || query;
+
   return (
-    <Dropdown
-      trigger={
-        <Input
-          required={required}
-          label={label}
-          placeholder={placeholder}
-          className="flex-1"
-          value={value?.name || query}
-          prefix={prefix}
-          suffix={inputSuffix}
-          error={error}
-          onChange={(e) => {
-            onChange(null);
-            setQuery(e.target.value);
-            setOpen(true);
-          }}
-        />
-      }
-      open={open}
-      className="!cursor-pointer w-full"
-      contentClassName="px-0 !z-50"
-    >
-      {!loading && data.length === 0 && query !== "" && (
-        <div className="px-3 py-4 text-sm text-base-content/50 text-center">
-          No locations found. Try another search.
-        </div>
-      )}
-      {data.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-[1fr_300px]">
-          <div className="w-100">
-            {data?.map((d: Area, i: number) => {
-              const key = d.id ?? i;
-              return (
-                <div
-                  key={key}
-                  className="px-3 py-3 border-b border-base-200 hover:bg-base-200 cursor-pointer"
-                  onMouseEnter={() => setHoveredId(key)}
-                  onMouseLeave={() =>
-                    setHoveredId((prev) => (prev === key ? null : prev))
-                  }
-                  onClick={() => {
-                    onChange(d);
-                    setHoveredId(key);
-                    setQuery("");
-                    setOpen(false);
-                  }}
-                >
-                  <div className="flex items-center gap-2">
-                    <div className="flex-shrink-0">{getAreaIcon(d)}</div>
-                    <div className="flex flex-col">
-                      <div className="text-xs font-semibold tracking-wide">
-                        {d?.name}
-                      </div>
-                      <div className="text-base-content/30 text-xs/2 leading-[14px]">
-                        {getAreaContextLabel(d)}
+    <div className="flex flex-col gap-2">
+      <Dropdown
+        trigger={
+          <Input
+            required={required}
+            label={label}
+            placeholder={placeholder}
+            className="flex-1"
+            value={inputValue}
+            prefix={prefix}
+            suffix={inputSuffix}
+            error={error}
+            onChange={(e) => {
+              if (!multi) {
+                (onChange as (v: Area | null) => void)(null);
+              }
+              setQuery(e.target.value);
+              setOpen(true);
+            }}
+          />
+        }
+        open={open}
+        className="!cursor-pointer w-full"
+        contentClassName="px-0 !z-50"
+      >
+        {!loading && data.length === 0 && query !== "" && (
+          <div className="px-3 py-4 text-sm text-base-content/50 text-center">
+            No locations found. Try another search.
+          </div>
+        )}
+        {data.length > 0 && (
+          <div className="grid grid-cols-2 sm:grid-cols-[1fr_300px]">
+            <div className="w-100">
+              {data.map((d: Area, i: number) => {
+                const key = d.id ?? i;
+                const isSelected = multi
+                  ? (value as Area[] | undefined)?.some((v) => v.id === key)
+                  : (value as Area | null)?.id === key;
+
+                return (
+                  <div
+                    key={key}
+                    className={clsx(
+                      "px-3 py-3 border-b border-base-200 hover:bg-base-200 cursor-pointer",
+                      isSelected && "bg-primary/5 text-primary"
+                    )}
+                    onMouseEnter={() => setHoveredId(key)}
+                    onMouseLeave={() =>
+                      setHoveredId((prev) => (prev === key ? null : prev))
+                    }
+                    onClick={() => {
+                      if (multi) {
+                        const current = Array.isArray(value) ? value : [];
+                        const exists = current.some((v) => v.id === d.id);
+                        const next = exists
+                          ? current.filter((v) => v.id !== d.id)
+                          : [...current, d];
+
+                        (onChange as (v: Area[]) => void)(next);
+                        setHoveredId(key);
+                        setQuery("");
+                      } else {
+                        (onChange as (v: Area | null) => void)(d);
+                        setHoveredId(key);
+                        setQuery("");
+                        setOpen(false);
+                      }
+                    }}
+                  >
+                    <div className="flex items-center gap-2">
+                      <div className="flex-shrink-0">{getAreaIcon(d)}</div>
+                      <div className="flex flex-col">
+                        <div className="text-xs font-semibold tracking-wide">
+                          {d?.name}
+                        </div>
+                        <div className="text-base-content/30 text-xs/2 leading-[14px]">
+                          {getAreaContextLabel(d)}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
+            <div className="hidden sm:flex items-center justify-center p-2 border-l border-base-200 bg-base-100">
+              <MiniMap
+                points={points}
+                hoveredId={hoveredId}
+                width={280}
+                height={280}
+              />
+            </div>
           </div>
-          <div className="hidden sm:flex items-center justify-center p-2 border-l border-base-200 bg-base-100">
-            <MiniMap
-              points={points}
-              hoveredId={hoveredId}
-              width={280}
-              height={280}
-            />
-          </div>
+        )}
+      </Dropdown>
+
+      {/* Chip list kalau multi */}
+      {multi && Array.isArray(value) && value.length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          {value.map((v) => (
+            <div
+              key={v.id}
+              className="flex items-center gap-1 px-2 py-1 bg-base-200 rounded-full text-sm"
+            >
+              {v.name}
+              <button
+                className="ml-1 text-error"
+                onClick={() => {
+                  const next = (value as Area[]).filter(
+                    (item) => item.id !== v.id
+                  );
+                  (onChange as (v: Area[]) => void)(next);
+                }}
+              >
+                &times;
+              </button>
+            </div>
+          ))}
         </div>
       )}
-    </Dropdown>
+    </div>
   );
 };
 

@@ -42,3 +42,15 @@ export function postedAgo(date: string | Date): string {
 
   return `Posted ${dayjs(date).fromNow()}`;
 }
+
+type ItemWithId = { id?: string } | string | undefined;
+
+export function extractIds(items: ItemWithId[]): string[] {
+  return items
+    .map((item) => {
+      if (!item) return undefined;
+      if (typeof item === "string") return item;
+      return item.id;
+    })
+    .filter((id): id is string => Boolean(id));
+}
