@@ -1,5 +1,6 @@
 import { authApi } from "./auth/api";
 import { chatApi } from "./chat/api";
+import { companyApi } from "./company/api";
 import { locationApi } from "./location/api";
 import { orderApi } from "./order/api";
 import { orderBidApi } from "./order/bid/api";
@@ -24,7 +25,7 @@ import { tableApi } from "./table/api";
 const persistConfig = {
   key: "root",
   storage,
-  blacklist: ["_persist", "tableApi"],
+  blacklist: ["_persist"],
   debug: true,
 };
 
@@ -47,6 +48,7 @@ const apiMiddleware: Middleware[] = [
   paymentApi.middleware,
   chatApi.middleware,
   orderBidApi.middleware,
+  companyApi.middleware,
 ];
 
 const store = configureStore({

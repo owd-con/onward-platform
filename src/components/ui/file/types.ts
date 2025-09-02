@@ -12,13 +12,19 @@ export type FileInputVariant =
   | "error";
 
 export interface FileInputProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
+  extends Omit<
+    InputHTMLAttributes<HTMLInputElement>,
+    "size" | "type" | "prefix"
+  > {
   label?: ReactNode;
+  error?: string;
+  hint?: string;
   size?: FileInputSize;
   variant?: FileInputVariant;
   bordered?: boolean;
   ghost?: boolean;
   disabled?: boolean;
   className?: string;
-  labelClassName?: string;
+  prefix?: ReactNode;
+  suffix?: ReactNode;
 }

@@ -18,7 +18,7 @@ const TabOrderContent: FC<TabContentProps> = ({ data, result, onClick }) => {
     return (
       <EmptySection
         icon={<IconBoxReceipt className="text-primary" />}
-        title="You don’t have any active request"
+        title="You don’t have any active order"
       />
     );
   }

@@ -1,6 +1,14 @@
 import { combineReducers } from "@reduxjs/toolkit";
+import type { Reducer, UnknownAction } from "redux";
+
+import storage from "redux-persist/lib/storage";
+
 import { authApi } from "./auth/api";
-import { authReducer } from "./auth/slice";
+import { authReducer, signout } from "./auth/slice";
+import { chatApi } from "./chat/api";
+import { chatReducer } from "./chat/slice";
+import { companyApi } from "./company/api";
+import { formReducer } from "./form/slice";
 import { locationApi } from "./location/api";
 import { orderApi } from "./order/api";
 import { orderBidApi } from "./order/bid/api";
@@ -13,16 +21,11 @@ import { servicesApi } from "./services/api";
 import { servicesCategoryApi } from "./services/category/api";
 import { subscribeApi } from "./subscribe/api";
 import { subscribeReducer } from "./subscribe/slice";
+import { tableApi } from "./table/api";
+import { tableReducer } from "./table/slice";
 import { userProfileApi } from "./user/profile/api";
 import { userProfileReducer } from "./user/profile/slice";
 import { usergroupApi } from "./usergroup/api";
-
-import { tableApi } from "./table/api";
-
-import { chatApi } from "./chat/api";
-import { chatReducer } from "./chat/slice";
-import { formReducer } from "./form/slice";
-import { tableReducer } from "./table/slice";
 
 // gabungkan semua API slice reducers
 const apiReducers = {
@@ -42,6 +45,7 @@ const apiReducers = {
   [orderOfferApi.reducerPath]: orderOfferApi.reducer,
   [paymentApi.reducerPath]: paymentApi.reducer,
   [orderBidApi.reducerPath]: orderBidApi.reducer,
+  [companyApi.reducerPath]: companyApi.reducer,
 };
 
 const sliceReducers = {
@@ -53,10 +57,19 @@ const sliceReducers = {
   chat: chatReducer,
 };
 
-// gabungkan semua reducer
-const rootReducer = combineReducers({
+const appReducer = combineReducers({
   ...apiReducers,
   ...sliceReducers,
 });
+
+export type AppState = ReturnType<typeof appReducer>;
+
+const rootReducer: Reducer<AppState, UnknownAction> = (state, action) => {
+  if (action.type === signout.type) {
+    storage.removeItem("persist:root");
+    state = undefined;
+  }
+  return appReducer(state, action);
+};
 
 export default rootReducer;

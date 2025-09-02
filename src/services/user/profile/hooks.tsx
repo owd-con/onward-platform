@@ -1,6 +1,11 @@
-import { useDispatch } from "react-redux";
+import {
+  useDispatch } from "react-redux";
 import { useFormActions } from "@/services/form/hooks";
-import { useLazyGetMeQuery, usePatchMeVerificationMutation } from "./api";
+import { useLazyGetMeQuery,
+  usePatchMeVerificationMutation,
+  useUpdateMeMutation,
+  useUpdateMePasswordMutation,
+} from "./api";
 import { setUser } from "./slice";
 
 export const useUserProfile = () => {
@@ -30,5 +35,25 @@ export const useUserProfile = () => {
       failureWithTimeout(err);
     }
   };
-  return { getMe, getMeResult, patchMeVerification, patchMeVerificationResult };
+  
+  const [updateMeMutation, updateMeResult] = useUpdateMeMutation();
+
+  const updateMe = async (payload: object) => {
+    try {
+      await updateMeMutation(payload).unwrap();
+    } catch(err) {
+      failureWithTimeout(err);
+    }
+  };
+
+  const [updateMePasswordMutation, updateMePasswordResult] = useUpdateMePasswordMutation();
+
+  const updateMePassword = async (payload: object) => {
+    try {
+      await updateMePasswordMutation(payload).unwrap();
+    } catch(err) {
+      failureWithTimeout(err);
+    }
+  };
+return { getMe, getMeResult, patchMeVerification, patchMeVerificationResult, updateMe, updateMeResult, updateMePassword, updateMePasswordResult };
 };

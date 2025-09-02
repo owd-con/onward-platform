@@ -50,7 +50,7 @@ export const Input: React.FC<InputProps> = ({
         accent: "input-accent",
         info: "input-info",
         success: "input-success",
-        warning: "input-warning",
+        warning: "input-warning !border-warning",
         error: "input-error",
       }[variant];
 
@@ -190,9 +190,9 @@ export const Input: React.FC<InputProps> = ({
         {type === "password" ? (
           <div className="absolute right-3 cursor-pointer">
             {secured === "password" ? (
-              <FaRegEyeSlash onClick={() => setSecured("text")} />
+              <FaRegEye onClick={() => setSecured("text")} />
             ) : (
-              <FaRegEye onClick={() => setSecured("password")} />
+              <FaRegEyeSlash onClick={() => setSecured("password")} />
             )}
           </div>
         ) : (
