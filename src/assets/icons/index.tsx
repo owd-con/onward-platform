@@ -23,6 +23,7 @@ export { IconHandshake } from "./handshake";
 export { default as IconHandshakeSolid } from "./handshake.svg?react";
 export { default as IconHub } from "./hub.svg?react";
 export { default as IconImage } from "./image.svg?react";
+export { default as IconInvoiceCheck } from "./invoice-check.svg?react";
 export { default as IconLayer } from "./layer.svg?react";
 export { default as IconLightBulb } from "./light-bulb.svg?react";
 export { default as IconLocation } from "./location.svg?react";

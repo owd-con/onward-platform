@@ -19,8 +19,15 @@ export const orderApi = createApi({
         params,
       }),
     }),
-  }),
+     getOrderBidCount: builder.query({
+      query: (params) => ({
+        url: `/order/bid/count`,
+        method: 'GET',
+        params
+      })
+    }),
+}),
 });
 
 // export hooks RTK Query
-export const { useLazyGetOrderDashboardQuery, useLazyGetOrderQuery } = orderApi;
+export const { useLazyGetOrderDashboardQuery, useLazyGetOrderQuery, useLazyGetOrderBidCountQuery } = orderApi;

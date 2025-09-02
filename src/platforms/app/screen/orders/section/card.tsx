@@ -85,7 +85,7 @@ const CardOrder = ({
 
       <div className="flex place-content-between place-items-center">
         <Button size="xs" variant="primary" styleType="outline">
-          <HiChatBubbleLeftRight /> Chat with Shipper
+          <HiChatBubbleLeftRight /> Chat with Carrier
         </Button>
 
         <Button

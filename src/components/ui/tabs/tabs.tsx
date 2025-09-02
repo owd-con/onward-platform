@@ -32,7 +32,7 @@ export const Tabs = ({
     lg: "tabs-lg",
   }[size];
 
-  const current = items.find((i) => i.value === value);
+  const current = items.find((i) => i.value === value && i.visible !== false);
 
   return (
     <div
@@ -45,6 +45,8 @@ export const Tabs = ({
         className={clsx(baseClass, variantClass, sizeClass, tabWrapperClass)}
       >
         {items.map((item, index) => {
+          if (item?.visible === false) return null;
+
           const isActive = value === item.value;
 
           const indicatorPositionClass = {

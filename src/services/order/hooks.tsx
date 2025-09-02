@@ -1,4 +1,8 @@
-import { useLazyGetOrderDashboardQuery, useLazyGetOrderQuery } from "./api";
+import {
+  useLazyGetOrderDashboardQuery,
+  useLazyGetOrderQuery,
+  useLazyGetOrderBidCountQuery,
+} from "./api";
 
 export const useOrder = () => {
   const [triggerGetOrderDashboard, getOrderDashboardResult] =
@@ -22,10 +26,15 @@ export const useOrder = () => {
     }
   };
 
-  return {
-    getOrderDashboard,
-    getOrderDashboardResult,
-    getOrder,
-    getOrderResult,
-  };
+  
+    const [triggerGetOrderBidCount, getOrderBidCountResult] = useLazyGetOrderBidCountQuery();
+
+    const getOrderBidCount = async (params?: object) => {
+      try {
+        await triggerGetOrderBidCount(params).unwrap();
+      } catch(err) {
+        if (import.meta.env.DEV) console.error("error:", err);
+      }
+    };
+  return { getOrderDashboard, getOrderDashboardResult, getOrder, getOrderResult, getOrderBidCount, getOrderBidCountResult };
 };

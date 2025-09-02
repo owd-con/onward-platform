@@ -184,12 +184,15 @@ export interface ServiceType {
 export interface OrderDashboard {
   summary?: {
     active_request?: number;
+    submitted_bids?: number;
     active_orders?: number;
     completed_bid?: number;
     unpaid_invoice?: number;
+    complete_order?: number;
   };
   active_order?: OrderRequest[];
   active_request?: OrderRequest[];
+  submitted_bids?: OrderRequest[];
 }
 
 // ---------- Company & User ----------

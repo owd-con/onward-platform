@@ -1,21 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { MdVerified } from "react-icons/md";
+import { HiDocumentText } from "react-icons/hi2";
 
 import { Alert, Badge, Button, Tabs, type TabsItem } from "@/components";
 
 import type { RootState } from "@/services/store";
+import { useOrder } from "@/services/order/hooks";
 import { IconHub } from "@/assets/icons";
 
 import { Page } from "../../components/layout";
 import CountCard from "../../components/countCard";
-import { HiDocumentText } from "react-icons/hi2";
 import TabBidContent from "./section/tab.bid";
 import TabOfferContent from "./section/tab.offer";
 
 const BidScreen = () => {
   const User = useSelector((state: RootState) => state.userProfile.user);
-
+  const { getOrderBidCount, getOrderBidCountResult } = useOrder();
   const [tab, setTab] = useState("active");
 
   const items: TabsItem[] = [
@@ -40,14 +41,18 @@ const BidScreen = () => {
     {
       icon: <HiDocumentText size={30} className="text-base-content/80" />,
       title: "Submitted Bids",
-      count: 0,
+      count: getOrderBidCountResult?.data?.data?.submitted_bids ?? 0,
     },
     {
       icon: <IconHub className="h-[30px] w-[30px]" />,
       title: "Winning Bids",
-      count: 0,
+      count: getOrderBidCountResult?.data?.data?.completed_bid ?? 0,
     },
   ];
+
+  useEffect(() => {
+    getOrderBidCount();
+  }, []);
 
   return (
     <Page className="h-full flex flex-col min-h-0">

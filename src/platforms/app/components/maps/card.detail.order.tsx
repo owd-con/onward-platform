@@ -5,14 +5,9 @@ import type { CardOrderRequestProps } from "./helper";
 import { Badge, Button } from "@/components";
 import { HiChatBubbleLeftRight } from "react-icons/hi2";
 import { FaBiohazard, FaExpand, FaRegSnowflake, FaTint } from "react-icons/fa";
+import { IconTracker } from "@/assets/icons";
 
 const CardOrderDetail: FC<CardOrderRequestProps> = ({ data }) => {
-  const statusLabel = data?.status
-    ? data?.status === "offered" && data?.is_shipper_accepted
-      ? "waiting carrier approval"
-      : data?.status
-    : data?.document_status;
-
   return (
     <div className="space-y-2 bg-base-100 border-b border-base-300 flex-1 flex flex-col w-full rounded-xl overflow-hidden">
       <div className="flex p-4 ">
@@ -89,7 +84,7 @@ const CardOrderDetail: FC<CardOrderRequestProps> = ({ data }) => {
             </div>
             <div className="flex-1">
               <div className="font-semibold text-xs leading-5 text-base-content/70">
-                Total weight
+                Total Weight
               </div>
               <div className="font-semibold text-xs leading-5 text-base-content">
                 {data?.weight || "-"} kg
@@ -218,10 +213,21 @@ const CardOrderDetail: FC<CardOrderRequestProps> = ({ data }) => {
         </div>
       </div>
 
-      <div className="flex place-content-between place-items-center bg-base-200 p-4 border-t border-base-300">
-        <Button size="xs" variant="primary" styleType="outline">
-          <HiChatBubbleLeftRight /> Chat with Shipper
-        </Button>
+      <div className="flex place-content-between place-items-center bg-base-200 px-4 py-2 border-t border-base-300">
+        <div className="flex-1">
+          <div className="font-semibold text-xs leading-5 text-base-content/70">
+            Status
+          </div>
+          <div>{statusBadge(data.document_status as string)}</div>
+        </div>
+        <div className="flex place-items-center gap-4">
+          <Button size="sm" variant="primary" styleType="outline">
+            <IconTracker /> Tracking
+          </Button>
+          <Button size="sm" variant="primary">
+            <HiChatBubbleLeftRight /> Message Carrier
+          </Button>
+        </div>
       </div>
     </div>
   );

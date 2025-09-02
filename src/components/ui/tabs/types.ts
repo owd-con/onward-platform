@@ -12,6 +12,7 @@ export interface TabsItem {
   content?: ReactNode | string;
   indicator?: ReactNode | string;
   indicatorPosition?: IndicatorPosition;
+  visible?: boolean;
 }
 
 export interface TabsProps {

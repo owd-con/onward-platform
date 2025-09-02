@@ -2,7 +2,12 @@ import { useEffect, useState } from "react";
 import { HiDocumentText } from "react-icons/hi2";
 import { useSelector } from "react-redux";
 
-import { IconHub, IconReceiptDone, IconReceiptUnpaid } from "@/assets/icons";
+import {
+  IconHub,
+  IconInvoiceCheck,
+  IconReceiptDone,
+  IconReceiptUnpaid,
+} from "@/assets/icons";
 import { Tabs, type TabsItem } from "@/components";
 
 import { useOrder } from "@/services/order/hooks";
@@ -20,7 +25,9 @@ const DashboardScreen = () => {
   const UserState = useSelector((state: RootState) => state.auth.session);
   const { getOrderDashboard, getOrderDashboardResult } = useOrder();
 
-  const [tab, setTab] = useState("request");
+  const [tab, setTab] = useState(
+    UserState?.user.usergroup_name === "carrier" ? "bids" : "request"
+  );
   const [data, setData] = useState<OrderDashboard>({});
   const [selectedData, setSelectedData] = useState<OrderRequest>({});
 
@@ -33,6 +40,13 @@ const DashboardScreen = () => {
       icon: <HiDocumentText size={30} className="text-base-content/80" />,
       title: "Active Request",
       count: data?.summary?.active_request ?? 0,
+      visible: UserState?.user.usergroup_name === "shipper",
+    },
+    {
+      icon: <HiDocumentText size={30} className="text-base-content/80" />,
+      title: "Submitted Bids",
+      count: data?.summary?.submitted_bids ?? 0,
+      visible: UserState?.user.usergroup_name === "carrier",
     },
     {
       icon: <IconReceiptDone className="h-[30px] w-[30px]" />,
@@ -41,13 +55,23 @@ const DashboardScreen = () => {
     },
     {
       icon: <IconHub className="h-[30px] w-[30px]" />,
-      title: "Complete Bid",
+      title:
+        UserState?.user.usergroup_name === "carrier"
+          ? "Winning Bid"
+          : "Complete Bid",
       count: data?.summary?.completed_bid ?? 0,
     },
     {
       icon: <IconReceiptUnpaid className="h-[30px] w-[30px]" />,
       title: "Unpaid Invoice",
       count: data?.summary?.unpaid_invoice ?? 0,
+      visible: UserState?.user.usergroup_name === "shipper",
+    },
+    {
+      icon: <IconInvoiceCheck className="h-[30px] w-[30px]" />,
+      title: "Completed Orders",
+      count: data?.summary?.complete_order ?? 0,
+      visible: UserState?.user.usergroup_name === "carrier",
     },
   ];
 
@@ -62,6 +86,19 @@ const DashboardScreen = () => {
           onMouseEnter={(item) => mapFocus(item)}
         />
       ),
+      visible: UserState?.user.usergroup_name === "shipper",
+    },
+    {
+      label: "Submitted Bids",
+      value: "bids",
+      content: (
+        <TabOrderContent
+          data={data?.active_order ?? []}
+          result={getOrderDashboardResult}
+          onMouseEnter={(item) => mapFocus(item)}
+        />
+      ),
+      visible: UserState?.user.usergroup_name === "carrier",
     },
     {
       label: "Active Order",
@@ -73,6 +110,7 @@ const DashboardScreen = () => {
           onMouseEnter={(item) => mapFocus(item)}
         />
       ),
+      visible: true,
     },
   ];
 
@@ -96,9 +134,18 @@ const DashboardScreen = () => {
 
       <Page.Body className="flex-1 flex flex-col space-y-3 lg:space-y-6 min-h-0">
         <div className="grid grid-cols-1 lg:grid-cols-4 w-full gap-2 lg:gap-5">
-          {stats.map((s, i) => (
-            <CountCard key={i} icon={s.icon} title={s.title} count={s.count} />
-          ))}
+          {stats.map((s, i) => {
+            if (s?.visible === false) return null;
+
+            return (
+              <CountCard
+                key={i}
+                icon={s.icon}
+                title={s.title}
+                count={s.count}
+              />
+            );
+          })}
         </div>
 
         <div className="bg-base-100 rounded-xl p-4 shadow-sm flex-1 flex min-h-0 gap-5">
@@ -116,8 +163,11 @@ const DashboardScreen = () => {
           <div className="rounded-md p-4 border border-base-300 flex-1 hidden lg:block">
             <MapContainer
               data={
-                (tab === "order" ? data?.active_order : data?.active_request) ??
-                []
+                (tab === "order"
+                  ? data?.active_order
+                  : UserState?.user.usergroup_name === "shipper"
+                  ? data?.active_request
+                  : data.submitted_bids) ?? []
               }
               result={getOrderDashboardResult}
               selectedData={selectedData}
