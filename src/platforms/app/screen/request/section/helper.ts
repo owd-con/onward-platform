@@ -18,7 +18,7 @@ function getServiceNameRule(data: OrderRequest, target: string): boolean {
   return serviceName === target;
 }
 
-export const fieldType = (data: OrderRequest) => {
+export const fieldType = (data: any) => {
   const serviceOpt = data?.service?.mode || ""; // SEA / ROAD / AIR
 
   const base: Map[] = [
