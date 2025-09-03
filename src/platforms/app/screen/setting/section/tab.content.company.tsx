@@ -11,7 +11,7 @@ import type { Area, ServiceType } from "@/services/types";
 import { usePresignedUploader } from "@/services/uploader/hooks";
 import { extractIds } from "@/utils/common";
 import clsx from "clsx";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import type { PayloadCompany } from "./helper";
 
@@ -101,14 +101,6 @@ const TabContentCompany = () => {
       page,
       search,
     });
-  };
-
-  // title tracking
-  const [activeTitle, setActiveTitle] = useState("Company Information");
-  const sectionRefs = {
-    company: useRef<HTMLDivElement>(null),
-    service: useRef<HTMLDivElement>(null),
-    legal: useRef<HTMLDivElement>(null),
   };
 
   const handleUpdate = () => {
@@ -210,73 +202,19 @@ const TabContentCompany = () => {
     getCompaniesMe();
   }, []);
 
-  // observer
-  useEffect(() => {
-    const container = document.querySelector(".scroll-container");
-    if (!container) return;
-
-    const handleScroll = () => {
-      const sections = [
-        {
-          id: "company",
-          title: "Company Information",
-          ref: sectionRefs.company,
-        },
-        {
-          id: "service",
-          title: "Service & Operational",
-          ref: sectionRefs.service,
-        },
-        { id: "legal", title: "Legal Information", ref: sectionRefs.legal },
-      ];
-
-      const container = document.querySelector(".scroll-container");
-      if (!container) return;
-
-      const containerTop = container.getBoundingClientRect().top - 30; // offset sesuai header/tabs
-
-      let currentSection = sections[0]; // default ke section pertama
-
-      sections.forEach((section) => {
-        const el = section.ref.current;
-        if (!el) return;
-        const sectionTop = el.getBoundingClientRect().top;
-
-        // update kalau section ini sudah melewati batas atas
-        if (sectionTop <= containerTop) {
-          currentSection = section;
-        }
-      });
-
-      if (currentSection && currentSection.title !== activeTitle) {
-        setActiveTitle(currentSection.title);
-      }
-    };
-
-    container.addEventListener("scroll", handleScroll);
-    handleScroll(); // initial check
-
-    return () => container.removeEventListener("scroll", handleScroll);
-  }, [sectionRefs]);
-
   return (
-    <div className='flex-1 flex flex-col min-h-0'>
-      <div className='flex flex-col space-y-3 lg:space-y-0 lg:flex-row lg:place-items-center place-content-between py-4 border-b border-base-300'>
+    <div className="flex-1 flex flex-col min-h-0">
+      <div className="flex flex-col space-y-3 lg:space-y-0 lg:flex-row lg:place-items-center place-content-between py-4 border-b border-base-300">
         <div>
-          <h1 className='text-xl font-bold leading-8'>{activeTitle}</h1>
-          <p className='text-sm font-normal leading-5 text-base-content/50'>
-            {activeTitle === "Company Information" &&
-              "Update your company information here."}
-            {activeTitle === "Service & Operational" &&
-              "Update your company legal information."}
-            {activeTitle === "Legal Information" &&
-              "Update your company legal information."}
+          <h1 className="text-xl font-bold leading-8">Company Information</h1>
+          <p className="text-sm font-normal leading-5 text-base-content/50">
+            Update your company information here.
           </p>
         </div>
 
         <div>
           <Button
-            variant='primary'
+            variant="primary"
             onClick={handleUpdate}
             isLoading={updateCompaniesMeResult.isLoading}
           >
@@ -285,24 +223,24 @@ const TabContentCompany = () => {
         </div>
       </div>
 
-      <div className='min-h-0 h-full'>
-        <div className='border-b-2 border-dashed border-base-300 pb-6 grid grid-cols-3'>
-          <div className='py-4 col-span-2'>
+      <div className="min-h-0 h-full">
+        <div className="border-b-2 border-dashed border-base-300 pb-6 grid grid-cols-1 lg:grid-cols-3 ">
+          <div className="py-4 col-span-1 lg:col-span-2">
             <FileInput
-              placeholder='JPG or PNG (max. 500x500px)'
+              placeholder="JPG or PNG (max. 500x500px)"
               prefix={
                 <Avatar
                   placeholder={!formCompany?.logo}
-                  mask='circle'
-                  size='md'
+                  mask="circle"
+                  size="md"
                   src={formCompany?.logo ?? ""}
                 >
                   A
                 </Avatar>
               }
-              size='md'
-              label='company logo'
-              accept='image/*'
+              size="md"
+              label="company logo"
+              accept="image/*"
               hint={
                 isUploading
                   ? `Uploading… ${progress}%`
@@ -312,20 +250,16 @@ const TabContentCompany = () => {
             />
 
             {Company?.type === "carrier" && (
-              <div
-                ref={sectionRefs.service}
-                data-id='service'
-                className='border-t-2 border-dashed border-base-300 pb-6 mt-5'
-              >
-                <div className='py-4'>
-                  <div className='flex gap-4'>
-                    <div className='flex-1'>
+              <div className="border-t-2 border-dashed border-base-300 pb-6 mt-5">
+                <div className="py-4">
+                  <div className="flex flex-col lg:flex-row gap-4">
+                    <div className="flex-1">
                       <RemoteDropdown<ServiceType>
                         required
                         multi
-                        prefix={<IconSearch className='h-5 w-5' />}
-                        label='Service type'
-                        placeholder='choose your company service type'
+                        prefix={<IconSearch className="h-5 w-5" />}
+                        label="Service type"
+                        placeholder="choose your company service type"
                         values={serviceType}
                         onChangeMulti={(v) => setServiceType(v)}
                         getLabel={(item) =>
@@ -338,7 +272,7 @@ const TabContentCompany = () => {
                             )}
                           >
                             {item?.name}
-                            <span className='text-base-content/50'>
+                            <span className="text-base-content/50">
                               {item?.mode}
                             </span>
                           </div>
@@ -349,14 +283,14 @@ const TabContentCompany = () => {
                       />
                     </div>
 
-                    <div className='flex-1'>
+                    <div className="flex-1">
                       <AreaOptions
                         multi
-                        label='Operational Areas'
-                        placeholder='choose your company Operational Areas'
+                        label="Operational Areas"
+                        placeholder="choose your company Operational Areas"
                         value={operationArea}
                         onChange={setOperationArea}
-                        prefix={<IconLocation className='h-5 w-5 text-info' />}
+                        prefix={<IconLocation className="h-5 w-5 text-info" />}
                         type={"region"}
                         error={Form.errors?.operational_area_ids as string}
                       />
@@ -366,7 +300,7 @@ const TabContentCompany = () => {
               </div>
             )}
           </div>
-          <div className='pl-12 py-6'>
+          <div className="ps-0 lg:ps-12 py-6 order-first lg:order-last">
             <CompanyCard />
           </div>
         </div>

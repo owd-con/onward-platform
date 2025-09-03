@@ -1,33 +1,30 @@
 import { useEffect, useState } from "react";
 import { HiPlus } from "react-icons/hi2";
 import { useSelector } from "react-redux";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { Alert, Button, Tabs, type TabsItem } from "@/components";
-
-import type { RootState } from "@/services/store";
 import { IconBoxWing } from "@/assets/icons";
 
-import EmptySection from "../../components/empty";
-import TabActiveContent from "./section/tab.active";
-import { Page } from "../../components/layout";
+import type { RootState } from "@/services/store";
 import { useOrderBid } from "@/services/order/bid/hooks";
+
+import EmptySection from "../../components/empty";
+import { Page } from "../../components/layout";
+import { useDrawerDetail } from "../../components/drawer";
+import { labelIndicator } from "../../components/utils";
+
+import TabActiveContent from "./section/tab.active";
 import TabApproveContent from "./section/tab.approve";
 import TabAcceptedContent from "./section/tab.accepted";
 import TabCompleteContent from "./section/tab.complete";
 
-function labelIndicator(label: string, value: number) {
-  return (
-    <div className='flex items-center'>
-      <span>{label}</span>
-      <span className='badge group-checked:bg-amber-300 bg-base-content text-base-100 badge-xs ml-1'>
-        {value}
-      </span>
-    </div>
-  );
-}
-
 const RequestScreen = () => {
   const UserState = useSelector((state: RootState) => state.userProfile.user);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const { show } = useDrawerDetail();
   const fallback = useSelector((state: RootState) => state.utils?.fallback);
 
   const { showBidCount, showBidCountResult } = useOrderBid();
@@ -39,14 +36,18 @@ const RequestScreen = () => {
 
   const items: TabsItem[] = [
     {
-      label: "Request List",
+      label: (
+        <div className="px-4 transition-all duration-300 ease-in-out peer-checked:scale-105 ">
+          Request List
+        </div>
+      ),
       value: "active",
-      content: <TabActiveContent/>,
+      content: <TabActiveContent />,
     },
     {
       label: labelIndicator("Approved Request", approvedCount),
       value: "approved",
-      content: <TabApproveContent/>,
+      content: <TabApproveContent />,
     },
     {
       label: labelIndicator("Pending Payments", paendingPaymentsCount),
@@ -54,11 +55,21 @@ const RequestScreen = () => {
       content: <TabAcceptedContent />,
     },
     {
-      label: "Request History",
+      label: (
+        <div className="px-4 transition-all duration-300 ease-in-out peer-checked:scale-105 ">
+          Request History
+        </div>
+      ),
       value: "completed",
-      content: <TabCompleteContent />
+      content: <TabCompleteContent />,
     },
   ];
+
+  useEffect(() => {
+    if (location?.state?.from === "notification") {
+      show({ id: location?.state?.id as string, type: "request" });
+    }
+  }, [location]);
 
   useEffect(() => {
     showBidCount();
@@ -73,8 +84,12 @@ const RequestScreen = () => {
       <Page.Header
         title="Request"
         subtitle="Create and manage all your shipment request"
+        actionDisabled={false}
         action={
-          <Button>
+          <Button
+            onClick={() => navigate("/a/request/create")}
+            // disabled={!UserState?.is_verified}
+          >
             <HiPlus /> Create Shipment Request
           </Button>
         }
@@ -117,6 +132,9 @@ const RequestScreen = () => {
                   shape="block"
                   size="sm"
                   variant="warning"
+                  onClick={() =>
+                    navigate("/a/settings", { state: { tab: "verification" } })
+                  }
                 >
                   Verify now
                 </Button>

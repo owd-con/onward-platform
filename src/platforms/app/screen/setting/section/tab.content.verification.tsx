@@ -16,7 +16,7 @@ import { useSelector } from "react-redux";
 import { UploaderSingle } from "./file.upload";
 import type { PayloadCompany, PayloadCompanyFiles } from "./helper";
 
-export const industries: SelectItem[] = [
+const industries: SelectItem[] = [
   { label: "Agricultural Product", value: "Agricultural Product" },
   { label: "Raw Materials", value: "Raw Materials" },
   { label: "Finished Product", value: "Finished Product" },
@@ -29,7 +29,7 @@ export const industries: SelectItem[] = [
   { label: "Food And Beverage", value: "Food And Beverage" },
 ];
 
-export const businessEntities: SelectItem[] = [
+const businessEntities: SelectItem[] = [
   { label: "PT", value: "PT" },
   { label: "CV", value: "CV" },
   { label: "Firma", value: "Firma" },
@@ -250,11 +250,11 @@ const TabContentCompany = () => {
   }, [sectionRefs]);
 
   return (
-    <div className='flex-1 flex flex-col min-h-0'>
-      <div className='flex flex-col space-y-3 lg:space-y-0 lg:flex-row lg:place-items-center place-content-between py-4 border-b border-base-300'>
+    <div className="flex-1 flex flex-col min-h-0">
+      <div className="flex flex-col space-y-3 lg:space-y-0 lg:flex-row lg:place-items-center place-content-between py-4 border-b border-base-300">
         <div>
-          <h1 className='text-xl font-bold leading-8'>{activeTitle}</h1>
-          <p className='text-sm font-normal leading-5 text-base-content/50'>
+          <h1 className="text-xl font-bold leading-8">{activeTitle}</h1>
+          <p className="text-sm font-normal leading-5 text-base-content/50">
             {activeTitle === "Company Information" &&
               "Update your company information here."}
             {activeTitle === "Service & Operational" &&
@@ -266,7 +266,7 @@ const TabContentCompany = () => {
 
         <div>
           <Button
-            variant='primary'
+            variant="primary"
             onClick={handleUpdate}
             isLoading={verifyCompaniesResult.isLoading}
           >
@@ -275,76 +275,90 @@ const TabContentCompany = () => {
         </div>
       </div>
 
-      <div className='min-h-0 h-full overflow-y-auto scroll-container'>
+      <div className="min-h-0 h-full overflow-y-auto scroll-container">
         <div
           ref={sectionRefs.company}
-          data-id='company'
-          className='border-b-2 border-dashed border-base-300 pb-6'
+          data-id="company"
+          className="border-b-2 border-dashed border-base-300 pb-6"
         >
-          <div className='space-y-4 w-full lg:w-4xl py-4'>
-            <div className='grid grid-cols-1 lg:grid-cols-2 gap-4'>
+          <div className="space-y-1 lg:space-y-4 w-full lg:w-4xl py-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="col-span-2 lg:col-span-1">
               <Input
                 required
-                label='company name'
-                placeholder='Write your brand name'
+                label="company name"
+                placeholder="Write your brand name"
                 value={formCompany.brand}
                 onChange={(e) => handleChange("brand", e.target.value)}
                 error={Form.errors?.brand as string}
               />
+            </div>
+            <div className="col-span-2 lg:col-span-1">
               <Input
-                label='company legal name'
-                placeholder='Write your company legal name'
+                label="company legal name"
+                placeholder="Write your company legal name"
                 value={formCompany.name}
                 onChange={(e) => handleChange("name", e.target.value)}
                 error={Form.errors?.name as string}
               />
+            </div>
+
+            <div className="col-span-2 lg:col-span-1 w-full">
               <SelectDropdown
-                label='Industry'
-                placeholder='choose...'
+                label="Industry"
+                placeholder="choose..."
                 data={industries}
                 value={selectedIndustry}
                 onChange={(v) => handleChange("industry", v.value as string)}
                 error={Form.errors?.industry as string}
                 onClear={() => handleChange("industry", null)}
               />
+            </div>
+
+            <div className="col-span-2 lg:col-span-1">
               <SelectDropdown
-                label='Business Entity'
-                placeholder='choose...'
+                label="Business Entity"
+                placeholder="choose..."
                 data={businessEntities}
                 value={selectedEntities}
                 onChange={(v) => handleChange("entities", v.value as string)}
                 error={Form.errors?.entities as string}
                 onClear={() => handleChange("entities", null)}
               />
+            </div>
+
+            <div className="col-span-2 lg:col-span-1">
               <Input
-                label='company Phone number'
-                placeholder='Write your company phone number'
+                label="company Phone number"
+                placeholder="Write your company phone number"
                 value={formCompany.phone}
                 onChange={(e) => handleChange("phone", e.target.value)}
                 error={Form.errors?.phone as string}
               />
+            </div>
+
+            <div className="col-span-2 lg:col-span-1">
               <AreaOptions
                 required
-                label='Region'
-                placeholder='Write your company region of service'
+                label="Region"
+                placeholder="Write your company region of service"
                 value={formCompany.region}
                 onChange={(e) => handleChange("region", e)}
-                prefix={<IconLocation className='h-5 w-5 text-info' />}
+                prefix={<IconLocation className="h-5 w-5 text-info" />}
                 type={"region"}
                 error={Form.errors?.region_id as string}
               />
+            </div>
 
-              <div className='col-span-2 space-y-4'>
-                <Input
-                  required
-                  label='company address'
-                  placeholder='Write your company address'
-                  type='textarea'
-                  value={formCompany.address}
-                  onChange={(e) => handleChange("address", e.target.value)}
-                  error={Form.errors?.address as string}
-                />
-              </div>
+            <div className="col-span-2 space-y-4">
+              <Input
+                required
+                label="company address"
+                placeholder="Write your company address"
+                type="textarea"
+                value={formCompany.address}
+                onChange={(e) => handleChange("address", e.target.value)}
+                error={Form.errors?.address as string}
+              />
             </div>
           </div>
         </div>
@@ -352,26 +366,26 @@ const TabContentCompany = () => {
         {Company?.type === "carrier" && (
           <div
             ref={sectionRefs.service}
-            data-id='service'
-            className='border-b-2 border-dashed border-base-300 pb-6'
+            data-id="service"
+            className="border-b-2 border-dashed border-base-300 pb-6"
           >
-            <div className='py-4 border-b border-base-300'>
-              <h1 className='text-xl font-bold leading-8'>
+            <div className="py-4 border-b border-base-300">
+              <h1 className="text-xl font-bold leading-8">
                 Service & Operational
               </h1>
-              <p className='text-sm font-normal leading-5 text-base-content/50'>
+              <p className="text-sm font-normal leading-5 text-base-content/50">
                 Update your company legal information.
               </p>
             </div>
-            <div className='space-y-4 w-full lg:w-4xl py-4'>
-              <div className='flex gap-4'>
-                <div className='flex-1'>
+            <div className="space-y-4 w-full lg:w-4xl py-4">
+              <div className="flex flex-col lg:flex-row gap-4">
+                <div className="flex-1">
                   <RemoteDropdown<ServiceType>
                     required
                     multi
-                    prefix={<IconSearch className='h-5 w-5' />}
-                    label='Service type'
-                    placeholder='choose your company service type'
+                    prefix={<IconSearch className="h-5 w-5" />}
+                    label="Service type"
+                    placeholder="choose your company service type"
                     values={serviceType}
                     onChangeMulti={(v) => setServiceType(v)}
                     getLabel={(item) =>
@@ -384,7 +398,7 @@ const TabContentCompany = () => {
                         )}
                       >
                         {item?.name}
-                        <span className='text-base-content/50'>
+                        <span className="text-base-content/50">
                           {item?.mode}
                         </span>
                       </div>
@@ -395,14 +409,14 @@ const TabContentCompany = () => {
                   />
                 </div>
 
-                <div className='flex-1'>
+                <div className="flex-1">
                   <AreaOptions
                     multi
-                    label='Operational Areas'
-                    placeholder='choose your company Operational Areas'
+                    label="Operational Areas"
+                    placeholder="choose your company Operational Areas"
                     value={operationArea}
                     onChange={setOperationArea}
-                    prefix={<IconLocation className='h-5 w-5 text-info' />}
+                    prefix={<IconLocation className="h-5 w-5 text-info" />}
                     type={"region"}
                     error={Form.errors?.operational_area_ids as string}
                   />
@@ -414,21 +428,21 @@ const TabContentCompany = () => {
 
         <div
           ref={sectionRefs.legal}
-          data-id='legal'
-          className='border-b-2 border-dashed border-base-300 pb-6'
+          data-id="legal"
+          className="border-b-2 border-dashed border-base-300 pb-6"
         >
-          <div className='py-4 border-b border-base-300'>
-            <h1 className='text-xl font-bold leading-8'>Legal Information</h1>
-            <p className='text-sm font-normal leading-5 text-base-content/50'>
+          <div className="py-4 border-b border-base-300">
+            <h1 className="text-xl font-bold leading-8">Legal Information</h1>
+            <p className="text-sm font-normal leading-5 text-base-content/50">
               Update your company legal information.
             </p>
           </div>
-          <div className='space-y-4 w-full lg:w-4xl py-4'>
-            <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+          <div className="space-y-4 w-full lg:w-4xl py-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* siup nib */}
               <Input
-                label='SIUP/NIB No.'
-                placeholder='Write your company license'
+                label="SIUP/NIB No."
+                placeholder="Write your company license"
                 value={formCompany.no_siup_nib}
                 onChange={(e) => handleChange("no_siup_nib", e.target.value)}
                 error={Form.errors?.no_siup_nib as string}
@@ -436,8 +450,8 @@ const TabContentCompany = () => {
 
               {/* npwp */}
               <Input
-                label='NPWP No.'
-                placeholder='Write your company tax number'
+                label="NPWP No."
+                placeholder="Write your company tax number"
                 value={formCompany.no_npwp}
                 onChange={(e) => handleChange("no_npwp", e.target.value)}
                 error={Form.errors?.no_npwp as string}
@@ -445,8 +459,8 @@ const TabContentCompany = () => {
 
               {/* pkp */}
               <SelectDropdown
-                label='PKP'
-                placeholder='choose...'
+                label="PKP"
+                placeholder="choose..."
                 data={selectItem}
                 value={formCompany.is_pkp}
                 onChange={(v) => handleChange("is_pkp", v)}
@@ -457,8 +471,8 @@ const TabContentCompany = () => {
               {/* pph23 */}
 
               <SelectDropdown
-                label='PPH23'
-                placeholder='choose...'
+                label="PPH23"
+                placeholder="choose..."
                 data={selectItem}
                 value={formCompany.is_pph23}
                 onChange={(v) => handleChange("is_pph23", v)}
@@ -467,8 +481,8 @@ const TabContentCompany = () => {
               />
 
               <SelectDropdown
-                label='SIUP-JPT'
-                placeholder='choose...'
+                label="SIUP-JPT"
+                placeholder="choose..."
                 data={selectItem}
                 value={formCompany.is_siupjpt}
                 onChange={(v) => handleChange("is_siupjpt", v)}
@@ -478,13 +492,13 @@ const TabContentCompany = () => {
               />
             </div>
 
-            <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <UploaderSingle
-                namespace='legal'
-                label='SIUP / NIB Document'
+                namespace="legal"
+                label="SIUP / NIB Document"
                 initialUrl={files?.siup_nib}
-                hint='Accept PDF / Image file, max (5Mb)'
-                accept='application/pdf,image/*'
+                hint="Accept PDF / Image file, max (5Mb)"
+                accept="application/pdf,image/*"
                 onChange={(url) => handleFileChange("siup_nib", url)}
                 buildFilename={() => {
                   return `siup-${Company?.id}`;
@@ -494,11 +508,11 @@ const TabContentCompany = () => {
               />
 
               <UploaderSingle
-                namespace='legal'
-                label='NPWP Document'
+                namespace="legal"
+                label="NPWP Document"
                 initialUrl={files?.npwp}
-                hint='Accept PDF / Image file, max (5Mb)'
-                accept='application/pdf,image/*'
+                hint="Accept PDF / Image file, max (5Mb)"
+                accept="application/pdf,image/*"
                 onChange={(url) => handleFileChange("npwp", url)}
                 buildFilename={() => {
                   return `npwp-${Company?.id}`;
@@ -507,11 +521,11 @@ const TabContentCompany = () => {
               />
 
               <UploaderSingle
-                namespace='legal'
-                label='SP-PKP Document'
+                namespace="legal"
+                label="SP-PKP Document"
                 initialUrl={files?.pkp}
-                hint='Accept PDF file, max (5Mb)'
-                accept='application/pdf'
+                hint="Accept PDF file, max (5Mb)"
+                accept="application/pdf"
                 onChange={(url) => handleFileChange("pkp", url)}
                 buildFilename={() => {
                   return `spkp-${Company?.id}`;
@@ -524,11 +538,11 @@ const TabContentCompany = () => {
               />
 
               <UploaderSingle
-                namespace='legal'
-                label='S-KET PP23'
+                namespace="legal"
+                label="S-KET PP23"
                 initialUrl={files?.sket23}
-                hint='Accept PDF / Image file, max (5Mb)'
-                accept='application/pdf,image/*'
+                hint="Accept PDF / Image file, max (5Mb)"
+                accept="application/pdf,image/*"
                 onChange={(url) => handleFileChange("sket23", url)}
                 buildFilename={() => {
                   return `sket-${Company?.id}`;
@@ -541,11 +555,11 @@ const TabContentCompany = () => {
               />
 
               <UploaderSingle
-                namespace='legal'
-                label='KTP/SIM'
+                namespace="legal"
+                label="KTP/SIM"
                 initialUrl={files?.ktp_sim}
-                hint='Accept PDF / Image file, max (5Mb)'
-                accept='application/pdf,image/*'
+                hint="Accept PDF / Image file, max (5Mb)"
+                accept="application/pdf,image/*"
                 onChange={(url) => handleFileChange("ktp_sim", url)}
                 buildFilename={() => {
                   return `ktp-${Company?.id}`;

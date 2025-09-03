@@ -72,7 +72,7 @@ const SelectDropdown: FC<SelectDropdownProps> = ({
         />
       }
       open={open}
-      className="flex-1 "
+      className="flex-1 w-full"
       contentClassName="px-0 w-full"
     >
       <div className="max-h-80 overflow-auto">

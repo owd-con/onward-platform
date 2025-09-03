@@ -30,23 +30,25 @@ export const RequestOffersList = ({
 
   const [view, setView] = useState<"" | "detailOffer">("");
 
-  if (view === 'detailOffer') {
+  if (view === "detailOffer") {
     return (
       <OfferDetail
-        id={data?.id??''}
+        id={data?.id ?? ""}
         onClose={() => setView("")}
         onSuccess={onReload}
       />
-    )
+    );
   }
 
-  const requestActive = Boolean(!data?.request?.is_shipper_accepted || !data?.request?.is_carrier_accepted)
+  const requestActive = Boolean(
+    !data?.request?.is_shipper_accepted || !data?.request?.is_carrier_accepted
+  );
 
   const selectedCarrir = Boolean(data?.request?.is_shipper_accepted);
 
-  const isActive = Boolean(data?.status === 'active')
+  const isActive = Boolean(data?.status === "active");
 
-  const isAccepted = Boolean(data?.status === 'accepted')
+  const isAccepted = Boolean(data?.status === "accepted");
 
   return (
     <div
@@ -61,8 +63,8 @@ export const RequestOffersList = ({
                 data?.company?.logo !== ""
                   ? `url(${data?.company?.logo})`
                   : "/images/no-image.png"
-                }
-                className="object-center"
+              }
+              className="object-center"
             />
           </div>
           <div>
@@ -70,8 +72,8 @@ export const RequestOffersList = ({
               Carrier:{" "}
               <span className="text-primary">
                 {data?.company?.brand !== ""
-                      ? data?.company?.brand
-                      : data?.company?.name}
+                  ? data?.company?.brand
+                  : data?.company?.name}
               </span>
             </div>
             <div className="text-xs leading-4 font-semibold text-base-content/70">
@@ -92,7 +94,7 @@ export const RequestOffersList = ({
                 onClick={() =>
                   makeAction({
                     id: data?.id as string,
-                    action:"cancel",
+                    action: "cancel",
                     fallback: () => onReload(),
                   })
                 }
@@ -110,7 +112,7 @@ export const RequestOffersList = ({
                   onClick={() =>
                     makeAction({
                       id: data?.id as string,
-                      action:"reject",
+                      action: "reject",
                       fallback: () => onReload(),
                     })
                   }
@@ -124,7 +126,7 @@ export const RequestOffersList = ({
                   onClick={() =>
                     makeAction({
                       id: data?.id as string,
-                      action:"accept",
+                      action: "accept",
                       fallback: () => onReload(),
                     })
                   }
@@ -136,7 +138,6 @@ export const RequestOffersList = ({
             )}
           </div>
         )}
-
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-base-300 border-b-2 border-base-200 pb-2 border-dashed">
@@ -148,24 +149,24 @@ export const RequestOffersList = ({
         </div>
         <div className="text-xs font-semibold leading-4 px-2">
           <div className="text-base-content/70">Terms of Payment:</div>
-            <div className="text-base-content">
-              {(data?.company?.terms_of_payment as number) > 0
-                ? `${data?.company?.terms_of_payment} days`
-                : "Instant"}
-            </div>
+          <div className="text-base-content">
+            {(data?.company?.terms_of_payment as number) > 0
+              ? `${data?.company?.terms_of_payment} days`
+              : "Instant"}
           </div>
-          <div className="text-xs font-semibold leading-4 px-2">
-            <div className="text-base-content/70">Delivery:</div>
-            <div className="text-base-content">
-              {data?.request?.delivery_type}
-            </div>
+        </div>
+        <div className="text-xs font-semibold leading-4 px-2">
+          <div className="text-base-content/70">Delivery:</div>
+          <div className="text-base-content">
+            {data?.request?.delivery_type}
           </div>
-          <div className="text-xs font-semibold leading-4 px-2">
-            <div className="text-base-content/70">SLA:</div>
-            <div className="text-base-content">
-              {(data?.sla as number) > 0 ? `${data?.sla} days` : "Instant"}
-            </div>
+        </div>
+        <div className="text-xs font-semibold leading-4 px-2">
+          <div className="text-base-content/70">SLA:</div>
+          <div className="text-base-content">
+            {(data?.sla as number) > 0 ? `${data?.sla} days` : "Instant"}
           </div>
+        </div>
       </div>
 
       <div className="flex flex-1 items-center">
@@ -215,8 +216,8 @@ const RequestOffer: FC<Props> = ({ data }) => {
   const { showOrderRequestBid, showOrderRequestBidResult } = useOrderBid();
 
   const onLoad = () => {
-    showOrderRequestBid({ id: data.id??'' });
-  }
+    showOrderRequestBid({ id: data.id ?? "" });
+  };
 
   useEffect(() => {
     if (data.id) {
@@ -238,13 +239,13 @@ const RequestOffer: FC<Props> = ({ data }) => {
 
       {!isLoading && !isError && detail?.data?.length > 0 && (
         <div className="space-y-4">
-          {detail?.data.map((offer: any) => (
-            <RequestOffersList data={offer} onReload={onLoad}/>
+          {detail?.data.map((offer: PricingOffer) => (
+            <RequestOffersList data={offer} onReload={onLoad} />
           ))}
         </div>
       )}
     </div>
-  )
+  );
 };
 
 export default RequestOffer;

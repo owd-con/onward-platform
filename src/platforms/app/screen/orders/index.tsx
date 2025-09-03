@@ -53,12 +53,16 @@ const OrderScreen = () => {
 
   const refresh = () => {
     getOrder({ document_status: tab }); // re-fetch current tab
-    setSelectedData({} as any); // optional: clear map focus
+    setSelectedData({}); // optional: clear map focus
   };
 
   const items: TabsItem[] = [
     {
-      label: "Active Order",
+      label: (
+        <div className='transition-all duration-300 ease-in-out peer-checked:scale-105'>
+          Active Order
+        </div>
+      ),
       value: "active",
       content: (
         <TabOrderContent
@@ -69,7 +73,11 @@ const OrderScreen = () => {
       ),
     },
     {
-      label: "Closed Order",
+      label: (
+        <div className='transition-all duration-300 ease-in-out peer-checked:scale-105'>
+          Closed Order
+        </div>
+      ),
       value: "completed",
       content: (
         <TabOrderContent
@@ -93,7 +101,7 @@ const OrderScreen = () => {
             value={tab}
             onChange={setTab}
             items={items}
-            tabClass='flex-1'
+            tabClass='flex-1 py-2 lg:py-0 group'
             tabWrapperClass='mx-4 mt-4'
             variant='boxed'
             activeClass='font-semibold'

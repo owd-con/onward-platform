@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import React, { type FC, type ReactNode } from "react";
+import type { FC, ReactNode } from "react";
 import { useSelector } from "react-redux";
 
 import { Alert, Button } from "@/components";
@@ -8,19 +8,18 @@ import { useNavigate } from "react-router-dom";
 
 interface HeaderProps {
   className?: string;
-  action?: React.ReactElement<{ disabled?: boolean }>;
+  action?: ReactNode;
   actionDisabled?: boolean; // ✅ tambahan
   title?: ReactNode;
   titleClassName?: string;
   subtitle?: ReactNode;
   subtitleClassName?: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
 }
 
 const Header: FC<HeaderProps> = ({
   className,
   action,
-  actionDisabled,
   subtitle,
   subtitleClassName,
   title,
@@ -44,20 +43,22 @@ const Header: FC<HeaderProps> = ({
     >
       {!isVerify && (
         <Alert
-          className='border-s-10 !border-s-warning !text-warning-content mb-3'
-          appearance='soft'
-          variant='warning'
+          className="border-s-10 !border-s-warning !text-warning-content mb-3"
+          appearance="soft"
+          variant="warning"
           message={
             <span>
               {Profile?.user?.usergroup?.name === "carrier"
                 ? "Your business profile didn’t complete. Please "
                 : "Your profile didn’t complete. Please "}
               <Button
-                variant='secondary'
-                styleType='link'
-                className='!text-warning-content !p-0 font-bold'
-                size='sm'
-                onClick={() => navigate("/a/settings")}
+                variant="secondary"
+                styleType="link"
+                className="!text-warning-content !p-0 font-bold"
+                size="sm"
+                onClick={() =>
+                  navigate("/a/settings", { state: { tab: "verification" } })
+                }
               >
                 {Profile?.user?.usergroup?.name === "carrier"
                   ? "complete your business profile"
@@ -90,13 +91,7 @@ const Header: FC<HeaderProps> = ({
           </p>
         </div>
 
-        <div>
-          {action && React.isValidElement(action)
-            ? React.cloneElement(action, {
-                disabled: actionDisabled || isVerify ? false : true,
-              }) // ✅ inject disabled
-            : action}
-        </div>
+        {action}
       </div>
       {children}
     </div>

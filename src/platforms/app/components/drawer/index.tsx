@@ -11,6 +11,7 @@ export type DetailType = "request" | "offer" | "bid";
 export interface DetailIdentifier {
   id: string;
   type: DetailType;
+  status?: string;
 }
 
 export const useDrawerDetail = () => {

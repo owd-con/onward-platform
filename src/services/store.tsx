@@ -1,3 +1,4 @@
+import { notificationApi } from "./notification/api";
 import { authApi } from "./auth/api";
 import { chatApi } from "./chat/api";
 import { companyApi } from "./company/api";
@@ -51,6 +52,7 @@ const apiMiddleware: Middleware[] = [
   chatApi.middleware,
   orderBidApi.middleware,
   companyApi.middleware,
+  notificationApi.middleware,
   uploaderApi.middleware,
   orderRouteApi.middleware,
 ];

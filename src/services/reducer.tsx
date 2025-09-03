@@ -1,3 +1,4 @@
+import { notificationApi } from "./notification/api";
 import { combineReducers } from "@reduxjs/toolkit";
 import type { Reducer, UnknownAction } from "redux";
 
@@ -49,6 +50,7 @@ const apiReducers = {
   [paymentApi.reducerPath]: paymentApi.reducer,
   [orderBidApi.reducerPath]: orderBidApi.reducer,
   [companyApi.reducerPath]: companyApi.reducer,
+  [notificationApi.reducerPath]: notificationApi.reducer,
   [uploaderApi.reducerPath]: uploaderApi.reducer,
   [orderRouteApi.reducerPath]: orderRouteApi.reducer,
 };

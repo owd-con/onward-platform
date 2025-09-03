@@ -1,3 +1,4 @@
+import CreateScreen from "./request/create";
 import BidScreen from "./bid";
 import BillingScreen from "./billing";
 import DashboardScreen from "./dashboard";
@@ -15,6 +16,7 @@ const routes = [
   { path: "/billings", element: BillingScreen },
   { path: "/settings", element: SettingScreen },
   { path: "/bid", element: BidScreen, hidden: "shipper" },
+  { path: "/request/create", element: CreateScreen, hidden: "carrier" },
 ];
 
 export default routes;

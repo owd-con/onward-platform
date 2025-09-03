@@ -39,40 +39,40 @@ const DashboardScreen = () => {
 
   const stats = [
     {
-      icon: <HiDocumentText size={30} className='text-base-content/80' />,
+      icon: <HiDocumentText size={30} className="text-base-content/80" />,
       title: "Active Request",
       count: data?.summary?.active_request ?? 0,
       // visible: UserState?.user.usergroup_name === "shipper",
       visible: UserState?.user.usergroup_name !== "carrier",
     },
     {
-      icon: <HiDocumentText size={30} className='text-base-content/80' />,
+      icon: <HiDocumentText size={30} className="text-base-content/80" />,
       title: "Submitted Bids",
       count: data?.summary?.submitted_bids ?? 0,
       // visible: UserState?.user.usergroup_name === "carrier",
       visible: UserState?.user.usergroup_name !== "shipper",
     },
     {
-      icon: <IconReceiptDone className='h-[30px] w-[30px]' />,
+      icon: <IconReceiptDone className="h-[30px] w-[30px]" />,
       title: "Active Orders",
       count: data?.summary?.active_orders ?? 0,
       // visible: UserState?.user.usergroup_name === "shipper",
       visible: UserState?.user.usergroup_name !== "carrier",
     },
     {
-      icon: <IconHub className='h-[30px] w-[30px]' />,
+      icon: <IconHub className="h-[30px] w-[30px]" />,
       title: "Complete Bid",
       count: (data?.summary?.complete_bid || data?.summary?.completed_bid) ?? 0,
     },
     {
-      icon: <IconReceiptUnpaid className='h-[30px] w-[30px]' />,
+      icon: <IconReceiptUnpaid className="h-[30px] w-[30px]" />,
       title: "Unpaid Invoice",
       count: data?.summary?.unpaid_invoice ?? 0,
       // visible: UserState?.user.usergroup_name === "shipper",
       visible: UserState?.user.usergroup_name !== "carrier",
     },
     {
-      icon: <IconInvoiceCheck className='h-[30px] w-[30px]' />,
+      icon: <IconInvoiceCheck className="h-[30px] w-[30px]" />,
       title: "Total Request",
       count: data?.summary?.total_request ?? 0,
       // visible: UserState?.user.usergroup_name === "carrier",
@@ -82,7 +82,11 @@ const DashboardScreen = () => {
 
   const items: TabsItem[] = [
     {
-      label: "Active Request",
+      label: (
+        <div className="transition-all duration-300 ease-in-out peer-checked:scale-105">
+          Active Request
+        </div>
+      ),
       value: "request",
       content: (
         <TabRequestContent
@@ -94,7 +98,11 @@ const DashboardScreen = () => {
       visible: UserState?.user.usergroup_name !== "carrier",
     },
     {
-      label: "Submitted Bids",
+      label: (
+        <div className="transition-all duration-300 ease-in-out peer-checked:scale-105">
+          Submitted Bids
+        </div>
+      ),
       value: "bids",
       content: (
         <TabBidsContent
@@ -106,7 +114,11 @@ const DashboardScreen = () => {
       visible: UserState?.user.usergroup_name !== "shipper",
     },
     {
-      label: "Active Order",
+      label: (
+        <div className="transition-all duration-300 ease-in-out peer-checked:scale-105">
+          Active Order
+        </div>
+      ),
       value: "order",
       content: (
         <TabOrderContent
@@ -130,17 +142,17 @@ const DashboardScreen = () => {
   }, [getOrderDashboardResult]);
 
   return (
-    <Page className='h-full flex flex-col min-h-0'>
+    <Page className="h-full flex flex-col min-h-0">
       <Page.Header
         title={`Welcome to Onward, ${capitalizeFirst(
           UserState?.user?.first_name as string
         )}`}
-        titleClassName='!text-2xl'
-        subtitle='See the latest updates, so you never miss a step.'
+        titleClassName="!text-2xl"
+        subtitle="See the latest updates, so you never miss a step."
       />
 
-      <Page.Body className='flex-1 flex flex-col space-y-3 lg:space-y-6 min-h-0'>
-        <div className='grid grid-cols-1 lg:grid-cols-4 w-full gap-2 lg:gap-5'>
+      <Page.Body className="flex-1 flex flex-col space-y-3 lg:space-y-6 min-h-0">
+        <div className="grid grid-cols-1 lg:grid-cols-4 w-full gap-2 lg:gap-5">
           {stats.map((s, i) => {
             if (s?.visible === false) return null;
 
@@ -155,19 +167,20 @@ const DashboardScreen = () => {
           })}
         </div>
 
-        <div className='bg-base-100 rounded-xl p-4 shadow-sm flex-1 flex min-h-0 gap-5'>
-          <div className='flex flex-col w-full lg:w-1/3 lg:border lg:p-4 border-base-300 rounded-md shadow-xs'>
-            <h2 className='font-semibold mb-3'>Recent activities</h2>
+        <div className="bg-base-100 rounded-xl p-4 shadow-sm flex-1 flex min-h-0 gap-5">
+          <div className="flex flex-col w-full lg:w-1/3 lg:border lg:p-4 border-base-300 rounded-md shadow-xs">
+            <h2 className="font-semibold mb-3">Recent activities</h2>
             <Tabs
               value={tab}
               onChange={setTab}
               items={items}
-              tabClass='flex-1'
-              variant='boxed'
-              contentClass='min-h-0 overflow-y-auto mt-2 !border-0 scrollbar-hide h-full w-full'
+              tabClass="flex-1 py-2 lg:py-0 group"
+              activeClass="font-semibold"
+              variant="boxed"
+              contentClass="min-h-0 overflow-y-auto mt-2 !border-0 scrollbar-hide h-full w-full"
             />
           </div>
-          <div className='rounded-md p-4 border border-base-300 flex-1 hidden lg:block'>
+          <div className="rounded-md p-4 border border-base-300 flex-1 hidden lg:block">
             <MapContainer
               data={
                 (tab === "order"
@@ -178,7 +191,7 @@ const DashboardScreen = () => {
               }
               result={getOrderDashboardResult}
               selectedData={selectedData}
-              render='dashboard'
+              render="dashboard"
             />
           </div>
         </div>

@@ -34,7 +34,7 @@ const TabOrderContent = ({
             styleType="link"
             variant="primary"
             className="text-primary items-center font-normal"
-            onClick={() => navigate("/a/request")}
+            onClick={() => navigate("/a/request/create")}
           >
             <HiPlus />
             Create new request

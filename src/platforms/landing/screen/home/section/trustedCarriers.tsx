@@ -2,9 +2,11 @@ import { useTranslation } from "react-i18next";
 
 import { Button, Card } from "@/components";
 import { IconBox, IconTruck } from "@/assets/icons";
+import { useNavigate } from "react-router-dom";
 
 const TrustedCarrierSection = () => {
   const { t } = useTranslation("home");
+  const navigate = useNavigate();
 
   const coverage = t("trustedCarriers.coverage", {
     returnObjects: true,
@@ -66,16 +68,23 @@ const TrustedCarrierSection = () => {
                 </div>
               </Card.Body>
               <Card.Actions className="!justify-start p-5 pt-0">
-                <Button variant="primary" className="shadow-lg">
+                <Button
+                  variant="primary"
+                  className="shadow-lg"
+                  onClick={() => navigate("/a/dashboard")}
+                >
                   {t("forShippers.cta")}
                 </Button>
               </Card.Actions>
             </Card>
-            <Card className="w-full rounded-none">
+            <Card className="w-full rounded-none relative">
               <Card.Media
                 src="/images/card-2.png"
                 className="h-[306px] rounded-none"
               />
+              <div className="absolute top-5 left-5 bg-base-100/10 backdrop-blur-3xl px-4 py-2 rounded-full text-base-100">
+                For Carrier
+              </div>
               <Card.Body>
                 <div className="text-[theme(colors.green.800)] text-base font-semibold flex place-items-center gap-2">
                   <IconTruck className="h-5 w-5 text-primary" />
@@ -86,7 +95,11 @@ const TrustedCarrierSection = () => {
                 </div>
               </Card.Body>
               <Card.Actions className="!justify-start p-5 pt-0">
-                <Button variant="primary" className="shadow-lg">
+                <Button
+                  variant="primary"
+                  className="shadow-lg"
+                  onClick={() => navigate("/a/dashboard")}
+                >
                   {t("forCarriers.cta")}
                 </Button>
               </Card.Actions>
