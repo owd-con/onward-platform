@@ -90,7 +90,7 @@ const statusVariantMap: Record<string, BadgeVariant> = {
   disputed: "error",
   completed: "success",
   "waiting carrier approval": "warning",
-  "waiting for approval": "warning",
+  "waiting for approval": "success",
 };
 
 export function statusBadge(status: string): React.ReactNode {
@@ -107,5 +107,19 @@ export function statusBadge(status: string): React.ReactNode {
     >
       {label}
     </Badge>
+  );
+}
+
+export function labelIndicator(label: string, value: number) {
+  return (
+    <div className="flex items-center gap-2 px-4 transition-all duration-300 ease-in-out peer-checked:scale-105 ">
+      <span>{label}</span>
+      <Badge
+        size="xs"
+        className="transition-colors duration-300 group-has-[input:checked]:bg-base-content/80 group-has-[input:checked]:border-base-content/80"
+      >
+        {value}
+      </Badge>
+    </div>
   );
 }

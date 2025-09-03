@@ -5,29 +5,32 @@ export const paymentApi = createApi({
   reducerPath: 'paymentApi',
   baseQuery,
   endpoints: (builder) => ({
-   showPayment: builder.query({
-      query: ({ id, ...params }) => ({
-          url: `/payment/${id}`,
-          method: 'GET',
-          params
-        })
-    }),
-     updatePaymentPay: builder.mutation({
-        query: ({ id, ...payload }) => ({
-          url: `/payment/${id}/pay`,
-          method: 'PUT',
-          body: payload
-        })
-      }),
-   getPayment: builder.query({
+    getBank: builder.query({
       query: (params) => ({
-        url: `/payment`,
+        url: `/payment/bank`,
         method: 'GET',
         params
       })
     }),
-}),
+    showPayment: builder.query({
+      query: ({ id }) => ({
+        url: `/payment/refid/${id}`,
+        method: 'GET'
+      })
+    }),
+    payPayment: builder.mutation({
+      query: ({ id, payload }) => ({
+        url: `/payment/${id}/pay`,
+        method: 'PUT',
+        body: payload
+      })
+    }),
+  }),
 });
 
 // export hooks RTK Query
-export const { useLazyShowPaymentQuery, useUpdatePaymentPayMutation, useLazyGetPaymentQuery } = paymentApi;
+export const {
+  useLazyGetBankQuery,
+  useLazyShowPaymentQuery,
+  usePayPaymentMutation
+} = paymentApi;

@@ -14,4 +14,14 @@ export type PayloadCompany = {
   no_npwp: string;
   service_type_ids?: string[];
   operational_area_ids?: string[];
+  files?: PayloadCompanyFiles;
 };
+
+export interface PayloadCompanyFiles {
+  siup_nib: string | null;
+  npwp: string | null;
+  ktp_sim: string | null;
+  pkp: string | null;
+  sket23: string | null;
+  power_of_attorney: string | null;
+}

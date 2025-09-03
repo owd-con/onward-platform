@@ -1,5 +1,6 @@
 import { Avatar, Button, FileInput, Input, useEnigmaUI } from "@/components";
 import type { RootState } from "@/services/store";
+import { usePresignedUploader } from "@/services/uploader/hooks";
 import { useUserProfile } from "@/services/user/profile/hooks";
 import { useEffect, useState } from "react";
 import { MdVerified, MdWarning } from "react-icons/md";
@@ -8,6 +9,8 @@ import { useSelector } from "react-redux";
 const TabContentProfile = () => {
   const User = useSelector((state: RootState) => state.userProfile.user);
   const Form = useSelector((state: RootState) => state.form);
+  const { upload, progress, isUploading, error } =
+    usePresignedUploader("avatar");
   const { showToast } = useEnigmaUI();
 
   const [avatar, setAvatar] = useState<string | null>(null);
@@ -30,9 +33,22 @@ const TabContentProfile = () => {
       last_name: lName,
       email: "",
       phone,
+      avatar,
     };
 
     updateMe(payload);
+  };
+
+  // 👇 New handleUpload
+  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const ext = file.name.split(".").pop() || "";
+    const fixedName = `avatar-${User?.id}.${ext}`;
+
+    const { downloadUrl } = await upload(file, fixedName);
+    setAvatar(downloadUrl);
   };
 
   const handleReqVerif = () => {
@@ -48,6 +64,7 @@ const TabContentProfile = () => {
     setLName(User?.last_name ?? "");
     setEmail(User?.email ?? "");
     setPhone(User?.phone ?? "");
+    setAvatar(User?.avatar ?? "");
   }, [User]);
 
   useEffect(() => {
@@ -110,14 +127,31 @@ const TabContentProfile = () => {
             }
             size="md"
             label="profile Picture"
-            hint="jpg or png (max.500x500px)"
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              if (file) {
-                setAvatar(URL.createObjectURL(file));
-              }
-            }}
+            accept="image/*"
+            hint={
+              isUploading
+                ? `Uploading… ${progress}%`
+                : "JPG or PNG (max.500x500px)"
+            }
+            onChange={handleUpload}
+            // onChange={(e) => {
+            //   const file = e.target.files?.[0];
+            //   if (file) {
+            //     setAvatar(URL.createObjectURL(file));
+            //   }
+            // }}
           />
+          {isUploading && (
+            <div className="w-full bg-base-200 rounded mt-2">
+              <div
+                className="bg-primary h-2 rounded"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          )}
+
+          {error && <div className="text-error text-sm">{error}</div>}
+
           <div className="flex gap-4">
             <Input
               required

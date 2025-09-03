@@ -5,7 +5,6 @@ import {
   HiClipboardDocument,
   HiClipboardDocumentList,
   HiDocumentText,
-  HiMiniBuildingOffice,
   HiMiniCreditCard,
   HiPower,
   HiRectangleGroup,
@@ -32,8 +31,6 @@ import { signout } from "@/services/auth/slice";
 import type { AppDispatch, RootState } from "@/services/store";
 import { ws } from "@/services/ws/client";
 import { useEffect, useState } from "react";
-import EmptySection from "./components/empty";
-import { IconBoxReceipt } from "./components/vector";
 import NotificationList from "./components/notification";
 
 interface RouteConfig<T = unknown> {
@@ -91,12 +88,6 @@ const AppRouter = () => {
       onClick: () => navigate("/a/billings"),
       active: !!useMatch("/a/billings/*"),
       icon: <HiMiniCreditCard size={18} />,
-    },
-    {
-      label: "Companies",
-      onClick: () => navigate("/a/companies"),
-      active: !!useMatch("/a/companies/*"),
-      icon: <HiMiniBuildingOffice size={18} />,
     },
     {
       label: "Settings",
@@ -184,11 +175,12 @@ const AppRouter = () => {
           </div>
           <div className="flex place-items-center px-4 py-2 bg-base-100/5 rounded-xl text-base-100 gap-3 w-full">
             <Avatar
-              placeholder
-              size="xs"
+              placeholder={!Profile?.user?.avatar}
+              size="sm"
               mask="circle"
               status="online"
               className="capitalize !text-base-100"
+              src={Profile?.user?.avatar}
             >
               {Profile?.user?.username?.[0] ?? ""}
             </Avatar>
@@ -213,7 +205,7 @@ const AppRouter = () => {
     ${open ? "w-80" : "w-0"}
   `}
         >
-          <NotificationList />
+          <NotificationList onClose={() => setOpen(!open)} />
         </aside>
 
         <Navbar className="flex lg:hidden bg-secondary">
@@ -231,10 +223,11 @@ const AppRouter = () => {
                   <Avatar
                     status="online"
                     className="uppercase"
-                    placeholder
+                    placeholder={!Profile?.user?.avatar}
                     size="xs"
                     mask="circle"
                     variant="primary"
+                    src={Profile?.user?.avatar}
                   >
                     {Profile?.user?.username?.[0] ?? ""}
                   </Avatar>
@@ -242,10 +235,36 @@ const AppRouter = () => {
                 contentClassName="min-w-46 !p-0"
               >
                 <div
-                  className="py-3 px-1 !text-base-content hover:bg-base-200 cursor-pointer"
+                  className="py-3 px-4 flex place-items-center place-content-between !text-base-content hover:bg-base-200 cursor-pointer"
+                  onClick={() => setOpen(!open)}
+                >
+                  <div className="flex gap-2 place-items-center text-sm">
+                    <HiBell size={18} />
+                    Notification
+                  </div>
+                </div>
+                <div
+                  className="py-3 px-4 flex place-items-center place-content-between !text-base-content hover:bg-base-200 cursor-pointer"
+                  onClick={() => navigate("/a/message")}
+                >
+                  <div className="flex gap-2 place-items-center text-sm">
+                    <HiChatBubbleLeftRight size={18} />
+                    Messages
+                  </div>
+                  {counterMessage > 0 && (
+                    <Badge variant="error" size="sm">
+                      {counterMessage}
+                    </Badge>
+                  )}
+                </div>
+                <div
+                  className="py-3 px-4 flex place-items-center place-content-between !text-base-content hover:bg-base-200 cursor-pointer"
                   onClick={() => dispatch(signout())}
                 >
-                  Log Out
+                  <div className="flex gap-2 place-items-center text-sm text-error">
+                    <HiPower size={18} />
+                    Log Out
+                  </div>
                 </div>
               </Dropdown>
             </Navbar.Actions>

@@ -1,4 +1,4 @@
-import React, { type FC, type ReactNode } from "react";
+import type { FC, ReactNode } from "react";
 import { useSelector } from "react-redux";
 import clsx from "clsx";
 
@@ -8,19 +8,18 @@ import { useNavigate } from "react-router-dom";
 
 interface HeaderProps {
   className?: string;
-  action?: React.ReactElement<{ disabled?: boolean }>;
+  action?: ReactNode;
   actionDisabled?: boolean; // ✅ tambahan
   title?: ReactNode;
   titleClassName?: string;
   subtitle?: ReactNode;
   subtitleClassName?: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
 }
 
 const Header: FC<HeaderProps> = ({
   className,
   action,
-  actionDisabled,
   subtitle,
   subtitleClassName,
   title,
@@ -90,13 +89,7 @@ const Header: FC<HeaderProps> = ({
           </p>
         </div>
 
-        <div>
-          {action && React.isValidElement(action)
-            ? React.cloneElement(action, {
-                disabled: actionDisabled || isVerify ? false : true,
-              }) // ✅ inject disabled
-            : action}
-        </div>
+        {action}
       </div>
       {children}
     </div>

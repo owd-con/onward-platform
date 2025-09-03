@@ -2,34 +2,21 @@ import { useEffect, useState } from "react";
 import { HiDocumentText } from "react-icons/hi2";
 import { MdVerified } from "react-icons/md";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import { Alert, Badge, Button, Tabs, type TabsItem } from "@/components";
-
 import { IconHub } from "@/assets/icons";
-import type { RootState } from "@/services/store";
 
+import type { RootState } from "@/services/store";
 import { useOrderBid } from "@/services/order/bid/hooks";
+
 import CountCard from "../../components/countCard";
 import { Page } from "../../components/layout";
+import { labelIndicator } from "../../components/utils";
 
 import TabBidPool from "./section/tab.pool";
 import TabBidSubmitted from "./section/tab.submitted";
 import TabBidWinning from "./section/tab.winning";
-import { useNavigate } from "react-router-dom";
-
-function labelIndicator(label: string, value: number) {
-  return (
-    <div className="flex items-center gap-2 px-4 transition-all duration-300 ease-in-out peer-checked:scale-105 ">
-      <span>{label}</span>
-      <Badge
-        size="xs"
-        className="transition-colors duration-300 group-has-[input:checked]:bg-base-content/80 group-has-[input:checked]:border-base-content/80"
-      >
-        {value}
-      </Badge>
-    </div>
-  );
-}
 
 const BidScreen = () => {
   const Profile = useSelector((state: RootState) => state.userProfile);
@@ -119,15 +106,15 @@ const BidScreen = () => {
             ) : (
               <div className="bg-base-100 rounded-xl p-4 shadow-sm w-full gap-4 flex flex-col">
                 <div className="flex place-items-center gap-3">
-                  <div className="h-12 w-12">
+                  <div className="h-12 w-12 flex place-items-center place-content-center">
                     <img
-                      // src={
-                      //   User?.company && User?.company?.logo !== ""
-                      //     ? `url(${User?.company?.logo})`
-                      //     : "/images/no-image.png"
-                      // }
-                      src="/images/no-image.png"
-                      className="object-center h-full w-full"
+                      src={
+                        Profile?.company && Profile?.company?.logo !== ""
+                          ? Profile?.company?.logo
+                          : "/images/no-image.png"
+                      }
+                      // src="/images/no-image.png"
+                      className="object-center"
                     />
                   </div>
                   <div>

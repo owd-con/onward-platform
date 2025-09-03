@@ -1,46 +1,59 @@
 import { useEffect, useState } from "react";
 import { HiPlus } from "react-icons/hi2";
 import { useSelector } from "react-redux";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { Alert, Button, Tabs, type TabsItem } from "@/components";
-
-import type { RootState } from "@/services/store";
 import { IconBoxWing } from "@/assets/icons";
 
+import type { RootState } from "@/services/store";
+import { useOrderBid } from "@/services/order/bid/hooks";
+
 import EmptySection from "../../components/empty";
-import TabRequestContent from "./section/tab.content";
 import { Page } from "../../components/layout";
-import { useLocation } from "react-router-dom";
 import { useDrawerDetail } from "../../components/drawer";
+import { labelIndicator } from "../../components/utils";
+
+import TabActiveContent from "./section/tab.active";
+import TabApproveContent from "./section/tab.approve";
+import TabAcceptedContent from "./section/tab.accepted";
+import TabCompleteContent from "./section/tab.complete";
 
 const RequestScreen = () => {
   const UserState = useSelector((state: RootState) => state.userProfile.user);
+  const navigate = useNavigate();
   const location = useLocation();
 
   const { show } = useDrawerDetail();
+  const fallback = useSelector((state: RootState) => state.utils?.fallback);
+
+  const { showBidCount, showBidCountResult } = useOrderBid();
 
   const [tab, setTab] = useState("active");
+
+  const approvedCount = showBidCountResult?.data?.data?.approve || 0;
+  const paendingPaymentsCount = showBidCountResult?.data?.data?.pending || 0;
 
   const items: TabsItem[] = [
     {
       label: "Request List",
       value: "active",
-      content: <TabRequestContent status="active" />,
+      content: <TabActiveContent />,
     },
     {
-      label: "Approved Request",
+      label: labelIndicator("Approved Request", approvedCount),
       value: "approved",
-      content: <TabRequestContent status="approved" />,
+      content: <TabApproveContent />,
     },
     {
-      label: "Pending Payments",
+      label: labelIndicator("Pending Payments", paendingPaymentsCount),
       value: "accepted",
-      content: <TabRequestContent status="accepted" />,
+      content: <TabAcceptedContent />,
     },
     {
       label: "Request History",
       value: "completed",
-      content: <TabRequestContent status="completed" />,
+      content: <TabCompleteContent />,
     },
   ];
 
@@ -50,13 +63,25 @@ const RequestScreen = () => {
     }
   }, [location]);
 
+  useEffect(() => {
+    showBidCount();
+  }, []);
+
+  useEffect(() => {
+    showBidCount();
+  }, [fallback]);
+
   return (
     <Page className="h-full flex flex-col min-h-0">
       <Page.Header
         title="Request"
         subtitle="Create and manage all your shipment request"
+        actionDisabled={false}
         action={
-          <Button>
+          <Button
+            onClick={() => navigate("/a/request/create")}
+            // disabled={!UserState?.is_verified}
+          >
             <HiPlus /> Create Shipment Request
           </Button>
         }
@@ -99,6 +124,7 @@ const RequestScreen = () => {
                   shape="block"
                   size="sm"
                   variant="warning"
+                  onClick={() => navigate("/a/settings")}
                 >
                   Verify now
                 </Button>

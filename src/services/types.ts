@@ -137,6 +137,7 @@ export interface User {
   last_login_at?: string;
   last_activity_at?: string;
   is_deleted?: boolean;
+  avatar?: string;
 }
 
 export interface Usergroup {
@@ -381,4 +382,11 @@ export interface Notification {
   channel: string;
   status: string;
   created_at: string;
+}
+
+export interface Bank {
+  id: string;
+  name?: string;
+  payment_type?: string;
+  account_number?: string;
 }

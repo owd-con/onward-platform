@@ -1,4 +1,4 @@
-import { notificationApi } from './notification/api';
+import { notificationApi } from "./notification/api";
 import { authApi } from "./auth/api";
 import { chatApi } from "./chat/api";
 import { companyApi } from "./company/api";
@@ -6,13 +6,14 @@ import { locationApi } from "./location/api";
 import { orderApi } from "./order/api";
 import { orderBidApi } from "./order/bid/api";
 import { orderFreightApi } from "./order/freight/api";
-import { orderOfferApi } from "./order/offer/api";
 import { orderRequestApi } from "./order/request/api";
+import { orderOfferApi } from "./order/offer/api";
 import { paymentApi } from "./payment/api";
 import { pricingApi } from "./pricing/api";
 import { servicesApi } from "./services/api";
 import { servicesCategoryApi } from "./services/category/api";
 import { subscribeApi } from "./subscribe/api";
+import { uploaderApi } from "./uploader/api";
 import { userProfileApi } from "./user/profile/api";
 import { usergroupApi } from "./usergroup/api";
 
@@ -44,13 +45,14 @@ const apiMiddleware: Middleware[] = [
   servicesCategoryApi.middleware,
   orderApi.middleware,
   orderFreightApi.middleware,
-  userProfileApi.middleware,
   orderOfferApi.middleware,
+  userProfileApi.middleware,
   paymentApi.middleware,
   chatApi.middleware,
   orderBidApi.middleware,
   companyApi.middleware,
-  notificationApi.middleware
+  notificationApi.middleware,
+  uploaderApi.middleware,
 ];
 
 const store = configureStore({

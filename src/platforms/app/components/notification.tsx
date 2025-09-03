@@ -1,15 +1,19 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useNotification } from "@/services/notification/hooks";
 import { useEffect, useState } from "react";
-import EmptySection from "./empty";
-import { IconBoxReceipt } from "./vector";
-import { Button, Loading } from "@/components";
-import type { Notification } from "@/services/types";
-import clsx from "clsx";
-import { dateFormat } from "@/utils/common";
 import { useNavigate } from "react-router-dom";
+import { HiArrowLeft, HiBell } from "react-icons/hi2";
+import clsx from "clsx";
 
-const NotificationList = () => {
+import { useNotification } from "@/services/notification/hooks";
+import type { Notification } from "@/services/types";
+import { dateFormat } from "@/utils/common";
+
+import { Button, Divider, Loading } from "@/components";
+
+import { IconBoxReceipt } from "./vector";
+import EmptySection from "./empty";
+
+const NotificationList = ({ onClose }: { onClose?: () => void }) => {
   const navigate = useNavigate();
 
   const {
@@ -111,7 +115,13 @@ const NotificationList = () => {
   return (
     <div className="flex flex-col flex-1 h-full min-h-0">
       <div className="flex place-items-center place-content-between px-4 py-3 border-b border-base-300 ">
-        <div className="font-bold uppercase">notification</div>
+        <div className="font-bold capitalize flex place-items-center gap-2 text-sm">
+          <Button shape="circle" size="xs" onClick={() => onClose?.()}>
+            <HiArrowLeft />
+          </Button>
+          <Divider direction="horizontal" className="!w-2 !m-0" />
+          <HiBell className="h-5 w-5" /> notification
+        </div>
         <Button
           size="sm"
           variant="primary"

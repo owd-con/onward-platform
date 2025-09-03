@@ -1,4 +1,4 @@
-import { notificationApi } from './notification/api';
+import { notificationApi } from "./notification/api";
 import { combineReducers } from "@reduxjs/toolkit";
 import type { Reducer, UnknownAction } from "redux";
 
@@ -14,8 +14,8 @@ import { locationApi } from "./location/api";
 import { orderApi } from "./order/api";
 import { orderBidApi } from "./order/bid/api";
 import { orderFreightApi } from "./order/freight/api";
-import { orderOfferApi } from "./order/offer/api";
 import { orderRequestApi } from "./order/request/api";
+import { orderOfferApi } from "./order/offer/api";
 import { paymentApi } from "./payment/api";
 import { pricingApi } from "./pricing/api";
 import { servicesApi } from "./services/api";
@@ -24,6 +24,7 @@ import { subscribeApi } from "./subscribe/api";
 import { subscribeReducer } from "./subscribe/slice";
 import { tableApi } from "./table/api";
 import { tableReducer } from "./table/slice";
+import { uploaderApi } from "./uploader/api";
 import { userProfileApi } from "./user/profile/api";
 import { userProfileReducer } from "./user/profile/slice";
 import { usergroupApi } from "./usergroup/api";
@@ -31,7 +32,7 @@ import { utilsReducer } from "./utils/slice";
 
 // gabungkan semua API slice reducers
 const apiReducers = {
-[tableApi.reducerPath]: tableApi.reducer,
+  [tableApi.reducerPath]: tableApi.reducer,
   [locationApi.reducerPath]: locationApi.reducer,
   [servicesApi.reducerPath]: servicesApi.reducer,
   [pricingApi.reducerPath]: pricingApi.reducer,
@@ -39,16 +40,17 @@ const apiReducers = {
   [subscribeApi.reducerPath]: subscribeApi.reducer,
   [usergroupApi.reducerPath]: usergroupApi.reducer,
   [orderRequestApi.reducerPath]: orderRequestApi.reducer,
+  [orderOfferApi.reducerPath]: orderOfferApi.reducer,
   [servicesCategoryApi.reducerPath]: servicesCategoryApi.reducer,
   [orderApi.reducerPath]: orderApi.reducer,
   [orderFreightApi.reducerPath]: orderFreightApi.reducer,
   [chatApi.reducerPath]: chatApi.reducer,
   [userProfileApi.reducerPath]: userProfileApi.reducer,
-  [orderOfferApi.reducerPath]: orderOfferApi.reducer,
   [paymentApi.reducerPath]: paymentApi.reducer,
   [orderBidApi.reducerPath]: orderBidApi.reducer,
   [companyApi.reducerPath]: companyApi.reducer,
-  [notificationApi.reducerPath]: notificationApi.reducer
+  [notificationApi.reducerPath]: notificationApi.reducer,
+  [uploaderApi.reducerPath]: uploaderApi.reducer,
 };
 
 const sliceReducers = {

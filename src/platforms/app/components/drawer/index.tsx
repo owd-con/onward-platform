@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 
 import { useEnigmaUI } from "@/components";
 import BidDetailDrawer from "./bid";
-import OfferDetailDrawer from "./offer";
 import RequestDetailDrawer from "./request";
+import DetailOffer from "./request/detail.offer";
+import { useDispatch } from "react-redux";
+import { setFallback } from "@/services/utils/slice";
 
 export type DetailType = "request" | "offer" | "bid";
 export interface DetailIdentifier {
@@ -13,6 +15,9 @@ export interface DetailIdentifier {
 }
 
 export const useDrawerDetail = () => {
+  const dispatch = useDispatch();
+
+
   const { openDrawer, closeDrawer } = useEnigmaUI();
 
   const [showId, setShowId] = useState("");
@@ -30,6 +35,11 @@ export const useDrawerDetail = () => {
     setShowId("");
   };
 
+  const handleOnSucces = (type: string) => {
+    dispatch(setFallback(type));
+    handleClose(type);
+  };
+
   useEffect(() => {
     if (triggeredByShow.current && type) {
       triggeredByShow.current = false;
@@ -45,7 +55,7 @@ export const useDrawerDetail = () => {
           <BidDetailDrawer id={showId} onClose={() => handleClose("request")} />
         ),
         offer: (
-          <OfferDetailDrawer id={showId} onClose={() => handleClose("offer")} />
+          <DetailOffer id={showId} onClose={() => handleClose("offer")} onSuccess={() => handleOnSucces("offer")} />
         ),
       };
 
