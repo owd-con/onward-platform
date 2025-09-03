@@ -107,7 +107,12 @@ const AppRouter = () => {
       <aside className="w-64 bg-secondary border-r border-white hidden lg:flex flex-col space-y-5">
         <div className="flex flex-col items-center mt-4">
           <div className="bg-primary shadow rounded-full p-2 h-10 w-10">
-            <img src={Logo} alt="Logo" className="object-center" />
+            <img
+              src={Logo}
+              alt="Logo"
+              className="object-center cursor-pointer"
+              onClick={() => navigate("/")}
+            />
           </div>
         </div>
 

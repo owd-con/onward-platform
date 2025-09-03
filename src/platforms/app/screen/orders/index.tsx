@@ -12,9 +12,11 @@ import type { RootState } from "@/services/store";
 import { useSelector } from "react-redux";
 import { FooterAction } from "./section/footer.action";
 import TabOrderContent from "./section/tab.content";
+import { useSearchParams } from "react-router-dom";
 
 const OrderScreen = () => {
   const Company = useSelector((state: RootState) => state.userProfile.company);
+  const [params] = useSearchParams();
 
   const { getOrder, getOrderResult } = useOrder();
 
@@ -90,6 +92,15 @@ const OrderScreen = () => {
       ),
     },
   ];
+
+  useEffect(() => {
+    if (params.size > 0) {
+      const tx = params.get("status");
+      // const idx = params.get("id");
+      setTab(tx ?? "active");
+      // show({ id: idx as string, type: "bid" });
+    }
+  }, [params]);
 
   return (
     <Page className="h-full flex flex-col min-h-0">

@@ -116,10 +116,14 @@ const NotificationList = ({ onClose }: { onClose?: () => void }) => {
     <div className="flex flex-col flex-1 h-full min-h-0">
       <div className="flex place-items-center place-content-between px-4 py-3 border-b border-base-300 ">
         <div className="font-bold capitalize flex place-items-center gap-2 text-sm">
-          <Button shape="circle" size="xs" onClick={() => onClose?.()}>
-            <HiArrowLeft />
-          </Button>
-          <Divider direction="horizontal" className="!w-2 !m-0" />
+          {onClose && (
+            <>
+              <Button shape="circle" size="xs" onClick={() => onClose?.()}>
+                <HiArrowLeft />
+              </Button>
+              <Divider direction="horizontal" className="!w-2 !m-0" />
+            </>
+          )}
           <HiBell className="h-5 w-5" /> notification
         </div>
         <Button

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { HiPlus } from "react-icons/hi2";
 import { useSelector } from "react-redux";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { Alert, Button, Tabs, type TabsItem } from "@/components";
 import { IconBoxWing } from "@/assets/icons";
@@ -22,7 +22,7 @@ import TabCompleteContent from "./section/tab.complete";
 const RequestScreen = () => {
   const UserState = useSelector((state: RootState) => state.userProfile.user);
   const navigate = useNavigate();
-  const location = useLocation();
+  const [params] = useSearchParams();
 
   const { show } = useDrawerDetail();
   const fallback = useSelector((state: RootState) => state.utils?.fallback);
@@ -66,18 +66,17 @@ const RequestScreen = () => {
   ];
 
   useEffect(() => {
-    if (location?.state?.from === "notification") {
-      show({ id: location?.state?.id as string, type: "request" });
-    }
-  }, [location]);
-
-  useEffect(() => {
-    showBidCount();
-  }, []);
-
-  useEffect(() => {
     showBidCount();
   }, [fallback]);
+
+  useEffect(() => {
+    if (params.size > 0) {
+      const tx = params.get("status");
+      const idx = params.get("id");
+      setTab(tx ?? "active");
+      show({ id: idx as string, type: "request" });
+    }
+  }, [params]);
 
   return (
     <Page className="h-full flex flex-col min-h-0">
