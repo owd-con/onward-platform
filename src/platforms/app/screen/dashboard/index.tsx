@@ -20,6 +20,7 @@ import TabRequestContent from "./section/tab.request";
 import CountCard from "../../components/countCard";
 import { Page } from "../../components/layout";
 import MapContainer from "../../components/maps/maps";
+import TabBidsContent from "./section/tab.bid";
 
 const DashboardScreen = () => {
   const UserState = useSelector((state: RootState) => state.auth.session);
@@ -40,38 +41,41 @@ const DashboardScreen = () => {
       icon: <HiDocumentText size={30} className="text-base-content/80" />,
       title: "Active Request",
       count: data?.summary?.active_request ?? 0,
-      visible: UserState?.user.usergroup_name === "shipper",
+      // visible: UserState?.user.usergroup_name === "shipper",
+      visible: UserState?.user.usergroup_name !== "carrier",
     },
     {
       icon: <HiDocumentText size={30} className="text-base-content/80" />,
       title: "Submitted Bids",
       count: data?.summary?.submitted_bids ?? 0,
-      visible: UserState?.user.usergroup_name === "carrier",
+      // visible: UserState?.user.usergroup_name === "carrier",
+      visible: UserState?.user.usergroup_name !== "shipper",
     },
     {
       icon: <IconReceiptDone className="h-[30px] w-[30px]" />,
       title: "Active Orders",
       count: data?.summary?.active_orders ?? 0,
+      // visible: UserState?.user.usergroup_name === "shipper",
+      visible: UserState?.user.usergroup_name !== "carrier",
     },
     {
       icon: <IconHub className="h-[30px] w-[30px]" />,
-      title:
-        UserState?.user.usergroup_name === "carrier"
-          ? "Winning Bid"
-          : "Complete Bid",
-      count: data?.summary?.completed_bid ?? 0,
+      title: "Complete Bid",
+      count: (data?.summary?.complete_bid || data?.summary?.completed_bid) ?? 0,
     },
     {
       icon: <IconReceiptUnpaid className="h-[30px] w-[30px]" />,
       title: "Unpaid Invoice",
       count: data?.summary?.unpaid_invoice ?? 0,
-      visible: UserState?.user.usergroup_name === "shipper",
+      // visible: UserState?.user.usergroup_name === "shipper",
+      visible: UserState?.user.usergroup_name !== "carrier",
     },
     {
       icon: <IconInvoiceCheck className="h-[30px] w-[30px]" />,
-      title: "Completed Orders",
-      count: data?.summary?.complete_order ?? 0,
-      visible: UserState?.user.usergroup_name === "carrier",
+      title: "Total Request",
+      count: data?.summary?.total_request ?? 0,
+      // visible: UserState?.user.usergroup_name === "carrier",
+      visible: UserState?.user.usergroup_name !== "shipper",
     },
   ];
 
@@ -86,19 +90,19 @@ const DashboardScreen = () => {
           onMouseEnter={(item) => mapFocus(item)}
         />
       ),
-      visible: UserState?.user.usergroup_name === "shipper",
+      visible: UserState?.user.usergroup_name !== "carrier",
     },
     {
       label: "Submitted Bids",
       value: "bids",
       content: (
-        <TabOrderContent
-          data={data?.active_order ?? []}
+        <TabBidsContent
+          data={data?.submitted_bids ?? []}
           result={getOrderDashboardResult}
           onMouseEnter={(item) => mapFocus(item)}
         />
       ),
-      visible: UserState?.user.usergroup_name === "carrier",
+      visible: UserState?.user.usergroup_name !== "shipper",
     },
     {
       label: "Active Order",

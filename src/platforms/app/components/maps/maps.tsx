@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ArcLayer } from "@deck.gl/layers";
 import { MapboxOverlay as DeckOverlay } from "@deck.gl/mapbox";
 import mapboxgl from "mapbox-gl";
@@ -6,6 +7,7 @@ import { useEffect, useMemo, useRef, type FC } from "react";
 import CardOrderRequest from "./card.detail.dashboard";
 import type { MapContentProps } from "./helper";
 import CardOrderDetail from "./card.detail.order";
+import type { PricingOffer } from "@/services/types";
 
 mapboxgl.accessToken =
   "pk.eyJ1IjoiZW52aW9pZCIsImEiOiJja3g0bWx5NjgwN3MwMm9wYXB0cnpxdm43In0.F4GEDaOI0_o6fwWkL2r0lQ";
@@ -32,6 +34,14 @@ const MapContainer: FC<MapContentProps> = ({ data, selectedData, render }) => {
     }>
   >([]);
 
+  function isPricingOffer(item: any): item is PricingOffer {
+    return (item as PricingOffer).request !== undefined;
+  }
+
+  const dataActive = isPricingOffer(selectedData)
+    ? selectedData.request
+    : selectedData;
+
   // add near your other refs
   const sourceMarkerRef = useRef<mapboxgl.Marker | null>(null);
   const targetMarkerRef = useRef<mapboxgl.Marker | null>(null);
@@ -51,21 +61,40 @@ const MapContainer: FC<MapContentProps> = ({ data, selectedData, render }) => {
   // Build arc objects whenever data changes
   const arcs = useMemo(() => {
     const items =
-      data?.map((order) => ({
-        id: order.id ?? "",
-        code: order.code ?? "",
-        origin: order.origin?.alias_name ?? "",
-        destination: order.destination?.alias_name ?? "",
-        mode: order.service?.mode ?? "",
-        source: [order.origin?.longitude ?? 0, order.origin?.latitude ?? 0] as [
-          number,
-          number
-        ],
-        target: [
-          order.destination?.longitude ?? 0,
-          order.destination?.latitude ?? 0,
-        ] as [number, number],
-      })) ?? [];
+      // data?.map((order) => ({
+      //   id: order.id ?? "",
+      //   code: order.code ?? "",
+      //   origin: order.origin?.alias_name ?? "",
+      //   destination: order.destination?.alias_name ?? "",
+      //   mode: order.service?.mode ?? "",
+      //   source: [order.origin?.longitude ?? 0, order.origin?.latitude ?? 0] as [
+      //     number,
+      //     number
+      //   ],
+      //   target: [
+      //     order.destination?.longitude ?? 0,
+      //     order.destination?.latitude ?? 0,
+      //   ] as [number, number],
+      // })) ?? [];
+      data?.map((item) => {
+        const d = isPricingOffer(item) ? item.request : item;
+
+        return {
+          id: item.id ?? "",
+          code: d?.code ?? "",
+          origin: d?.origin?.alias_name ?? "",
+          destination: d?.destination?.alias_name ?? "",
+          mode: d?.service?.mode ?? "",
+          source: [d?.origin?.longitude ?? 0, d?.origin?.latitude ?? 0] as [
+            number,
+            number
+          ],
+          target: [
+            d?.destination?.longitude ?? 0,
+            d?.destination?.latitude ?? 0,
+          ] as [number, number],
+        };
+      }) ?? [];
     arcsRef.current = items;
     return items;
   }, [data]);
@@ -193,14 +222,14 @@ const MapContainer: FC<MapContentProps> = ({ data, selectedData, render }) => {
 
     clearMarkers();
 
-    if (selectedData?.origin && selectedData?.destination) {
+    if (dataActive?.origin && dataActive?.destination) {
       const source: [number, number] = [
-        selectedData.origin.longitude ?? 0,
-        selectedData.origin.latitude ?? 0,
+        dataActive.origin.longitude ?? 0,
+        dataActive.origin.latitude ?? 0,
       ];
       const target: [number, number] = [
-        selectedData.destination.longitude ?? 0,
-        selectedData.destination.latitude ?? 0,
+        dataActive.destination.longitude ?? 0,
+        dataActive.destination.latitude ?? 0,
       ];
 
       // Ignore if coords are zeroed
@@ -226,7 +255,7 @@ const MapContainer: FC<MapContentProps> = ({ data, selectedData, render }) => {
         // also refresh layer highlighting
         if (deckRef.current) {
           deckRef.current.setProps({
-            layers: [buildArcLayer(selectedData.id)],
+            layers: [buildArcLayer(dataActive.id)],
           });
         }
 
@@ -270,15 +299,15 @@ const MapContainer: FC<MapContentProps> = ({ data, selectedData, render }) => {
 
   return (
     <div ref={mapContainer} className="w-full h-full overflow-hidden">
-      {render === "dashboard" && selectedData?.id && (
+      {render === "dashboard" && dataActive?.id && (
         <div className="absolute z-50 bottom-2 translate-x-1/4 opacity-80">
-          <CardOrderRequest data={selectedData ?? {}} />
+          <CardOrderRequest data={dataActive ?? {}} />
         </div>
       )}
 
       {render === "order" && selectedData?.id && (
         <div className="absolute z-50 bottom-2 opacity-80 flex-1 flex w-full p-6">
-          <CardOrderDetail data={selectedData ?? {}} />
+          <CardOrderDetail data={dataActive ?? {}} />
         </div>
       )}
     </div>
