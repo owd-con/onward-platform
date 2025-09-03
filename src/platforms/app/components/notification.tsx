@@ -50,7 +50,7 @@ const NotificationList = ({ onClose }: { onClose?: () => void }) => {
 
   useEffect(() => {
     if (Auth?.authenticated) {
-      getNotification();
+      getNotification({order_by: '-created_at'});
     }
   }, [
     Auth,
