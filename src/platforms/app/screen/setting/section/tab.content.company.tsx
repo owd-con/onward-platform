@@ -29,7 +29,7 @@ const initialFiles: PayloadCompanyFiles = {
 const TabContentCompany = () => {
   const Company = useSelector((state: RootState) => state.userProfile.company);
   const Form = useSelector((state: RootState) => state.form);
-  const { upload, cancel, progress, isUploading, error } =
+  const { upload, progress, isUploading } =
     usePresignedUploader("company");
   const { showToast } = useEnigmaUI();
 
@@ -38,7 +38,6 @@ const TabContentCompany = () => {
 
   const { getServicesList, getServicesListResult } = useServices();
 
-  const [avatar, setAvatar] = useState<string | null>(null);
   const [serviceType, setServiceType] = useState<ServiceType[]>([]);
   const [operationArea, setOperationArea] = useState<Area[]>([]);
   const [files, setFiles] = useState<PayloadCompanyFiles>(initialFiles);

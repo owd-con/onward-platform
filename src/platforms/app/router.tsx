@@ -5,7 +5,6 @@ import {
   HiClipboardDocument,
   HiClipboardDocumentList,
   HiDocumentText,
-  HiMiniBuildingOffice,
   HiMiniCreditCard,
   HiRectangleGroup,
 } from "react-icons/hi2";

@@ -1,9 +1,9 @@
 import { type FC, useEffect, useState } from "react";
-import { HiArrowLeft, HiChatBubbleLeftRight, HiCheck, HiXMark } from "react-icons/hi2";
+import { HiChatBubbleLeftRight, HiCheck, HiXMark } from "react-icons/hi2";
 
 import type { OrderRequest, PricingOffer } from "@/services/types";
 
-import { Button, Modal, useEnigmaUI } from "@/components";
+import { Button } from "@/components";
 import { currencyFormat } from "@/utils/common";
 
 import { statusBadge } from "../../utils";

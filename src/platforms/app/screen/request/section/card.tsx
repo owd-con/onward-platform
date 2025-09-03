@@ -12,7 +12,6 @@ import { currencyFormat, postedAgo } from "@/utils/common";
 import { useDrawerDetail } from "@/platforms/app/components/drawer";
 import RouteLine from "@/platforms/landing/components/ui/routeLine";
 import { modaIcon, statusBadge } from "@/platforms/app/components/utils";
-import { useOrderBid } from "@/services/order/bid/hooks";
 import { HiChatBubbleLeftRight } from "react-icons/hi2";
 import { useNavigate } from "react-router-dom";
 import FormBank from "../form/bank";

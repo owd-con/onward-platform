@@ -9,7 +9,7 @@ import { useSelector } from "react-redux";
 const TabContentProfile = () => {
   const User = useSelector((state: RootState) => state.userProfile.user);
   const Form = useSelector((state: RootState) => state.form);
-  const { upload, cancel, progress, isUploading, error } =
+  const { upload, progress, isUploading, error } =
     usePresignedUploader("avatar");
   const { showToast } = useEnigmaUI();
 
