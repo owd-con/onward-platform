@@ -15,7 +15,7 @@ mapboxgl.accessToken =
 const DEFAULT_VIEW = {
   center: [118.005351, -2.325613] as [number, number],
   zoom: 3,
-  pitch: 60,
+  pitch: 50,
 };
 
 const MapContainer: FC<MapContentProps> = ({
@@ -85,7 +85,7 @@ const MapContainer: FC<MapContentProps> = ({
         const d = isPricingOffer(item) ? item.request : item;
 
         return {
-          id: item.id ?? "",
+          id: d?.id ?? "",
           code: d?.code ?? "",
           origin: d?.origin?.alias_name ?? "",
           destination: d?.destination?.alias_name ?? "",
