@@ -1,6 +1,7 @@
 import { Button, Divider, Input } from "@/components";
 import { useAuth } from "@/services/auth/hooks";
 import type { RootState } from "@/services/store";
+import { makeUrl } from "@/utils/url";
 import { useEffect, useState } from "react";
 
 import { useSelector } from "react-redux";
@@ -34,13 +35,19 @@ const LoginPage = () => {
 
   return (
     <div className="mx-auto flex lg:w-6xl w-full h-screen my-8 px-2">
-      <div className="w-full lg:w-1/3 h-full flex place-content-center flex-col pe-0 lg:pe-8">
+      <div className="w-full lg:w-2/5 h-full flex py-15 flex-col pe-0 lg:pe-8">
         <h3 className="text-4xl font-bold mb-5">Welcome back!</h3>
         <p className="text-lg">
           Ship to over 35 country globally with our trusted Carriers.
         </p>
         <Divider />
-        <div className="space-y-5 mb-3">
+        <form
+          className="space-y-5 mb-3"
+          onSubmit={(e) => {
+            e.preventDefault();
+            doLogin();
+          }}
+        >
           <Input
             label="Email"
             placeholder="your@email.com"
@@ -67,10 +74,25 @@ const LoginPage = () => {
           />
           <Button
             shape="block"
-            onClick={doLogin}
             isLoading={createAuthLoginResult?.isLoading}
+            type="submit"
           >
             Login
+          </Button>
+        </form>
+        <div className="flex items-center text-sm">
+          <Button
+            className="!p-0"
+            styleType="link"
+            onClick={() =>
+              navigate(
+                makeUrl("/auth/lost-password", {
+                  fallback: redirectTo,
+                })
+              )
+            }
+          >
+            Forgot password?
           </Button>
         </div>
       </div>

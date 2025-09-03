@@ -43,10 +43,6 @@ const ConnectRequestScreen = () => {
       <div className="mb-5 mx-auto w-full lg:w-5xl h-full flex flex-col place-items-center place-content-center gap-5 ">
         <div className="bg-base-100 p-6 w-full lg:w-3xl shadow-md rounded-lg ">
           <div className="text-5xl font-bold mb-2">{t("hero.cta")}</div>
-          <div className="text-base font-normal leading-7 mb-5">
-            Create a request so that our team can provide you a tailor-made
-            offer.
-          </div>
           <Divider />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 mb-4">
             <Input
@@ -109,7 +105,13 @@ const ConnectRequestScreen = () => {
             </Button>
 
             <span className="text-sm leading-5">
-              By submitting a form, you agree with our Privacy Policy
+              By submitting a form, you agree with our{" "}
+              <span
+                onClick={() => window.open("/privacy-policy", "_blank")}
+                className="cursor-pointer underline font-semibold"
+              >
+                Privacy Policy
+              </span>
             </span>
           </div>
         </div>

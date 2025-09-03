@@ -1,14 +1,17 @@
 import { Button, Input, Radio, Steps } from "@/components";
 import { useAuth } from "@/services/auth/hooks";
+import type { RootState } from "@/services/store";
 import type { Usergroup } from "@/services/types";
 import { useUsergroup } from "@/services/usergroup/hooks";
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 const SignUpScreen = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [params] = useSearchParams();
+  const Form = useSelector((state: RootState) => state.form);
 
   const redirectTo = params.get("fallback") || "/a/dashboard"; // default ke dashboard
 
@@ -68,9 +71,8 @@ const SignUpScreen = () => {
       usergroup_id: usergroup?.id,
       password,
       confirm_password: cp,
-      url: "https://onward.id/user/verification?token=%token%",
+      url: `${import.meta.env.VITE_APP_URL}verification?token=%token%`,
     };
-
     if (id) {
       payload.social_id = id;
     }
@@ -103,16 +105,6 @@ const SignUpScreen = () => {
     setId(state?.social_id);
   }, [location]);
 
-  const isStep0Valid = () => {
-    if (!fn || !ln || !phone || !email || !username) return false;
-    if (!id) {
-      // kalau bukan social login → password wajib
-      if (!password || !cp) return false;
-      if (password !== cp) return false;
-    }
-    return true;
-  };
-
   useEffect(() => {
     if (step === 1) {
       getUsergroup();
@@ -140,67 +132,11 @@ const SignUpScreen = () => {
             <Steps
               className="text-sm"
               activeClassName="!text-primary"
-              steps={[{ label: "Setup Profile" }, { label: "Choose Role" }]}
+              steps={[{ label: "Choose Role " }, { label: "Setup Profile" }]}
               current={step}
             />
           )}
           {step === 0 && (
-            <div className="py-20">
-              <div className="text-xl lg:text-4xl text-center font-bold leading-10 mb-3">
-                Let's setup your account
-              </div>
-              <div className="text-lg text-center font-normal leading-7 mb-5">
-                Provide the primary contact and login credentials for your
-                account.
-              </div>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3">
-                <Input
-                  label="first name"
-                  value={fn}
-                  onChange={(e) => setFn(e.target.value)}
-                />
-                <Input
-                  label="last name"
-                  value={ln}
-                  onChange={(e) => setLn(e.target.value)}
-                />
-                <Input
-                  label="phone"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                />
-              </div>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                <Input
-                  label="email"
-                  disabled={!!id}
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-                <Input
-                  label="username"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                />
-                <Input
-                  label="password"
-                  type="password"
-                  required={!id}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-                <Input
-                  label="confirm password"
-                  required={!id}
-                  value={cp}
-                  type="password"
-                  onChange={(e) => setCp(e.target.value)}
-                />
-              </div>
-            </div>
-          )}
-
-          {step === 1 && (
             <div className="py-20">
               <div className="text-xl lg:text-4xl text-center font-bold leading-10 mb-3">
                 How will you use Onward?
@@ -245,6 +181,74 @@ const SignUpScreen = () => {
                     />
                   </div>
                 ))}
+              </div>
+            </div>
+          )}
+
+          {step === 1 && (
+            <div className="py-20">
+              <div className="text-xl lg:text-4xl text-center font-bold leading-10 mb-3">
+                Let's setup your account
+              </div>
+              <div className="text-lg text-center font-normal leading-7 mb-5">
+                Provide the primary contact and login credentials for your
+                account.
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3">
+                <Input
+                  required
+                  label="first name"
+                  value={fn}
+                  onChange={(e) => setFn(e.target.value)}
+                  error={Form?.errors?.first_name as string}
+                />
+                <Input
+                  required
+                  label="last name"
+                  value={ln}
+                  onChange={(e) => setLn(e.target.value)}
+                  error={Form?.errors?.last_name as string}
+                />
+                <Input
+                  required
+                  label="email"
+                  disabled={!!id}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  error={Form?.errors?.email as string}
+                />
+                <Input
+                  required
+                  label="username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  error={Form?.errors?.username as string}
+                />
+                <Input
+                  required
+                  label="phone"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  error={Form?.errors?.phone as string}
+                />
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <Input
+                  label="password"
+                  type="password"
+                  required={!id}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  error={Form?.errors?.password as string}
+                />
+                <Input
+                  label="confirm password"
+                  required={!id}
+                  value={cp}
+                  type="password"
+                  onChange={(e) => setCp(e.target.value)}
+                  error={Form?.errors?.confirm_password as string}
+                />
               </div>
             </div>
           )}
@@ -301,7 +305,7 @@ const SignUpScreen = () => {
                 onClick={() =>
                   step === 0 ? setStep(step + 1) : handleSubmit()
                 }
-                disabled={step === 0 && !isStep0Valid()}
+                disabled={step === 0 && !usergroup}
               >
                 Next
               </Button>

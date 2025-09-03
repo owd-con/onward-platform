@@ -31,7 +31,7 @@ const routes: RouteConfig[] = Object.values(pages).flatMap(
 );
 
 const AuthRouter = () => {
-  const navigation = useNavigate();
+  const navigate = useNavigate();
   const location = useLocation();
 
   const hideLayout = location.pathname === "/auth/signup";
@@ -39,22 +39,22 @@ const AuthRouter = () => {
   const menuItems: MenuItem[] = [
     {
       label: "Beranda",
-      onClick: () => navigation("/"),
+      onClick: () => navigate("/"),
       active: !!useMatch("/"),
     },
     {
       label: "Tentang Kami",
-      onClick: () => navigation("/about-us"),
+      onClick: () => navigate("/about-us"),
       active: !!useMatch("/about-us"),
     },
     {
       label: "Onward Connect",
-      onClick: () => navigation("/connect"),
+      onClick: () => navigate("/connect"),
       active: !!useMatch("/connect"),
     },
     {
       label: "FAQ",
-      onClick: () => navigation("/faq"),
+      onClick: () => navigate("/faq"),
       active: !!useMatch("/faq"),
     },
   ];
@@ -65,7 +65,12 @@ const AuthRouter = () => {
         <div className="mx-auto flex lg:w-6xl w-full items-center ">
           <Navbar.MobileToggle items={menuItems} />
           <Navbar.Brand>
-            <img src="/images/logogram.png" alt="onward" className="h-12" />
+            <img
+              src="/images/logogram.png"
+              alt="onward"
+              className="h-12 cursor-pointer"
+              onClick={() => navigate("/")}
+            />
           </Navbar.Brand>
           <Navbar.Navigation>
             {!hideLayout && (
@@ -119,11 +124,11 @@ const AuthRouter = () => {
             </div>
           </div>
           <div className="flex flex-col lg:flex-row lg:gap-10 place-items-center text-sm opacity-50 ">
-            <div className="flex gap-4 order-first lg:order-last">
+            {/* <div className="flex gap-4 order-first lg:order-last">
               <span>Privacy Policy</span>
               <span>Terms of Service</span>
               <span>Cookies Settings</span>
-            </div>
+            </div> */}
             <span className="order-last lg:order-none">
               © 2025 Onward. All rights reserved.
             </span>

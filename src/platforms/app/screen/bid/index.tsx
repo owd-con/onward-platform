@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { HiDocumentText } from "react-icons/hi2";
 import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { Alert, Button, Tabs, type TabsItem } from "@/components";
 import { IconHub } from "@/assets/icons";
@@ -17,11 +17,15 @@ import { labelIndicator } from "../../components/utils";
 import TabBidPool from "./section/tab.pool";
 import TabBidSubmitted from "./section/tab.submitted";
 import TabBidWinning from "./section/tab.winning";
+import { useDrawerDetail } from "../../components/drawer";
 
 const BidScreen = () => {
   const Profile = useSelector((state: RootState) => state.userProfile);
   const fallback = useSelector((state: RootState) => state.utils?.fallback);
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+
+  const { show } = useDrawerDetail();
 
   const { showBidCount, showBidCountResult } = useOrderBid();
   const [tab, setTab] = useState("active");
@@ -67,6 +71,15 @@ const BidScreen = () => {
   useEffect(() => {
     showBidCount();
   }, [fallback]);
+
+  useEffect(() => {
+    if (params.size > 0) {
+      const tx = params.get("status");
+      const idx = params.get("id");
+      setTab(tx ?? "active");
+      show({ id: idx as string, type: "bid" });
+    }
+  }, [params]);
 
   return (
     <Page className="h-full flex flex-col min-h-0">
