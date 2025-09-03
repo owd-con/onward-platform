@@ -12,6 +12,7 @@ import { pricingApi } from "./pricing/api";
 import { servicesApi } from "./services/api";
 import { servicesCategoryApi } from "./services/category/api";
 import { subscribeApi } from "./subscribe/api";
+import { uploaderApi } from "./uploader/api";
 import { userProfileApi } from "./user/profile/api";
 import { usergroupApi } from "./usergroup/api";
 
@@ -49,6 +50,7 @@ const apiMiddleware: Middleware[] = [
   chatApi.middleware,
   orderBidApi.middleware,
   companyApi.middleware,
+  uploaderApi.middleware,
 ];
 
 const store = configureStore({

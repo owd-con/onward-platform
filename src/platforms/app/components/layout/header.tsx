@@ -1,10 +1,10 @@
-import React, { useEffect, type FC, type ReactNode } from "react";
+import React, { type FC, type ReactNode } from "react";
 import { useSelector } from "react-redux";
 import clsx from "clsx";
 
-import { useUserProfile } from "@/services/user/profile/hooks";
 import type { RootState } from "@/services/store";
-import { Alert } from "@/components";
+import { Alert, Button } from "@/components";
+import { useNavigate } from "react-router-dom";
 
 interface HeaderProps {
   className?: string;
@@ -25,15 +25,15 @@ const Header: FC<HeaderProps> = ({
   subtitleClassName,
   title,
   titleClassName,
-  children
+  children,
 }) => {
-  const UserState = useSelector((state: RootState) => state.userProfile.user);
+  const Profile = useSelector((state: RootState) => state.userProfile);
+  const navigate = useNavigate();
 
-  const { getMe } = useUserProfile();
-
-  useEffect(() => {
-    getMe();
-  }, []);
+  const isVerify =
+    Profile?.user?.usergroup?.name === "carrier"
+      ? Profile.company?.is_verified
+      : Profile.user?.is_verified;
 
   return (
     <div
@@ -42,18 +42,30 @@ const Header: FC<HeaderProps> = ({
         className
       )}
     >
-      {!UserState?.is_verified && (
+      {!isVerify && (
         <Alert
           className="border-s-10 !border-s-warning !text-warning-content mb-3"
           appearance="soft"
           variant="warning"
           message={
             <span>
-              Your profile didn’t complete. Please{" "}
-              <a className="font-bold underline cursor-pointer">
-                complete your profile
-              </a>{" "}
-              to start Bidding our Shipper’s request"
+              {Profile?.user?.usergroup?.name === "carrier"
+                ? "Your business profile didn’t complete. Please "
+                : "Your profile didn’t complete. Please "}
+              <Button
+                variant="secondary"
+                styleType="link"
+                className="!text-warning-content !p-0 font-bold"
+                size="sm"
+                onClick={() => navigate("/a/settings")}
+              >
+                {Profile?.user?.usergroup?.name === "carrier"
+                  ? "complete your business profile"
+                  : "complete your profile"}
+              </Button>
+              {Profile?.user?.usergroup?.name === "carrier"
+                ? " to start Bidding our Shipper’s request"
+                : " to create shipment requests and manage orders."}
             </span>
           }
         />
@@ -81,8 +93,7 @@ const Header: FC<HeaderProps> = ({
         <div>
           {action && React.isValidElement(action)
             ? React.cloneElement(action, {
-                disabled:
-                  actionDisabled || UserState?.is_verified ? false : true,
+                disabled: actionDisabled || isVerify ? false : true,
               }) // ✅ inject disabled
             : action}
         </div>

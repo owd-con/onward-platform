@@ -1,9 +1,6 @@
-import clsx from "clsx";
-import type { FC, JSX } from "react";
 import { HiPlus } from "react-icons/hi2";
 
-import { IconPlane, IconShipFill, IconShippingFast } from "@/assets/icons";
-import { Badge, Button, type BadgeVariant } from "@/components";
+import { Button } from "@/components";
 import LoadingDock from "@/platforms/app/components/loading";
 import {
   IconBoxReceipt,
@@ -12,29 +9,16 @@ import {
 import { dateFormat } from "@/utils/common";
 import EmptySection from "../../../components/empty";
 import type { TabContentProps } from "./helper";
+import type { OrderRequest } from "@/services/types";
+import { useNavigate } from "react-router-dom";
+import { modaIcon, statusBadge } from "@/platforms/app/components/utils";
 
-const TabOrderContent: FC<TabContentProps> = ({
+const TabOrderContent = ({
   data,
   result,
   onMouseEnter,
-}) => {
-  const icon: Record<string, JSX.Element> = {
-    ROAD: <IconShippingFast className="h-5 w-5" />,
-    SEA: <IconShipFill className="h-5 w-5" />,
-    AIR: <IconPlane className="h-5 w-5" />,
-  };
-
-  const iconBadge: Record<string, string> = {
-    ROAD: "bg-primary",
-    AIR: "bg-accent",
-    SEA: "bg-info",
-  };
-
-  const badge: Record<string, string> = {
-    new: "info",
-    on_pickup: "accent",
-    on_delivery: "primary",
-  };
+}: TabContentProps<OrderRequest>) => {
+  const navigate = useNavigate();
 
   if (result?.isFetching || result?.isLoading) {
     return <LoadingDock />;
@@ -50,6 +34,7 @@ const TabOrderContent: FC<TabContentProps> = ({
             styleType="link"
             variant="primary"
             className="text-primary items-center font-normal"
+            onClick={() => navigate("/a/request")}
           >
             <HiPlus />
             Create new request
@@ -71,14 +56,8 @@ const TabOrderContent: FC<TabContentProps> = ({
           >
             <div className="flex place-content-between mb-2">
               <div className="flex place-items-center gap-2">
-                <div
-                  className={clsx(
-                    "h-9 w-9 flex place-items-center place-content-center text-base-100 rounded",
-                    iconBadge[d?.service?.mode ?? "ROAD"]
-                  )}
-                >
-                  {icon[d?.service?.mode ?? "ROAD"]}
-                </div>
+                {modaIcon(d?.service?.mode as string, "sm")}
+
                 <div>
                   <div className="text-sm font-semibold leading-5 text-base-content/70">
                     Order ID:
@@ -88,16 +67,7 @@ const TabOrderContent: FC<TabContentProps> = ({
                   </div>
                 </div>
               </div>
-              <div className="">
-                <Badge
-                  variant={badge[d?.document_status ?? "new"] as BadgeVariant}
-                  appearance="soft"
-                  className="capitalize"
-                  size="sm"
-                >
-                  {d?.document_status}
-                </Badge>
-              </div>
+              <div>{statusBadge((d?.document_status as string) ?? "new")}</div>
             </div>
             <div className="flex place-content-between space-y-2">
               <div className="w-2/3">

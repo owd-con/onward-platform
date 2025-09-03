@@ -1,16 +1,16 @@
-import type { OrderRequest } from "@/services/types";
+import type { OrderRequest, PricingOffer } from "@/services/types";
 
 export type MapContentProps = {
-  data: OrderRequest[] | null;
+  data: OrderRequest[] | PricingOffer[] | null;
   render?: string;
   result: {
     isLoading: boolean;
     isFetching: boolean;
     isSuccess: boolean;
   };
-  selectedData: OrderRequest | null;
+  selectedData: OrderRequest | PricingOffer | null;
 };
 
 export type CardOrderRequestProps = {
-  data: OrderRequest;
+  data: OrderRequest | PricingOffer;
 };

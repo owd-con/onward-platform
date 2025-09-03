@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { modaIcon, statusBadge } from "@/platforms/app/components/utils";
 import RouteLine from "@/platforms/landing/components/ui/routeLine";
-import type { Route } from "@/services/types";
+import type { PricingOffer, Route } from "@/services/types";
 import { postedAgo } from "@/utils/common";
 import clsx from "clsx";
 import type { FC } from "react";
@@ -8,11 +9,17 @@ import { fieldType } from "../../screen/request/section/helper";
 import type { CardOrderRequestProps } from "./helper";
 
 const CardOrderRequest: FC<CardOrderRequestProps> = ({ data }) => {
-  const statusLabel = data?.status
-    ? data?.status === "offered" && data?.is_shipper_accepted
+  function isPricingOffer(item: any): item is PricingOffer {
+    return (item as PricingOffer).request !== undefined;
+  }
+
+  const d = isPricingOffer(data) ? data.request : data;
+
+  const statusLabel = d?.status
+    ? d?.status === "offered" && d.is_shipper_accepted
       ? "waiting carrier approval"
       : data?.status
-    : data?.document_status;
+    : d?.document_status;
 
   return (
     <div className="border shadow-xs rounded-xl border-base-300 bg-base-100 overflow-hidden">
@@ -26,10 +33,10 @@ const CardOrderRequest: FC<CardOrderRequestProps> = ({ data }) => {
 
         <div className="grid grid-cols-8 items-center ">
           <div className="row-span-2 hidden lg:block ">
-            {modaIcon(data?.service?.mode as string, "lg")}
+            {modaIcon(d?.service?.mode as string, "lg")}
           </div>
           <div className="col-span-8 lg:col-span-7 grid lg:grid-cols-3 grid-cols-2">
-            {fieldType(data).map((field, ix) => (
+            {fieldType(d).map((field, ix) => (
               <div
                 className={clsx(
                   "px-3 py-1 border-s border-base-300",
@@ -52,8 +59,8 @@ const CardOrderRequest: FC<CardOrderRequestProps> = ({ data }) => {
           <RouteLine
             routes={
               [
-                { area: { ...data?.origin } },
-                { area: { ...data?.destination } },
+                { area: { ...d?.origin } },
+                { area: { ...d?.destination } },
               ] as Route[]
             }
           />

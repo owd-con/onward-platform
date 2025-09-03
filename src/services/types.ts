@@ -137,6 +137,7 @@ export interface User {
   last_login_at?: string;
   last_activity_at?: string;
   is_deleted?: boolean;
+  avatar?: string;
 }
 
 export interface Usergroup {
@@ -185,9 +186,11 @@ export interface ServiceType {
 export interface OrderDashboard {
   summary?: {
     active_request?: number;
+    total_request?: number;
     submitted_bids?: number;
     active_orders?: number;
     completed_bid?: number;
+    complete_bid?: number;
     unpaid_invoice?: number;
     complete_order?: number;
   };
@@ -354,7 +357,7 @@ export interface FreightTerm {
 
 // ---------- Pricing Offer ----------
 export interface PricingOffer {
-  id: string;
+  id?: string;
   request_id?: string;
   company?: Company | null;
   price?: number;
