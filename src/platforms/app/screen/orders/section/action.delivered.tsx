@@ -32,7 +32,6 @@ const DeliveredLegModal = ({
   const [files, setFiles] = useState<File[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
   const [uploadedUrls, setUploadedUrls] = useState<string[]>([]);
-  const [success, setSuccess] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -106,8 +105,6 @@ const DeliveredLegModal = ({
         proofUrls,
         receivedBy: receivedBy.trim(),
       });
-
-      setSuccess(true);
     } catch (err) {
       if (import.meta.env.DEV) console.error("Delivered action failed:", err);
     } finally {

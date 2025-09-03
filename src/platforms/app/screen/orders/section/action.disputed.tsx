@@ -30,7 +30,6 @@ const DisputedLegModal = ({
   const [reason, setReason] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
-  const [uploadedUrls, setUploadedUrls] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -56,7 +55,6 @@ const DisputedLegModal = ({
 
   const removeAt = (idx: number) => {
     setFiles((prev) => prev.filter((_, i) => i !== idx));
-    setUploadedUrls((prev) => prev.filter((_, i) => i !== idx)); // best-effort sync
   };
 
   const extFromName = (name: string) => {
@@ -75,7 +73,6 @@ const DisputedLegModal = ({
       const res = await upload(f, renamed);
       urls.push(res.downloadUrl);
     }
-    setUploadedUrls(urls);
     return urls;
   };
 

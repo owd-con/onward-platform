@@ -13,22 +13,12 @@ import { extractIds } from "@/utils/common";
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import type { PayloadCompany, PayloadCompanyFiles } from "./helper";
-
-const initialFiles: PayloadCompanyFiles = {
-  siup_nib: null,
-  npwp: null,
-  ktp_sim: null,
-  pkp: null,
-  sket23: null,
-  power_of_attorney: null,
-};
+import type { PayloadCompany } from "./helper";
 
 const TabContentCompany = () => {
   const Company = useSelector((state: RootState) => state.userProfile.company);
   const Form = useSelector((state: RootState) => state.form);
-  const { upload, progress, isUploading } =
-    usePresignedUploader("company");
+  const { upload, progress, isUploading } = usePresignedUploader("company");
   const { showToast } = useEnigmaUI();
 
   const { getCompaniesMe, updateCompaniesMe, updateCompaniesMeResult } =
@@ -38,7 +28,6 @@ const TabContentCompany = () => {
 
   const [serviceType, setServiceType] = useState<ServiceType[]>([]);
   const [operationArea, setOperationArea] = useState<Area[]>([]);
-  const [files, setFiles] = useState<PayloadCompanyFiles>(initialFiles);
 
   const [formCompany, setFormCompany] = useState<{
     logo: string;
@@ -84,13 +73,6 @@ const TabContentCompany = () => {
 
   const handleChange = (field: string, value: string | object | null) => {
     setFormCompany((prev) => ({ ...prev, [field]: value }));
-  };
-
-  const handleFileChange = (
-    key: keyof PayloadCompanyFiles,
-    url: string | null
-  ) => {
-    setFiles((prev) => ({ ...prev, [key]: url }));
   };
 
   const handleUploadLogo = async (
@@ -206,8 +188,6 @@ const TabContentCompany = () => {
           (item) => item.value === (Company?.is_siupjpt ?? false)
         ) ?? null,
     });
-
-    setFiles(Company?.files as PayloadCompanyFiles);
 
     setServiceType(Company?.service_types ?? []);
     setOperationArea(Company?.operational_areas ?? []);
