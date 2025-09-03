@@ -94,7 +94,6 @@ const TabCompleteContent = ({  }: { status?: string }) => {
             data={d}
             view={status}
             key={i}
-            reload={() => getCompleted({ search, status })}
           />
         ))}
       </div>

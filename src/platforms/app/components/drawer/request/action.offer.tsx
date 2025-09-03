@@ -2,6 +2,9 @@ import { Button, Modal, useEnigmaUI } from "@/components";
 import EmptySection from "../../empty";
 import { MessageEmpty } from "@/assets/icons";
 import { useOrderBid } from "@/services/order/bid/hooks";
+import { useEffect } from "react";
+import { setFallback } from "@/services/utils/slice";
+import { useDispatch } from "react-redux";
 
 type ActionType = "accept" | "reject" | "cancel";
 
@@ -44,11 +47,17 @@ const AcceptOfferModal = ({
   onClose: () => void;
   onSuccess: () => void;
 }) => {
+  const dispatch = useDispatch();
   const { updateBidAccept, updateBidAcceptResult } = useOrderBid();
 
   const handleOnSucced = () => {
+    dispatch(setFallback("approve"));
     onSuccess();
   };
+
+  useEffect(() => {
+    dispatch(setFallback(""));
+  }, []);
 
   return (
     <Modal.Wrapper
@@ -167,11 +176,19 @@ const CancelOfferModal = ({
   onClose: () => void;
   onSuccess: () => void;
 }) => {
+  const dispatch = useDispatch();
+
   const { updateBidCancel, updateBidCancelResult } = useOrderBid();
 
   const handleOnSucced = () => {
+    dispatch(setFallback("accept"));
+
     onSuccess();
   };
+
+  useEffect(() => {
+    dispatch(setFallback(""));
+  }, []);
 
   return (
     <Modal.Wrapper

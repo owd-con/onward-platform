@@ -16,15 +16,18 @@ import { useOrderBid } from "@/services/order/bid/hooks";
 import { HiChatBubbleLeftRight } from "react-icons/hi2";
 import { useNavigate } from "react-router-dom";
 import FormBank from "../form/bank";
+import { setFallback } from "@/services/utils/slice";
+import { useDispatch } from "react-redux";
+import useOfferAction from "@/platforms/app/components/drawer/request/action.offer";
 
 interface CardRequestProps {
   data: OrderRequest;
   type?: string;
-  reload?: () => void;
   view?: string;
 }
 
-const ActiveFooter: FC<CardRequestProps> = ({ data, reload }) => {
+const ActiveFooter: FC<CardRequestProps> = ({ data }) => {
+  const dispatch = useDispatch();
   const { openModal, closeModal } = useEnigmaUI();
 
   const {
@@ -133,16 +136,20 @@ const ActiveFooter: FC<CardRequestProps> = ({ data, reload }) => {
   useEffect(() => {
     if (updateOrderRequestCloseResult?.isSuccess) {
       closeModal("close-request");
-      reload?.();
+      dispatch(setFallback("active"));
     }
   }, [updateOrderRequestCloseResult]);
 
   useEffect(() => {
     if (updateOrderRequestReopenResult?.isSuccess) {
       closeModal("reopen-request");
-      reload?.();
+      dispatch(setFallback("active"));
     }
   }, [updateOrderRequestReopenResult]);
+
+  useEffect(() => {
+    dispatch(setFallback(""));
+  }, []);
 
   return (
     <div className="px-4 py-2 border-t border-base-200 bg-base-200 grid grid-cols-1 lg:grid-cols-3 items-center gap-3 lg:gap-0">
@@ -190,66 +197,10 @@ const ActiveFooter: FC<CardRequestProps> = ({ data, reload }) => {
   );
 };
 
-const ApproveFooter: FC<CardRequestProps> = ({ data, reload }) => {
-  const { openModal, closeModal } = useEnigmaUI();
+const ApproveFooter: FC<CardRequestProps> = ({ data }) => {
+  const { makeAction } = useOfferAction();
+
   const { show } = useDrawerDetail();
-
-  const { updateBidCancel, updateBidCancelResult } = useOrderBid();
-
-  const handleCancel = () => {
-    updateBidCancel({ id: data?.offer?.id as string });
-  };
-
-  const handleCancelModal = () => {
-    openModal({
-      id: "cancel-bid",
-      content: (
-        <Modal.Wrapper
-          open
-          onClose={() =>
-            updateBidCancelResult?.isLoading
-              ? null
-              : closeModal("cancel-bid")
-          }
-          closeOnOutsideClick={false}
-        >
-          <Modal.Header className="text-red-900 !font-bold leading-7">
-            Cancel this bid offer?
-          </Modal.Header>
-          <Modal.Body className="text-sm font-normal leading-5">
-            Once you cancel this bid offer, this offer will disappeared from
-            Offer List
-          </Modal.Body>
-          <Modal.Footer className="flex-1">
-            <Button
-              className="flex-1 rounded-xl"
-              variant="error"
-              onClick={() => handleCancel()}
-              isLoading={updateBidCancelResult?.isLoading}
-            >
-              Yes
-            </Button>
-            <Button
-              className="flex-1 rounded-xl"
-              variant="error"
-              styleType="outline"
-              onClick={() => closeModal("cancel-bid")}
-              disabled={updateBidCancelResult?.isLoading}
-            >
-              No
-            </Button>
-          </Modal.Footer>
-        </Modal.Wrapper>
-      ),
-    });
-  };
-
-  useEffect(() => {
-    if (updateBidCancelResult?.isSuccess) {
-      closeModal("cancel-bid");
-      reload?.();
-    }
-  }, [updateBidCancelResult]);
 
   const statusLabel =
     data?.status === "offered" && data?.is_shipper_accepted
@@ -266,17 +217,19 @@ const ApproveFooter: FC<CardRequestProps> = ({ data, reload }) => {
       </div>
 
       <div
-        className={clsx(
-          "flex gap-3 place-content-end",
-          data.is_carrier_accepted ? "col-span-3" : "col-span-2"
-        )}
+        className="flex gap-3 place-content-end col-span-2"
       >
         <Button
           size="sm"
           className="flex-1 btn-block  rounded-full"
           styleType="outline"
           variant="error"
-          onClick={handleCancelModal}
+          onClick={() =>
+            makeAction({
+              id: data?.offer?.id as string,
+              action:"cancel",
+            })
+          }
         >
           Cancel Bid Offer
         </Button>
@@ -294,58 +247,10 @@ const ApproveFooter: FC<CardRequestProps> = ({ data, reload }) => {
   );
 };
 
-const AcceptedFooter: FC<CardRequestProps> = ({ data, reload }) => {
+const AcceptedFooter: FC<CardRequestProps> = ({ data }) => {
+  const { makeAction } = useOfferAction();
+
   const { openModal, closeModal } = useEnigmaUI();
-
-  const { updateBidCancel, updateBidCancelResult } = useOrderBid();
-
-  const handleCancel = () => {
-    updateBidCancel({ id: data?.offer?.id as string });
-  };
-
-  const handleCancelModal = () => {
-    openModal({
-      id: "cancel-bid",
-      content: (
-        <Modal.Wrapper
-          open
-          onClose={() =>
-            updateBidCancelResult?.isLoading
-              ? null
-              : closeModal("cancel-bid")
-          }
-          closeOnOutsideClick={false}
-        >
-          <Modal.Header className="text-red-900 !font-bold leading-7">
-            Cancel this bid offer?
-          </Modal.Header>
-          <Modal.Body className="text-sm font-normal leading-5">
-            Once you cancel this bid offer, this offer will disappeared from
-            Offer List
-          </Modal.Body>
-          <Modal.Footer className="flex-1">
-            <Button
-              className="flex-1 rounded-xl"
-              variant="error"
-              onClick={() => handleCancel()}
-              isLoading={updateBidCancelResult?.isLoading}
-            >
-              Yes
-            </Button>
-            <Button
-              className="flex-1 rounded-xl"
-              variant="error"
-              styleType="outline"
-              onClick={() => closeModal("cancel-bid")}
-              disabled={updateBidCancelResult?.isLoading}
-            >
-              No
-            </Button>
-          </Modal.Footer>
-        </Modal.Wrapper>
-      ),
-    });
-  };
 
   const handlePaymentModal = () => {
     openModal({
@@ -358,13 +263,6 @@ const AcceptedFooter: FC<CardRequestProps> = ({ data, reload }) => {
       ),
     });
   };
-
-  useEffect(() => {
-    if (updateBidCancelResult?.isSuccess) {
-      closeModal("cancel-bid");
-      reload?.();
-    }
-  }, [updateBidCancelResult]);
 
   return (
     <div className="px-4 py-2 border-t border-base-200 bg-base-200 grid grid-cols-1 lg:grid-cols-3 items-center gap-3 lg:gap-0">
@@ -387,7 +285,12 @@ const AcceptedFooter: FC<CardRequestProps> = ({ data, reload }) => {
           className="flex-1 btn-block  rounded-full"
           styleType="outline"
           variant="error"
-          onClick={handleCancelModal}
+          onClick={() =>
+            makeAction({
+              id: data?.offer?.id as string,
+              action:"cancel",
+            })
+          }
         >
           Cancel Offer
         </Button>
@@ -433,7 +336,7 @@ const CompletedFooter: FC<CardRequestProps> = ({ data }) => {
   );
 };
 
-const CardRequest: FC<CardRequestProps> = ({ type, data, reload }) => {
+const CardRequest: FC<CardRequestProps> = ({ type, data }) => {
   return (
     <div className="border shadow-xs rounded-xl border-base-300 overflow-hidden">
       <div className="p-4 flex flex-col gap-4">
@@ -541,19 +444,10 @@ const CardRequest: FC<CardRequestProps> = ({ type, data, reload }) => {
           </div>
         )}
       </div>
-      {type === 'active' && <ActiveFooter data={data} reload={reload} />}
-      {type === 'approve' && <ApproveFooter data={data} reload={reload} />}
-      {type === 'accepted' && <AcceptedFooter data={data} reload={reload} />}
-      {type === 'completed' && <CompletedFooter data={data} reload={reload} />}
-
-
-      {/* {(view === "submitted" || view === "active") && (
-        <SubmittedFooter data={data} reload={reload} />
-      )}
-
-      {(view === "accepted" || view === "approved") && (
-        <AcceptedFooter data={data} reload={reload} />
-      )} */}
+      {type === 'active' && <ActiveFooter data={data} />}
+      {type === 'approve' && <ApproveFooter data={data} />}
+      {type === 'accepted' && <AcceptedFooter data={data}  />}
+      {type === 'completed' && <CompletedFooter data={data} />}
     </div>
   );
 };

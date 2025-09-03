@@ -211,7 +211,7 @@ export const RequestOffersList = ({
   );
 };
 
-const RequestOffer: FC<Props> = ({ data, onClose }) => {
+const RequestOffer: FC<Props> = ({ data }) => {
   const { showOrderRequestBid, showOrderRequestBidResult } = useOrderBid();
 
   const onLoad = () => {

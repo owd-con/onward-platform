@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/services/store";
+
 import { IconSearch } from "@/assets/icons";
 import { Button, Input } from "@/components";
 
@@ -12,6 +15,8 @@ import { useOrderBid } from "@/services/order/bid/hooks";
 import CardRequest from "./card";
 
 const TabAcceptedContent = ({  }: { status?: string }) => {
+  const fallback = useSelector((state: RootState) => state.utils?.fallback);
+
   const { getAccepted, getAcceptedResult } = useOrderBid();
 
   const [search, setSearch] = useState<string>("");
@@ -39,6 +44,12 @@ const TabAcceptedContent = ({  }: { status?: string }) => {
       setData(getAcceptedResult?.data?.data);
     }
   }, [getAcceptedResult]);
+
+  useEffect(() => {
+    if (fallback !== "") {
+      getAccepted();
+    }
+  }, [fallback]);
 
   if (getAcceptedResult.isFetching || getAcceptedResult.isLoading) {
     return <LoadingDock />;
@@ -94,7 +105,6 @@ const TabAcceptedContent = ({  }: { status?: string }) => {
             data={d}
             view={status}
             key={i}
-            reload={() => getAccepted({ search, status })}
           />
         ))}
       </div>

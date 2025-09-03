@@ -10,8 +10,12 @@ import type { OrderRequest } from "@/services/types";
 import { useOrderBid } from "@/services/order/bid/hooks";
 
 import CardRequest from "./card";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/services/store";
 
 const TabActiveContent = ({  }: { status?: string }) => {
+  const fallback = useSelector((state: RootState) => state.utils?.fallback);
+
   const { getActive, getActiveResult } = useOrderBid();
 
   const [search, setSearch] = useState<string>("");
@@ -39,6 +43,12 @@ const TabActiveContent = ({  }: { status?: string }) => {
       setData(getActiveResult?.data?.data);
     }
   }, [getActiveResult]);
+
+  useEffect(() => {
+    if (fallback !== "") {
+      getActive();
+    }
+  }, [fallback]);
 
   if (getActiveResult.isFetching || getActiveResult.isLoading) {
     return <LoadingDock />;
@@ -94,7 +104,6 @@ const TabActiveContent = ({  }: { status?: string }) => {
             data={d}
             view={status}
             key={i}
-            reload={() => getActive({ search, status })}
           />
         ))}
       </div>
