@@ -185,6 +185,7 @@ const CreateScreen = () => {
       mode: serviceOpt,
       page,
       search,
+      order_by: "name",
     });
   };
 
@@ -195,6 +196,7 @@ const CreateScreen = () => {
         parent_id: service?.id,
         page,
         search,
+        order_by: "name",
       });
     }
   };
@@ -203,7 +205,8 @@ const CreateScreen = () => {
     if (service) {
       getOrderFreightTerms({
         page,
-        search: freightType ?? "",
+        type: freightType ?? "",
+        order_by: "description",
       });
     }
   };
@@ -436,8 +439,8 @@ const CreateScreen = () => {
                   <RemoteDropdown<ServiceCategory>
                     required
                     prefix={<IconSearch className='h-5 w-5' />}
-                    label='category'
-                    placeholder='select or search based on hs code'
+                    label='category (HS Code)'
+                    placeholder='select product category'
                     value={category}
                     onChange={setCategory}
                     onClear={() => {

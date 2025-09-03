@@ -177,6 +177,7 @@ const RequestScreen = () => {
       mode: serviceOpt,
       page,
       search,
+      order_by: "name",
     });
   };
 
@@ -187,6 +188,7 @@ const RequestScreen = () => {
         parent_id: service?.id,
         page,
         search,
+        order_by: "name",
       });
     }
   };
@@ -195,7 +197,8 @@ const RequestScreen = () => {
     if (service) {
       getOrderFreightTerms({
         page,
-        search: freightType ?? "",
+        type: freightType ?? "",
+        order_by: "description",
       });
     }
   };
