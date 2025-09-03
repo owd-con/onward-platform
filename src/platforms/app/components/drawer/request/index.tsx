@@ -35,10 +35,10 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
     },
     {
       label: (
-        <div className='flex gap-2.5'>
+        <div className="flex gap-2.5">
           Offer List{" "}
           {(data?.total_offers as number) > 0 && (
-            <Badge size='xs'>{data?.total_offers}</Badge>
+            <Badge size="xs">{data?.total_offers}</Badge>
           )}
         </div>
       ),
@@ -64,7 +64,7 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
 
   return (
     <Drawer
-      className='lg:w-xl w-full bg-base-100'
+      className="lg:w-xl w-full bg-base-100"
       open={true}
       onClose={onClose}
       closeOnOutsideClick={false}
@@ -72,48 +72,48 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
       {view === "offerDetail" ? (
         <>
           <Button
-            size='sm'
-            styleType='link'
+            size="sm"
+            styleType="link"
             onClick={() => changeView("offer")}
-            className='mt-2 !text-primary'
+            className="mt-2 !text-primary"
           >
             <HiArrowLeft /> Back to Offer List
           </Button>
 
-          <div className='flex flex-col h-[calc(100vh-40px)] text-xs '>
+          <div className="flex flex-col h-[calc(100vh-40px)] text-xs ">
             <OfferDetail id={offerID} />
           </div>
         </>
       ) : (
         <>
           <Button
-            size='sm'
-            styleType='link'
+            size="sm"
+            styleType="link"
             onClick={onClose}
-            className='mt-2 !text-base-content'
+            className="mt-2 !text-base-content"
           >
             <HiArrowLeft /> Close
           </Button>
 
-          <div className='flex flex-col h-[calc(100vh-30px)] text-xs '>
+          <div className="flex flex-col h-[calc(100vh-30px)] text-xs ">
             {showOrderRequestResult.isLoading ||
             showOrderRequestResult.isFetching ? (
               <LoadingDock />
             ) : (
-              <div className='flex-1 flex flex-col pt-6 space-y-6 min-h-0'>
+              <div className="flex-1 flex flex-col pt-6 space-y-6 min-h-0">
                 <RequestDetailHeader data={data} user={User} />
-                {User?.usergroup?.name !== "shipper" && (
+                {User?.usergroup?.name === "shipper" && (
                   <Tabs
-                    size='sm'
+                    size="sm"
                     value={view}
                     onChange={changeView}
                     items={items}
-                    tabWrapperClass='flex-row border-b border-base-200 px-4 mb-5'
-                    tabClass='py-2 lg:py-0 '
-                    variant='bordered'
-                    className='h-full'
+                    tabWrapperClass="flex-row border-b border-base-200 px-4 mb-5"
+                    tabClass="py-2 lg:py-0 "
+                    variant="bordered"
+                    className="h-full"
                   >
-                    <div className='w-full overflow-y-auto scrollbar-hide space-y-3'>
+                    <div className="w-full overflow-y-auto scrollbar-hide space-y-3">
                       {view === "detail" ? (
                         <RequestDetailBody data={data} />
                       ) : (
@@ -131,8 +131,8 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
                 )}
 
                 {User?.usergroup?.name === "carrier" && (
-                  <div className='flex flex-col h-full min-h-0'>
-                    <div className='flex-1 overflow-y-auto scrollbar-hide'>
+                  <div className="flex flex-col h-full min-h-0">
+                    <div className="flex-1 overflow-y-auto scrollbar-hide">
                       <RequestDetailBody data={data} />
                     </div>
                     <FormBids

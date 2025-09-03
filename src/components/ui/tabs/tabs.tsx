@@ -78,6 +78,7 @@ export const Tabs = ({
                   value={item.value}
                   checked={isActive}
                   onChange={() => onChange?.(item.value)}
+                  className="hidden peer"
                 />
                 {item.icon && <span className="me-1">{item.icon}</span>}
                 {item.label}

@@ -369,3 +369,16 @@ export interface PricingOffer {
   updated_at?: string;
   request?: OrderRequest | null;
 }
+
+// ---------- Notification ----------
+export interface Notification {
+  id: string;
+  user_id: string;
+  title: string;
+  message: string;
+  type: string;
+  link?: string;
+  channel: string;
+  status: string;
+  created_at: string;
+}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { HiPlus } from "react-icons/hi2";
 import { useSelector } from "react-redux";
 
@@ -10,9 +10,14 @@ import { IconBoxWing } from "@/assets/icons";
 import EmptySection from "../../components/empty";
 import TabRequestContent from "./section/tab.content";
 import { Page } from "../../components/layout";
+import { useLocation } from "react-router-dom";
+import { useDrawerDetail } from "../../components/drawer";
 
 const RequestScreen = () => {
   const UserState = useSelector((state: RootState) => state.userProfile.user);
+  const location = useLocation();
+
+  const { show } = useDrawerDetail();
 
   const [tab, setTab] = useState("active");
 
@@ -38,6 +43,12 @@ const RequestScreen = () => {
       content: <TabRequestContent status="completed" />,
     },
   ];
+
+  useEffect(() => {
+    if (location?.state?.from === "notification") {
+      show({ id: location?.state?.id as string, type: "request" });
+    }
+  }, [location]);
 
   return (
     <Page className="h-full flex flex-col min-h-0">

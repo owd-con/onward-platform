@@ -48,7 +48,11 @@ const OrderScreen = () => {
 
   const items: TabsItem[] = [
     {
-      label: "Active Order",
+      label: (
+        <div className="transition-all duration-300 ease-in-out peer-checked:scale-105">
+          Active Order
+        </div>
+      ),
       value: "active",
       content: (
         <TabOrderContent
@@ -59,7 +63,11 @@ const OrderScreen = () => {
       ),
     },
     {
-      label: "Closed Order",
+      label: (
+        <div className="transition-all duration-300 ease-in-out peer-checked:scale-105">
+          Closed Order
+        </div>
+      ),
       value: "closed",
       content: (
         <TabOrderContent
@@ -83,7 +91,7 @@ const OrderScreen = () => {
             value={tab}
             onChange={setTab}
             items={items}
-            tabClass="flex-1"
+            tabClass="flex-1 py-2 lg:py-0 group"
             tabWrapperClass="mx-4 mt-4"
             variant="boxed"
             activeClass="font-semibold"

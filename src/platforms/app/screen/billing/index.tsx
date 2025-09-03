@@ -1,12 +1,12 @@
 import useTable from "@/services/table/hooks";
 import { Page } from "../../components/layout";
 import { useEffect, useMemo } from "react";
-import createReceivableConfig from './component/config.receivable';
-import createPayableConfig from './component/config.payable';
+import createReceivableConfig from "./component/config.receivable";
+import createPayableConfig from "./component/config.payable";
 import { useCompany } from "@/services/company/hooks";
 
 const BillingScreen = () => {
- const {getCompaniesMe, getCompaniesMeResult} = useCompany();
+  const { getCompaniesMe, getCompaniesMeResult } = useCompany();
 
   useEffect(() => {
     getCompaniesMe();
@@ -47,21 +47,22 @@ const BillingScreen = () => {
       <Page>
         <Page.Header title="Billing & Payments" />
         <Page.Body>
-          <div className="flex justify-center items-center h-full">Loading...</div>
+          <div className="flex justify-center items-center h-full">
+            Loading...
+          </div>
         </Page.Body>
       </Page>
     );
   }
 
   return (
-    <Page className="h-full flex flex-col min-h-0">
-      <Page.Header title="Billing & Payments">
-        <div className="w-sm justify-self-end">
-          <Table.Tools downloadable />
-        </div>
-      </Page.Header>
+    <Page className="h-full flex flex-col min-h-0 ">
+      <Page.Header
+        title="Billing & Payments"
+        action={<Table.Tools downloadable />}
+      />
       <Page.Body>
-        <div className="card bg-base-100 card-border border-base-300 w-full">
+        <div className="bg-base-100 rounded-xl shadow-sm  w-full">
           <Table.Render />
           <Table.Pagination />
         </div>

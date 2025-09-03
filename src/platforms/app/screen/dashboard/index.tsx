@@ -81,7 +81,11 @@ const DashboardScreen = () => {
 
   const items: TabsItem[] = [
     {
-      label: "Active Request",
+      label: (
+        <div className="transition-all duration-300 ease-in-out peer-checked:scale-105">
+          Active Request
+        </div>
+      ),
       value: "request",
       content: (
         <TabRequestContent
@@ -93,7 +97,11 @@ const DashboardScreen = () => {
       visible: UserState?.user.usergroup_name !== "carrier",
     },
     {
-      label: "Submitted Bids",
+      label: (
+        <div className="transition-all duration-300 ease-in-out peer-checked:scale-105">
+          Submitted Bids
+        </div>
+      ),
       value: "bids",
       content: (
         <TabBidsContent
@@ -105,7 +113,11 @@ const DashboardScreen = () => {
       visible: UserState?.user.usergroup_name !== "shipper",
     },
     {
-      label: "Active Order",
+      label: (
+        <div className="transition-all duration-300 ease-in-out peer-checked:scale-105">
+          Active Order
+        </div>
+      ),
       value: "order",
       content: (
         <TabOrderContent
@@ -159,7 +171,8 @@ const DashboardScreen = () => {
               value={tab}
               onChange={setTab}
               items={items}
-              tabClass="flex-1"
+              tabClass="flex-1 py-2 lg:py-0 group"
+              activeClass="font-semibold"
               variant="boxed"
               contentClass="min-h-0 overflow-y-auto mt-2 !border-0 scrollbar-hide h-full w-full"
             />
