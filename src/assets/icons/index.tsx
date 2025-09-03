@@ -49,3 +49,4 @@ export { default as IconTimeSetting } from "./time-setting.svg?react";
 export { default as IconTracker } from "./tracker.svg?react";
 export { IconTruck } from "./truck";
 export { default as IconUsersThree } from "./users-three.svg?react";
+export { default as IconWarning } from "./warning.svg?react";

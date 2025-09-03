@@ -167,9 +167,28 @@ const LandingRouter = () => {
         </div>
         <div className="flex flex-col lg:flex-row lg:gap-10 place-items-center text-sm opacity-50 ">
           <div className="flex gap-4 order-first lg:order-last">
-            <span>Privacy Policy</span>
-            <span>Terms of Service</span>
-            <span>Cookies Settings</span>
+            <Button
+              size="sm"
+              styleType="link"
+              className="text-base-100/80 !p-0"
+              onClick={() => window.open("/privacy-policy", "_blank")}
+            >
+              Privacy Policy
+            </Button>
+            <Button
+              size="sm"
+              styleType="link"
+              className="text-base-100/80 !p-0"
+            >
+              Terms of Service
+            </Button>
+            <Button
+              size="sm"
+              styleType="link"
+              className="text-base-100/80 !p-0"
+            >
+              Cookies Settings
+            </Button>
           </div>
           <span className="order-last lg:order-none">
             © 2025 Onward. All rights reserved.

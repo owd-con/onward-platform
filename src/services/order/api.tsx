@@ -1,5 +1,5 @@
-import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQuery } from "@/services/baseQuery";
+import { createApi } from "@reduxjs/toolkit/query/react";
 
 export const orderApi = createApi({
   reducerPath: "orderApi",
@@ -19,15 +19,27 @@ export const orderApi = createApi({
         params,
       }),
     }),
-     getOrderBidCount: builder.query({
+    showOrder: builder.query({
+      query: ({ id, params }) => ({
+        url: `/order/${id}`,
+        method: "GET",
+        params,
+      }),
+    }),
+    getOrderBidCount: builder.query({
       query: (params) => ({
         url: `/order/bid/count`,
-        method: 'GET',
-        params
-      })
+        method: "GET",
+        params,
+      }),
     }),
-}),
+  }),
 });
 
 // export hooks RTK Query
-export const { useLazyGetOrderDashboardQuery, useLazyGetOrderQuery, useLazyGetOrderBidCountQuery } = orderApi;
+export const {
+  useLazyGetOrderDashboardQuery,
+  useLazyGetOrderQuery,
+  useLazyShowOrderQuery,
+  useLazyGetOrderBidCountQuery,
+} = orderApi;

@@ -53,7 +53,7 @@ const TabContentProfile = () => {
 
   const handleReqVerif = () => {
     const payload = {
-      url: "https://onward.id/user/verification?token=%token%",
+      url: "https://beta.onward.co.id/user/verification?token=%token%",
     };
 
     patchMeVerification(payload);
@@ -152,7 +152,7 @@ const TabContentProfile = () => {
 
           {error && <div className="text-error text-sm">{error}</div>}
 
-          <div className="flex gap-4">
+          <div className="flex flex-col lg:flex-row gap-4">
             <Input
               required
               label="first name"

@@ -1,9 +1,9 @@
+import clsx from "clsx";
 import type { FC, ReactNode } from "react";
 import { useSelector } from "react-redux";
-import clsx from "clsx";
 
-import type { RootState } from "@/services/store";
 import { Alert, Button } from "@/components";
+import type { RootState } from "@/services/store";
 import { useNavigate } from "react-router-dom";
 
 interface HeaderProps {
@@ -56,7 +56,9 @@ const Header: FC<HeaderProps> = ({
                 styleType="link"
                 className="!text-warning-content !p-0 font-bold"
                 size="sm"
-                onClick={() => navigate("/a/settings")}
+                onClick={() =>
+                  navigate("/a/settings", { state: { tab: "verification" } })
+                }
               >
                 {Profile?.user?.usergroup?.name === "carrier"
                   ? "complete your business profile"
@@ -76,7 +78,7 @@ const Header: FC<HeaderProps> = ({
         )}
       >
         <div>
-          <h1 className={clsx("text-xl font-bold leading-8", titleClassName)}>
+          <h1 className={clsx("text-xl font-bold leading-8 ", titleClassName)}>
             {title}
           </h1>
           <p

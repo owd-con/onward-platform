@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import type { PricingOffer } from "@/services/types";
 import { ArcLayer } from "@deck.gl/layers";
 import { MapboxOverlay as DeckOverlay } from "@deck.gl/mapbox";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { useEffect, useMemo, useRef, type FC } from "react";
 import CardOrderRequest from "./card.detail.dashboard";
-import type { MapContentProps } from "./helper";
 import CardOrderDetail from "./card.detail.order";
-import type { PricingOffer } from "@/services/types";
+import type { MapContentProps } from "./helper";
 
 mapboxgl.accessToken =
   "pk.eyJ1IjoiZW52aW9pZCIsImEiOiJja3g0bWx5NjgwN3MwMm9wYXB0cnpxdm43In0.F4GEDaOI0_o6fwWkL2r0lQ";
@@ -18,7 +18,12 @@ const DEFAULT_VIEW = {
   pitch: 60,
 };
 
-const MapContainer: FC<MapContentProps> = ({ data, selectedData, render }) => {
+const MapContainer: FC<MapContentProps> = ({
+  data,
+  selectedData,
+  render,
+  footer,
+}) => {
   const mapContainer = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const deckRef = useRef<DeckOverlay | null>(null);
@@ -298,16 +303,16 @@ const MapContainer: FC<MapContentProps> = ({ data, selectedData, render }) => {
   }, [selectedData]);
 
   return (
-    <div ref={mapContainer} className="w-full h-full overflow-hidden">
+    <div ref={mapContainer} className='w-full h-full overflow-hidden'>
       {render === "dashboard" && dataActive?.id && (
-        <div className="absolute z-50 bottom-2 translate-x-1/4 opacity-80">
+        <div className='absolute z-50 bottom-2 translate-x-1/4 opacity-80'>
           <CardOrderRequest data={dataActive ?? {}} />
         </div>
       )}
 
       {render === "order" && selectedData?.id && (
-        <div className="absolute z-50 bottom-2 opacity-80 flex-1 flex w-full p-6">
-          <CardOrderDetail data={dataActive ?? {}} />
+        <div className='absolute z-50 bottom-2 opacity-80 flex-1 flex w-full p-6'>
+          <CardOrderDetail data={dataActive ?? {}} footer={footer} />
         </div>
       )}
     </div>

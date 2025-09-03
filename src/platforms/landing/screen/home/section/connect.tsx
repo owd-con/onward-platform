@@ -2,9 +2,11 @@ import { useTranslation } from "react-i18next";
 
 import { Button, Card } from "@/components";
 import clsx from "clsx";
+import { useNavigate } from "react-router-dom";
 
 const ConnectSection = () => {
   const { t } = useTranslation("home");
+  const navigate = useNavigate();
 
   const features = t("connect.features", {
     returnObjects: true,
@@ -23,6 +25,7 @@ const ConnectSection = () => {
           <Button
             size="lg"
             className="text-primary text-base leading-7 font-normal"
+            onClick={() => navigate("/connect")}
           >
             {t("connect.ctaExplore")}
           </Button>
@@ -30,6 +33,7 @@ const ConnectSection = () => {
             size="lg"
             variant="primary"
             className="text-base leading-7 font-normal"
+            onClick={() => navigate("/connect/request")}
           >
             {t("connect.ctaWaitlist")}
           </Button>

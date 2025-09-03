@@ -1,9 +1,11 @@
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components";
+import { useNavigate } from "react-router-dom";
 
 const ContactSection = () => {
   const { t } = useTranslation("about");
+  const navigate = useNavigate();
 
   return (
     <div className="grid-background-footer min-h-[500px] bg-secondary flex place-items-center place-content-center">
@@ -18,6 +20,7 @@ const ContactSection = () => {
           <Button
             size="lg"
             className="text-primary text-base leading-7 font-normal"
+            onClick={() => navigate("/a/dashboard")}
           >
             {t("join.ctaPrimary")}
           </Button>
@@ -25,6 +28,7 @@ const ContactSection = () => {
             size="lg"
             variant="primary"
             className="text-base leading-7 font-normal"
+            onClick={() => navigate("/a/dashboard")}
           >
             {t("join.ctaSecondary")}
           </Button>

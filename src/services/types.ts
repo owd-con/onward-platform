@@ -248,6 +248,7 @@ export interface Company {
   is_siupjpt?: boolean;
   is_pph23?: boolean;
   is_verified?: boolean;
+  verify_status?: string;
 }
 
 // ---------- Type Category Detail ----------
@@ -299,12 +300,39 @@ export interface FreightTerm {
 }
 
 // ---------- Shipping Request ----------
+
+export interface Vendor {
+  id?: string;
+  name?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+  is_active?: boolean;
+  partner?: Company;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export type LegStatus = "new" | "departed" | "arrived" | "disputed" | string;
+
+export interface Leg {
+  id: string;
+  order_id: string;
+  type: string; // "Place of loading" | "Place of discharge"
+  area: Area;
+  actual_arrived: string; // ISO date string
+  actual_departed: string; // ISO date string
+  status: LegStatus;
+  received_by: string;
+  disputed_note: string;
+}
+
 export interface OrderRequest {
   id?: string;
   company?: Company | null;
   carrier?: Company | null;
   customer?: Customer | null;
-  vendor?: Company | null;
+  vendor?: Vendor | null;
   reff_id?: string;
   freight_terms_id?: string;
   freight_terms?: FreightTerm | null;
@@ -341,7 +369,7 @@ export interface OrderRequest {
   created_by?: string;
   updated_at?: string;
   delivered_at?: string;
-  routes?: Route[] | null;
+  routes?: Leg[] | null;
   offer?: PricingOffer | null;
 }
 

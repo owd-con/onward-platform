@@ -54,3 +54,8 @@ export function extractIds(items: ItemWithId[]): string[] {
     })
     .filter((id): id is string => Boolean(id));
 }
+
+export function capitalizeFirst(str: string) {
+  if (!str) return "";
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}

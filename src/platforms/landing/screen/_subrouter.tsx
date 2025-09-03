@@ -11,6 +11,8 @@ import FAQScreen from "./faq";
 import ExploreScreen from "./explore";
 import RequestScreen from "./explore/request";
 
+import PrivacyScreen from "./doc/privacy";
+
 import { withGuard } from "@/utils/guard";
 
 const GuardedRequestScreen = withGuard(RequestScreen, "/auth/unified");
@@ -28,6 +30,7 @@ const routes = [
   { path: "/explore", element: ExploreScreen },
   { path: "/explore/request", element: GuardedRequestScreen },
   { path: "/explore/request/success", element: GuardedRequestSuccessScreen },
+  { path: "/privacy-policy", element: PrivacyScreen },
 ];
 
 export default routes;

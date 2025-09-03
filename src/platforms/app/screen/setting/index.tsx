@@ -1,12 +1,20 @@
-import { useState } from "react";
-import { Page } from "../../components/layout";
 import { Tabs, type TabsItem } from "@/components";
-import TabContentProfile from "./section/tab.content.profile";
-import TabContentPassword from "./section/tab.content.password";
+import type { RootState } from "@/services/store";
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { Page } from "../../components/layout";
 import TabContentCompany from "./section/tab.content.company";
+import TabContentPassword from "./section/tab.content.password";
+import TabContentProfile from "./section/tab.content.profile";
+import TabContentVerification from "./section/tab.content.verification";
+import { useLocation } from "react-router-dom";
 
 const SettingScreen = () => {
+  const Company = useSelector((state: RootState) => state.userProfile.company);
   const [tab, setTab] = useState("profile");
+  const location = useLocation();
+
+  console.log(location);
 
   const items: TabsItem[] = [
     {
@@ -19,12 +27,25 @@ const SettingScreen = () => {
       value: "company",
       content: <TabContentCompany />,
     },
+    !Company?.is_verified && Company?.verify_status === ""
+      ? {
+          label: "Verification",
+          value: "verification",
+          content: <TabContentVerification />,
+        }
+      : null,
     {
       label: "Password & Security",
       value: "password",
       content: <TabContentPassword />,
     },
-  ];
+  ].filter(Boolean) as TabsItem[];
+
+  useEffect(() => {
+    if (location.state) {
+      setTab(location.state?.tab);
+    }
+  }, [location]);
 
   return (
     <Page className="h-full flex flex-col min-h-0">

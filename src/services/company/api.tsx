@@ -1,5 +1,5 @@
-import { createApi } from "@reduxjs/toolkit/query/react";
 import { baseQuery } from "@/services/baseQuery";
+import { createApi } from "@reduxjs/toolkit/query/react";
 
 export const companyApi = createApi({
   reducerPath: "companyApi",
@@ -15,6 +15,13 @@ export const companyApi = createApi({
     updateCompaniesMe: builder.mutation({
       query: (payload) => ({
         url: "/companies/me",
+        method: "PUT",
+        body: payload,
+      }),
+    }),
+    verifyCompanies: builder.mutation({
+      query: (payload) => ({
+        url: "/companies/verify",
         method: "PUT",
         body: payload,
       }),
@@ -66,4 +73,5 @@ export const {
   useCreateCompaniesMutation,
   useLazyShowCompaniesQuery,
   useLazyGetCompaniesQuery,
+  useVerifyCompaniesMutation,
 } = companyApi;

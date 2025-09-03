@@ -1169,8 +1169,14 @@ const CreateScreen = () => {
           </div>
           <div className="mb-5 flex flex-col border-t border-base-300 pt-5 gap-5 lg:gap-0">
             <span className="text-sm leading-5">
-              By submitting the form, you agree to our Terms of service and
-              Privacy Policy.
+              By submitting the form, you agree to our{" "}
+              <span
+                onClick={() => window.open("/privacy-policy", "_blank")}
+                className="cursor-pointer underline font-semibold"
+              >
+                Terms of service and Privacy Policy
+              </span>
+              .
             </span>
             <Button
               className="self-end rounded-md btn-block lg:btn-wide"

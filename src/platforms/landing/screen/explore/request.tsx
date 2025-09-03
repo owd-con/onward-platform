@@ -1125,8 +1125,14 @@ const RequestScreen = () => {
 
           <div className="mb-5 mt-10 flex space-y-5 flex-col">
             <span className="text-sm leading-5">
-              By submitting the form, you agree to our Terms of service and
-              Privacy Policy.
+              By submitting the form, you agree to our{" "}
+              <span
+                onClick={() => window.open("/privacy-policy", "_blank")}
+                className="cursor-pointer underline font-semibold"
+              >
+                Terms of service and Privacy Policy
+              </span>
+              .
             </span>
             <Button
               className="self-end rounded-md"

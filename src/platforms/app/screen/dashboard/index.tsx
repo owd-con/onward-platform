@@ -17,6 +17,7 @@ import type { OrderDashboard, OrderRequest } from "@/services/types";
 import TabOrderContent from "./section/tab.order";
 import TabRequestContent from "./section/tab.request";
 
+import { capitalizeFirst } from "@/utils/common";
 import CountCard from "../../components/countCard";
 import { Page } from "../../components/layout";
 import MapContainer from "../../components/maps/maps";
@@ -143,7 +144,9 @@ const DashboardScreen = () => {
   return (
     <Page className="h-full flex flex-col min-h-0">
       <Page.Header
-        title={`Welcome to Onward, ${UserState?.user?.first_name}`}
+        title={`Welcome to Onward, ${capitalizeFirst(
+          UserState?.user?.first_name as string
+        )}`}
         titleClassName="!text-2xl"
         subtitle="See the latest updates, so you never miss a step."
       />

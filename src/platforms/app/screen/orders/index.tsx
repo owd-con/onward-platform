@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 
-import { Button, Input, Tabs, type TabsItem } from "@/components";
 import { IconSearch } from "@/assets/icons";
+import { Button, Input, Tabs, type TabsItem } from "@/components";
 import { useOrder } from "@/services/order/hooks";
 import type { OrderRequest } from "@/services/types";
 
 import { Page } from "../../components/layout";
 import MapContainer from "../../components/maps/maps";
 
+import { FooterAction } from "./section/footer.action";
 import TabOrderContent from "./section/tab.content";
 
 const OrderScreen = () => {
@@ -27,7 +28,7 @@ const OrderScreen = () => {
 
     // kalau search kosong → langsung fetch (ga usah debounce)
     if (search === "") {
-      getOrder({ status: tab });
+      getOrder({ document_status: tab });
       return;
     }
 
@@ -45,6 +46,11 @@ const OrderScreen = () => {
       setSelectedData({});
     }
   }, [getOrderResult]);
+
+  const refresh = () => {
+    getOrder({ document_status: tab }); // re-fetch current tab
+    setSelectedData({}); // optional: clear map focus
+  };
 
   const items: TabsItem[] = [
     {
@@ -131,6 +137,9 @@ const OrderScreen = () => {
             result={getOrderResult}
             selectedData={selectedData}
             render="order"
+            footer={({ data }) => (
+              <FooterAction data={data} asShipper={false} onConfirm={refresh} />
+            )}
           />
         </div>
       </Page.Body>

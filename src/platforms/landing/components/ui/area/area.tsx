@@ -106,7 +106,7 @@ const AreaOptions: React.FC<AreaOptionsProps> = ({
   const inputValue = multi ? query : (value as Area | null)?.name || query;
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 flex-1 w-full">
       <Dropdown
         trigger={
           <Input

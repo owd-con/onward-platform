@@ -36,7 +36,11 @@ const RequestScreen = () => {
 
   const items: TabsItem[] = [
     {
-      label: "Request List",
+      label: (
+        <div className="px-4 transition-all duration-300 ease-in-out peer-checked:scale-105 ">
+          Request List
+        </div>
+      ),
       value: "active",
       content: <TabActiveContent />,
     },
@@ -51,7 +55,11 @@ const RequestScreen = () => {
       content: <TabAcceptedContent />,
     },
     {
-      label: "Request History",
+      label: (
+        <div className="px-4 transition-all duration-300 ease-in-out peer-checked:scale-105 ">
+          Request History
+        </div>
+      ),
       value: "completed",
       content: <TabCompleteContent />,
     },
@@ -124,7 +132,9 @@ const RequestScreen = () => {
                   shape="block"
                   size="sm"
                   variant="warning"
-                  onClick={() => navigate("/a/settings")}
+                  onClick={() =>
+                    navigate("/a/settings", { state: { tab: "verification" } })
+                  }
                 >
                   Verify now
                 </Button>

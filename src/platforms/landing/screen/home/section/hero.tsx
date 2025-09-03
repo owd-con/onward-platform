@@ -11,7 +11,7 @@ import {
   IconTracker,
   IconTruck,
 } from "@/assets/icons";
-import { Button, RadioButtons } from "@/components";
+import { Button } from "@/components";
 import { makeUrl } from "@/utils/url";
 
 import GridFX from "../component/gridFx";
@@ -22,8 +22,6 @@ import type { Area } from "@/services/types";
 const HeroSection = () => {
   const { t } = useTranslation("home");
   const navigate = useNavigate();
-
-  const [select, setSelected] = useState<string>("book");
 
   const [origin, setOrigin] = useState<Area | null>(null);
   const [destination, setDestination] = useState<Area | null>(null);
@@ -54,26 +52,16 @@ const HeroSection = () => {
           </div>
 
           <div className="px-2 lg:px-0 mt-10">
-            <div className="bg-base-100 px-2 py-4 border border-base-300 rounded-2xl outline-8 outline-base-300/50 shadow-lg w-full lg:w-3xl ">
-              <div className="px-4 py-2 pb-0 flex place-items-center gap-5">
-                <RadioButtons
-                  value={select}
-                  onChange={(v: string) => setSelected(v)}
-                  activeClassName="bg-accent text-base-100 shadow-md border-accent w-40 flex place-items-center justify-center"
-                  itemClassName="text-accent border-accent/20 w-40 flex place-items-center justify-center"
-                  options={[
-                    {
-                      label: "Book",
-                      value: "book",
-                      icon: <IconSend className="h-4 w-4" />,
-                    },
-                  ]}
-                />
+            <div className="bg-base-100 px-2 py-4 border border-base-300 rounded-2xl outline-8 outline-base-300/50 shadow-lg w-[calc(100vw-20px)] lg:w-3xl ">
+              <div className="px-4 py-2 pb-0 flex place-items-center gap-3 lg:gap-5">
+                <Button variant="accent" className="rounded-full w-1/2 lg:w-40">
+                  Book <IconSend className="h-4 w-4" />
+                </Button>
 
                 <Button
                   variant="error"
                   styleType="outline"
-                  className="rounded-full w-40"
+                  className="rounded-full w-1/2 lg:w-40"
                   onClick={() => navigate("/explore/request")}
                 >
                   Request <IconTracker className="h-4 w-4" />

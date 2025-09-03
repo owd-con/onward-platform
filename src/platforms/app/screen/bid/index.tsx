@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { HiDocumentText } from "react-icons/hi2";
-import { MdVerified } from "react-icons/md";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
-import { Alert, Badge, Button, Tabs, type TabsItem } from "@/components";
+import { Alert, Button, Tabs, type TabsItem } from "@/components";
 import { IconHub } from "@/assets/icons";
 
 import type { RootState } from "@/services/store";
 import { useOrderBid } from "@/services/order/bid/hooks";
 
+import { CompanyCard } from "../../components/card.company";
 import CountCard from "../../components/countCard";
 import { Page } from "../../components/layout";
 import { labelIndicator } from "../../components/utils";
@@ -31,7 +31,11 @@ const BidScreen = () => {
 
   const items: TabsItem[] = [
     {
-      label: "Bid Pool",
+      label: (
+        <div className="px-4 transition-all duration-300 ease-in-out peer-checked:scale-105 ">
+          Bid Pool
+        </div>
+      ),
       value: "active",
       content: <TabBidPool />,
     },
@@ -104,33 +108,7 @@ const BidScreen = () => {
                 </Button>
               </Alert>
             ) : (
-              <div className="bg-base-100 rounded-xl p-4 shadow-sm w-full gap-4 flex flex-col">
-                <div className="flex place-items-center gap-3">
-                  <div className="h-12 w-12 flex place-items-center place-content-center">
-                    <img
-                      src={
-                        Profile?.company && Profile?.company?.logo !== ""
-                          ? Profile?.company?.logo
-                          : "/images/no-image.png"
-                      }
-                      // src="/images/no-image.png"
-                      className="object-center"
-                    />
-                  </div>
-                  <div>
-                    <div className="font-bold text-base leading-6">
-                      {Profile.company?.name}
-                    </div>
-                    <div className="text-sm leading-5 font-normal text-base-content/70">
-                      {Profile.company?.entities}
-                    </div>
-                  </div>
-                </div>
-
-                <Badge variant="primary" appearance="soft" className="!w-full">
-                  <MdVerified /> Bussiness verified
-                </Badge>
-              </div>
+              <CompanyCard />
             )}
             {stats.map((s, i) => (
               <CountCard

@@ -11,6 +11,7 @@ type UploaderSingleProps = {
   onChange?: (url: string | null) => void; // notify parent
   buildFilename?: () => string; // optional: custom filename generator
   hidden?: boolean; // default true: show avatar circle at left
+  errorMsg?: string;
 };
 
 export function UploaderSingle({
@@ -22,6 +23,7 @@ export function UploaderSingle({
   onChange,
   buildFilename,
   hidden = false,
+  errorMsg,
 }: UploaderSingleProps) {
   const { upload, progress, isUploading, error } =
     usePresignedUploader(namespace);
@@ -70,9 +72,6 @@ export function UploaderSingle({
       onChange?.(downloadUrl);
     } catch {
       // error surfaced below
-    } finally {
-      // reset the input so the same file can be re-selected if needed
-      e.currentTarget.value = "";
     }
   };
 
@@ -91,6 +90,7 @@ export function UploaderSingle({
         hint={hints}
         onChange={handleChange}
         size='md'
+        error={errorMsg}
         // If you want to prevent picking while a file exists, add: disabled={!!item && !isUploading}
       />
 
