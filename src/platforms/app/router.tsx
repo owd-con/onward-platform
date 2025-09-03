@@ -88,12 +88,6 @@ const AppRouter = () => {
       icon: <HiMiniCreditCard size={18} />,
     },
     {
-      label: "Companies",
-      onClick: () => navigate("/a/companies"),
-      active: !!useMatch("/a/companies/*"),
-      icon: <HiMiniBuildingOffice size={18} />,
-    },
-    {
       label: "Settings",
       onClick: () => navigate("/a/settings"),
       active: !!useMatch("/a/settings/*"),
