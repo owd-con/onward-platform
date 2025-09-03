@@ -6,14 +6,17 @@ import clsx from "clsx";
 
 import { useNotification } from "@/services/notification/hooks";
 import type { Notification } from "@/services/types";
+import type { RootState } from "@/services/store";
 import { dateFormat } from "@/utils/common";
 
 import { Button, Divider, Loading } from "@/components";
 
 import { IconBoxReceipt } from "./vector";
 import EmptySection from "./empty";
+import { useSelector } from "react-redux";
 
 const NotificationList = ({ onClose }: { onClose?: () => void }) => {
+  const Auth = useSelector((state: RootState) => state.auth);
   const navigate = useNavigate();
 
   const {
@@ -32,22 +35,25 @@ const NotificationList = ({ onClose }: { onClose?: () => void }) => {
 
     patchNotification({ id: d?.id, payload });
 
-    const parts = new URL(d?.link ?? "").pathname.split("/").filter(Boolean);
+    const url = new URL(d.link as string);
+    const path = url.pathname;
+    navigate(path);
 
-    const state = {
-      id: parts[1],
-      path: parts[0] === "requests" ? "request" : parts[0],
-      from: "notification",
-    };
+    // const state = {
+    //   id: parts[1],
+    //   path: parts[0] === "requests" ? "request" : parts[0],
+    //   from: "notification",
+    // };
 
-    navigate(`/a/${state.path}`, {
-      state,
-    });
+    // navigate(d.link as string);
   };
 
   useEffect(() => {
-    getNotification();
+    if (Auth?.authenticated) {
+      getNotification();
+    }
   }, [
+    Auth,
     patchNotificationResult?.isSuccess,
     patchNotificationReadResult?.isSuccess,
   ]);

@@ -71,9 +71,8 @@ const SignUpScreen = () => {
       usergroup_id: usergroup?.id,
       password,
       confirm_password: cp,
-      url: "https://onward.id/user/verification?token=%token%",
+      url: `${import.meta.env.VITE_APP_URL}verification?token=%token%`,
     };
-
     if (id) {
       payload.social_id = id;
     }
@@ -197,26 +196,21 @@ const SignUpScreen = () => {
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3">
                 <Input
+                  required
                   label="first name"
                   value={fn}
                   onChange={(e) => setFn(e.target.value)}
                   error={Form?.errors?.first_name as string}
                 />
                 <Input
+                  required
                   label="last name"
                   value={ln}
                   onChange={(e) => setLn(e.target.value)}
                   error={Form?.errors?.last_name as string}
                 />
                 <Input
-                  label="phone"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  error={Form?.errors?.phone as string}
-                />
-              </div>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                <Input
+                  required
                   label="email"
                   disabled={!!id}
                   value={email}
@@ -224,11 +218,21 @@ const SignUpScreen = () => {
                   error={Form?.errors?.email as string}
                 />
                 <Input
+                  required
                   label="username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   error={Form?.errors?.username as string}
                 />
+                <Input
+                  required
+                  label="phone"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  error={Form?.errors?.phone as string}
+                />
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                 <Input
                   label="password"
                   type="password"
@@ -243,7 +247,7 @@ const SignUpScreen = () => {
                   value={cp}
                   type="password"
                   onChange={(e) => setCp(e.target.value)}
-                  error={Form?.errors?.first_name as string}
+                  error={Form?.errors?.confirm_password as string}
                 />
               </div>
             </div>

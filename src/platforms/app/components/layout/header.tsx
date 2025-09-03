@@ -54,7 +54,7 @@ const Header: FC<HeaderProps> = ({
               <Button
                 variant="secondary"
                 styleType="link"
-                className="!text-warning-content !p-0 font-bold"
+                className="!text-warning-content !p-0 font-bold -mt-0.5"
                 size="sm"
                 onClick={() =>
                   navigate("/a/settings", { state: { tab: "verification" } })

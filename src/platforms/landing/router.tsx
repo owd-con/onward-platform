@@ -32,6 +32,7 @@ import {
   HiAdjustmentsVertical,
   HiBell,
   HiChatBubbleLeftRight,
+  HiCheckBadge,
   HiClipboardDocument,
   HiClipboardDocumentList,
   HiDocumentText,
@@ -182,7 +183,8 @@ const LandingRouter = () => {
                     <Avatar
                       status="online"
                       className="uppercase"
-                      placeholder
+                      placeholder={!Profile?.user?.avatar}
+                      src={Profile?.user?.avatar}
                       size="xs"
                       mask="circle"
                       variant="primary"
@@ -190,8 +192,27 @@ const LandingRouter = () => {
                       {Auth.session?.user?.username?.[0] ?? ""}
                     </Avatar>
                   }
-                  contentClassName="min-w-46 !p-0"
+                  contentClassName="min-w-54 !p-0"
                 >
+                  <div className="px-4 py-2 border-b border-base-300">
+                    <p className="text-base capitalize">
+                      Hi,{" "}
+                      <b>
+                        {Profile.user?.first_name}{" "}
+                        {Profile.user?.is_verified && (
+                          <HiCheckBadge className="text-primary" />
+                        )}
+                      </b>
+                    </p>
+                    {Profile.user?.usergroup?.name === "carrier" && (
+                      <span className="flex place-items-center gap-2">
+                        {Profile.company?.is_verified && (
+                          <HiCheckBadge className="text-primary" />
+                        )}
+                        {Profile.company?.name}, {Profile.company?.entities}
+                      </span>
+                    )}
+                  </div>
                   {dropdownMenu.map((menu, i) => {
                     if (menu.hidden) {
                       return null;

@@ -64,7 +64,7 @@ const Dropdown: DropdownComponent = ({
       </div>
       {open && (
         <ul
-          className={`dropdown-content menu rounded-box bg-base-100 z-10 w-auto p-2 shadow-md ${
+          className={`dropdown-content menu rounded-box bg-base-100 z-[2] w-auto p-2 shadow-md ${
             contentClassName ?? ""
           }`}
         >

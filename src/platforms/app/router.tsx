@@ -204,7 +204,7 @@ const AppRouter = () => {
       <main className="bg-base-200 w-full flex-1 min-h-screen h-auto lg:h-screen relative">
         <aside
           className={`
-    absolute h-full bg-base-100 z-50
+    absolute h-full bg-base-100 z-[999]
     shadow-[2px_0_4px_-2px_rgba(0,0,0,0.3)]
     transition-all duration-300 ease-in-out overflow-hidden
     ${open ? "w-80" : "w-0"}
