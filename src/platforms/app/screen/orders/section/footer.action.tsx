@@ -6,8 +6,13 @@ import type { Leg, OrderRequest } from "@/services/types";
 import { useMemo } from "react";
 import useLegAction from "./modal.action";
 
-export const FooterAction = ({ data, asShipper = false }: FooterRenderCtx) => {
+export const FooterAction = ({
+  data,
+  asShipper = false,
+  onConfirm,
+}: FooterRenderCtx) => {
   const { makeLegAction } = useLegAction();
+
   const d = data as OrderRequest;
   const legs: Leg[] = Array.isArray(d?.routes) ? d.routes : [];
 
@@ -23,24 +28,19 @@ export const FooterAction = ({ data, asShipper = false }: FooterRenderCtx) => {
 
   const nextUI: NextUI = useMemo(() => {
     for (const leg of legs) {
-      const isPOD = leg.type === "Place of discharge";
-
-      if (!isPOD) {
-        if (leg.status === "new")
-          return { kind: "single", leg, action: "depart" };
-        if (leg.status === "departed")
-          return { kind: "single", leg, action: "arrive" };
-        continue;
-      }
-
-      // POD leg
       if (leg.status === "new")
         return { kind: "single", leg, action: "depart" };
+      if (leg.status === "departed")
+        return { kind: "single", leg, action: "arrive" };
+
+      const isPOD = leg.type === "Place of discharge";
+      if (isPOD) {
+        if (leg.status !== "delivered") {
+          return { kind: "podFinal", leg };
+        }
+      }
 
       // POD status not new and not delivered => delivered/disputed choices
-      if (leg.status !== "new" && leg.status !== "delivered") {
-        return { kind: "podFinal", leg };
-      }
 
       // if already delivered, continue to next leg
     }
@@ -59,6 +59,7 @@ export const FooterAction = ({ data, asShipper = false }: FooterRenderCtx) => {
       action,
       onConfirm: async ({ orderId, legId, action }) => {
         console.log("CONFIRM api call:", { orderId, legId, action });
+        onConfirm?.();
       },
     });
 
@@ -95,7 +96,7 @@ export const FooterAction = ({ data, asShipper = false }: FooterRenderCtx) => {
           <Button
             size='sm'
             variant='primary'
-            styleType={nextUI.action === "depart" ? "outline" : undefined}
+            styleType='outline'
             onClick={() => openActionModal(nextUI.leg, nextUI.action)}
           >
             {nextUI.action === "depart" ? "Mark Departure" : "Mark Arrival"}
@@ -105,19 +106,11 @@ export const FooterAction = ({ data, asShipper = false }: FooterRenderCtx) => {
 
       {nextUI?.kind === "podFinal" && (
         <>
-          <span
-            className='text-xs text-base-content/70 truncate max-w-[240px]'
-            title={nextUI.leg?.area?.alias_name || nextUI.leg.type}
-          >
-            {nextUI.leg.type}
-            {nextUI.leg?.area?.alias_name
-              ? ` – ${nextUI.leg.area.alias_name}`
-              : ""}
-          </span>
           <div className='flex gap-2'>
             <Button
               size='sm'
               variant='success'
+              styleType='outline'
               onClick={() => openActionModal(nextUI.leg, "delivered")}
             >
               Mark Delivered

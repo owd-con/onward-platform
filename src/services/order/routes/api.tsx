@@ -20,14 +20,14 @@ export const orderRouteApi = createApi({
       }),
     }),
     markDelivered: builder.mutation({
-      query: ({ id, ...payload }) => ({
+      query: ({ id, payload }) => ({
         url: `/order/route/${id}/delivered`,
         method: "PUT",
         body: payload,
       }),
     }),
     markDisputed: builder.mutation({
-      query: ({ id, ...payload }) => ({
+      query: ({ id, payload }) => ({
         url: `/order/route/${id}/dispute`,
         method: "PUT",
         body: payload,

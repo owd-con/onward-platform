@@ -47,6 +47,11 @@ const OrderScreen = () => {
     }
   }, [getOrderResult]);
 
+  const refresh = () => {
+    getOrder({ document_status: tab }); // re-fetch current tab
+    setSelectedData({} as any); // optional: clear map focus
+  };
+
   const items: TabsItem[] = [
     {
       label: "Active Order",
@@ -125,7 +130,7 @@ const OrderScreen = () => {
             selectedData={selectedData}
             render='order'
             footer={({ data }) => (
-              <FooterAction data={data} asShipper={false} />
+              <FooterAction data={data} asShipper={false} onConfirm={refresh} />
             )}
           />
         </div>

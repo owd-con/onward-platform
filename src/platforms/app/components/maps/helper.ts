@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 export type FooterRenderCtx = {
   data: OrderRequest | PricingOffer;
   asShipper?: boolean;
+  onConfirm?: () => void;
 };
 
 export type FooterAction = ((ctx: FooterRenderCtx) => ReactNode) | ReactNode;
