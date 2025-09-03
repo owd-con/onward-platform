@@ -1,22 +1,22 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import type { Dayjs } from "dayjs";
 import clsx from "clsx";
+import type { Dayjs } from "dayjs";
+import { useEffect, useState } from "react";
 import { FaTrashAlt } from "react-icons/fa";
+import { HiDocumentCheck } from "react-icons/hi2";
 import {
   IoCalendarOutline,
   IoDocumentText,
   IoShieldCheckmark,
 } from "react-icons/io5";
-import { HiDocumentCheck } from "react-icons/hi2";
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
-import type { RootState } from "@/services/store";
-import { useServicesCategory } from "@/services/services/category/hooks";
-import { useServices } from "@/services/services/hooks";
 import { useOrderFreight } from "@/services/order/freight/hooks";
 import { useOrderRequest } from "@/services/order/request/hooks";
+import { useServicesCategory } from "@/services/services/category/hooks";
+import { useServices } from "@/services/services/hooks";
+import type { RootState } from "@/services/store";
 import type {
   Area,
   FreightTerm,
@@ -24,22 +24,22 @@ import type {
   ServiceType,
 } from "@/services/types";
 
+import { AreaOptions } from "@/platforms/landing/components/ui/area";
+import RemoteDropdown from "@/platforms/landing/components/ui/remote-dropdown";
 import {
   isFieldVisible,
   SERVICE_MAPPING,
   toNum,
 } from "@/platforms/landing/screen/explore/components/helper";
-import type {
-  LocationType,
-  SelectOptionValue,
-} from "@/platforms/landing/screen/explore/components/types";
-import RemoteDropdown from "@/platforms/landing/components/ui/remote-dropdown";
 import {
   categoryOptions,
   imoClass,
   serviceOptions,
 } from "@/platforms/landing/screen/explore/components/option";
-import { AreaOptions } from "@/platforms/landing/components/ui/area";
+import type {
+  LocationType,
+  SelectOptionValue,
+} from "@/platforms/landing/screen/explore/components/types";
 
 import {
   IconCustomsClearance,
@@ -176,7 +176,7 @@ const CreateScreen = () => {
   }[serviceOpt];
 
   const fetchData = (page?: number, search?: string) => {
-    getServicesCategory({ page, search });
+    getServicesCategory({ page, search, order_by: "hs_code" });
   };
 
   const fetchDataServices = (page?: number, search?: string) => {
@@ -418,26 +418,26 @@ const CreateScreen = () => {
   };
 
   return (
-    <Page className="h-full flex flex-col min-h-0">
+    <Page className='h-full flex flex-col min-h-0'>
       <Page.Header
-        title="Quick Request"
-        subtitle="Create a request so that our team can provide you a tailor-made offer."
+        title='Quick Request'
+        subtitle='Create a request so that our team can provide you a tailor-made offer.'
         actionDisabled={false}
       />
-      <Page.Body className="flex flex-col flex-1 space-y-6 lg:space-y-0 min-h-0 lg:gap-5">
-        <div className="bg-base-100 rounded-xl p-4 shadow-sm flex-1 flex flex-col min-h-0 gap-5 ">
-          <div className="flex-1 flex flex-col min-h-0 gap-5 overflow-y-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 divide-x divide-base-300">
-              <div className="flex flex-col space-y-5 pe-6">
-                <div className="text-base font-bold leading-7">
+      <Page.Body className='flex flex-col flex-1 space-y-6 lg:space-y-0 min-h-0 lg:gap-5'>
+        <div className='bg-base-100 rounded-xl p-4 shadow-sm flex-1 flex flex-col min-h-0 gap-5 '>
+          <div className='flex-1 flex flex-col min-h-0 gap-5 overflow-y-auto'>
+            <div className='grid grid-cols-1 lg:grid-cols-2 gap-6 divide-x divide-base-300'>
+              <div className='flex flex-col space-y-5 pe-6'>
+                <div className='text-base font-bold leading-7'>
                   Cargo details
                 </div>
-                <div className="flex flex-col space-y-5">
+                <div className='flex flex-col space-y-5'>
                   <RemoteDropdown<ServiceCategory>
                     required
-                    prefix={<IconSearch className="h-5 w-5" />}
-                    label="category"
-                    placeholder="select or search product from dropdown"
+                    prefix={<IconSearch className='h-5 w-5' />}
+                    label='category'
+                    placeholder='select or search based on hs code'
                     value={category}
                     onChange={setCategory}
                     onClear={() => {
@@ -452,7 +452,7 @@ const CreateScreen = () => {
                         )}
                       >
                         {item.name_en}
-                        <span className="text-base-content/50">
+                        <span className='text-base-content/50'>
                           {item?.hs_code}
                         </span>
                       </div>
@@ -468,8 +468,8 @@ const CreateScreen = () => {
                         options={categoryOptions}
                         value={type}
                         onChange={setType}
-                        className="!grid grid-cols-2 lg:grid-cols-4"
-                        activeClassName="!border-primary !text-primary !font-semibold"
+                        className='!grid grid-cols-2 lg:grid-cols-4'
+                        activeClassName='!border-primary !text-primary !font-semibold'
                         itemClassName={`!text-sm !rounded !font-normal ${
                           FormState.errors["category.type"]
                             ? "!text-error !border-error"
@@ -478,7 +478,7 @@ const CreateScreen = () => {
                       />
 
                       {(FormState.errors["category.type"] as string) && (
-                        <div className="-mt-5 text-error text-xs font-medium leading-[1.66] pt-1">
+                        <div className='-mt-5 text-error text-xs font-medium leading-[1.66] pt-1'>
                           {FormState.errors["category.type"] as string}
                         </div>
                       )}
@@ -486,11 +486,11 @@ const CreateScreen = () => {
                   )}
 
                   {type === "hazardous" && (
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                    <div className='grid grid-cols-1 lg:grid-cols-2 gap-3'>
                       <RemoteDropdown<SelectOptionValue>
                         required
-                        label="imo class"
-                        placeholder="select or search from dropdown"
+                        label='imo class'
+                        placeholder='select or search from dropdown'
                         value={imo_class}
                         onChange={setIC}
                         onClear={() => setIC(null)}
@@ -501,9 +501,9 @@ const CreateScreen = () => {
                       />
 
                       <Input
-                        label="um number"
+                        label='um number'
                         required
-                        placeholder="0"
+                        placeholder='0'
                         value={um_number ?? undefined}
                         onChange={(e) => handleChangeInput(e, setUN)}
                         error={FormState.errors["category.um_number"] as string}
@@ -512,12 +512,12 @@ const CreateScreen = () => {
                   )}
 
                   {type === "perishable" && (
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                    <div className='grid grid-cols-1 lg:grid-cols-2 gap-3'>
                       <Input
                         required
-                        label="temperature regime"
-                        suffix="&deg;C"
-                        placeholder="0"
+                        label='temperature regime'
+                        suffix='&deg;C'
+                        placeholder='0'
                         value={temperature_regime ?? undefined}
                         onChange={(e) => handleChangeInput(e, setTR)}
                         error={
@@ -527,9 +527,9 @@ const CreateScreen = () => {
                         }
                       />
                       <Input
-                        label="humidity"
-                        placeholder="0"
-                        type="number"
+                        label='humidity'
+                        placeholder='0'
+                        type='number'
                         value={humidity ?? undefined}
                         onChange={(e) => handleChangeInput(e, setHum)}
                       />
@@ -538,11 +538,11 @@ const CreateScreen = () => {
 
                   {type === "oversized" && (
                     <>
-                      <div className="flex items-end  group">
+                      <div className='flex items-end  group'>
                         <Input
-                          label="dimension"
-                          placeholder="0"
-                          type="number"
+                          label='dimension'
+                          placeholder='0'
+                          type='number'
                           className={`text-center !border-r-0 !rounded-r-none focus:!shadow-none
                          group-focus-within:!border-(--input-color)
                          group-hover:!border-(--input-color) ${
@@ -552,7 +552,7 @@ const CreateScreen = () => {
                          }`}
                           step={0.1}
                           suffix={
-                            <span className="text-base-content/50">
+                            <span className='text-base-content/50'>
                               &times;
                             </span>
                           }
@@ -565,11 +565,11 @@ const CreateScreen = () => {
                           }
                         />
                         <Input
-                          placeholder="0"
-                          type="number"
+                          placeholder='0'
+                          type='number'
                           step={0.1}
                           suffix={
-                            <span className="text-base-content/50">
+                            <span className='text-base-content/50'>
                               &times;
                             </span>
                           }
@@ -590,9 +590,9 @@ const CreateScreen = () => {
                           }
                         />
                         <Input
-                          placeholder="0"
-                          suffix="m"
-                          type="number"
+                          placeholder='0'
+                          suffix='m'
+                          type='number'
                           className={`text-center !border-l-0 !rounded-l-none focus:!shadow-none
                          group-focus-within:!border-(--input-color)
                          group-hover:!border-(--input-color) ${
@@ -618,7 +618,7 @@ const CreateScreen = () => {
                         (FormState.errors[
                           "category.dimensions_width"
                         ] as string)) && (
-                        <div className="-mt-5 text-error text-xs font-medium leading-[1.66] pt-1">
+                        <div className='-mt-5 text-error text-xs font-medium leading-[1.66] pt-1'>
                           {(FormState.errors[
                             "category.dimensions_length"
                           ] as string) ||
@@ -634,20 +634,20 @@ const CreateScreen = () => {
                   )}
                 </div>
 
-                <div className="text-base font-bold leading-7">
+                <div className='text-base font-bold leading-7'>
                   Associated services
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+                <div className='grid grid-cols-1 lg:grid-cols-3 gap-3'>
                   <Checkbox
                     label={
-                      <div className="flex place-items-center gap-3 text-sm capitalize">
-                        <IoShieldCheckmark className="h-4 w-4" />
+                      <div className='flex place-items-center gap-3 text-sm capitalize'>
+                        <IoShieldCheckmark className='h-4 w-4' />
                         insurance
                       </div>
                     }
-                    size="sm"
-                    labelClassName="border border-base-200 p-2 bg-base-100 shadow rounded-full"
+                    size='sm'
+                    labelClassName='border border-base-200 p-2 bg-base-100 shadow rounded-full'
                     checked={associated.is_insurance}
                     onClick={() =>
                       setAssociated({
@@ -658,13 +658,13 @@ const CreateScreen = () => {
                   />
                   <Checkbox
                     label={
-                      <div className="flex place-items-center gap-3 text-sm capitalize">
-                        <IconCustomsClearance className="h-4 w-4" />
+                      <div className='flex place-items-center gap-3 text-sm capitalize'>
+                        <IconCustomsClearance className='h-4 w-4' />
                         customs clearance
                       </div>
                     }
-                    size="sm"
-                    labelClassName="border border-base-200 p-2 bg-base-100 shadow rounded-full"
+                    size='sm'
+                    labelClassName='border border-base-200 p-2 bg-base-100 shadow rounded-full'
                     checked={associated.is_customs_clearance}
                     onClick={() =>
                       setAssociated({
@@ -675,13 +675,13 @@ const CreateScreen = () => {
                   />
                   <Checkbox
                     label={
-                      <div className="flex place-items-center gap-3 text-sm capitalize">
-                        <IoDocumentText className="h-4 w-4" />
+                      <div className='flex place-items-center gap-3 text-sm capitalize'>
+                        <IoDocumentText className='h-4 w-4' />
                         Certification
                       </div>
                     }
-                    size="sm"
-                    labelClassName="border border-base-200 p-2 bg-base-100 shadow rounded-full"
+                    size='sm'
+                    labelClassName='border border-base-200 p-2 bg-base-100 shadow rounded-full'
                     checked={associated.is_certification}
                     onClick={() =>
                       setAssociated({
@@ -692,13 +692,13 @@ const CreateScreen = () => {
                   />
                   <Checkbox
                     label={
-                      <div className="flex text-sm place-items-center gap-3 capitalize">
-                        <HiDocumentCheck className="h-4 w-4" />
+                      <div className='flex text-sm place-items-center gap-3 capitalize'>
+                        <HiDocumentCheck className='h-4 w-4' />
                         inspection service
                       </div>
                     }
-                    size="sm"
-                    labelClassName="border border-base-200 p-2 bg-base-100 shadow rounded-full"
+                    size='sm'
+                    labelClassName='border border-base-200 p-2 bg-base-100 shadow rounded-full'
                     checked={associated.is_inspection_services}
                     onClick={() =>
                       setAssociated({
@@ -713,8 +713,8 @@ const CreateScreen = () => {
                 {associated.is_insurance && (
                   <Input
                     required
-                    label="inscurance amount"
-                    type="currency"
+                    label='inscurance amount'
+                    type='currency'
                     value={associated.inscurance_amount}
                     onChange={(e) =>
                       setAssociated({
@@ -731,16 +731,16 @@ const CreateScreen = () => {
                 )}
 
                 <Input
-                  label="Additional information"
-                  type="textarea"
+                  label='Additional information'
+                  type='textarea'
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                 />
               </div>
 
-              <div className="mb-5 flex space-y-5 flex-col">
-                <div className="flex space-y-5 flex-col">
-                  <div className="text-base font-bold leading-7">
+              <div className='mb-5 flex space-y-5 flex-col'>
+                <div className='flex space-y-5 flex-col'>
+                  <div className='text-base font-bold leading-7'>
                     Request details
                   </div>
                   <RadioButtons
@@ -754,8 +754,8 @@ const CreateScreen = () => {
                       setBU(false);
                       setFreight(null);
                     }}
-                    className="!grid grid-cols-3 lg:grid-cols-3"
-                    activeClassName="!border-primary !text-primary !font-semibold"
+                    className='!grid grid-cols-3 lg:grid-cols-3'
+                    activeClassName='!border-primary !text-primary !font-semibold'
                     itemClassName={`!text-sm !rounded !font-normal gap-3 ${
                       FormState.errors?.service_id && serviceOpt === ""
                         ? "!text-error !border-error"
@@ -765,18 +765,18 @@ const CreateScreen = () => {
 
                   {(FormState.errors?.service_id as string) &&
                     serviceOpt === "" && (
-                      <div className="-mt-5 text-error text-xs font-medium leading-[1.66] pt-1">
+                      <div className='-mt-5 text-error text-xs font-medium leading-[1.66] pt-1'>
                         {FormState.errors?.service_id as string}
                       </div>
                     )}
 
                   {serviceOpt !== "" && (
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-2">
+                    <div className='grid grid-cols-1 lg:grid-cols-2 gap-3 mb-2'>
                       <RemoteDropdown<ServiceType>
                         required
-                        prefix={<IconSearch className="h-5 w-5" />}
-                        label="service"
-                        placeholder="select or search product from dropdown"
+                        prefix={<IconSearch className='h-5 w-5' />}
+                        label='service'
+                        placeholder='select or search from dropdown'
                         value={service}
                         onChange={(v) => {
                           setSvc(v);
@@ -800,9 +800,9 @@ const CreateScreen = () => {
 
                       {variantData?.length > 0 && (
                         <RemoteDropdown<ServiceType>
-                          prefix={<IconSearch className="h-5 w-5" />}
-                          label="Container Type"
-                          placeholder="select or search product from dropdown"
+                          prefix={<IconSearch className='h-5 w-5' />}
+                          label='Container Type'
+                          placeholder='select or search from dropdown'
                           value={container}
                           onChange={setCont}
                           onClear={() => setCont(null)}
@@ -825,16 +825,16 @@ const CreateScreen = () => {
                       {service &&
                         (variantData?.length === 0 || variantData === null) && (
                           <Checkbox
-                            size="sm"
-                            label="By units"
-                            labelClassName="lg:mt-7"
+                            size='sm'
+                            label='By units'
+                            labelClassName='lg:mt-7'
                             checked={byUnit}
                             onClick={() => setBU(!byUnit)}
                           />
                         )}
                     </div>
                   )}
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-2">
+                  <div className='grid grid-cols-1 lg:grid-cols-2 gap-3 mb-2'>
                     {isFieldVisible(
                       "weight",
                       serviceOpt,
@@ -843,10 +843,10 @@ const CreateScreen = () => {
                     ) && (
                       <Input
                         required
-                        label="Weight"
-                        placeholder="0"
-                        suffix="kg"
-                        type="number"
+                        label='Weight'
+                        placeholder='0'
+                        suffix='kg'
+                        type='number'
                         value={shipInfo.weight}
                         onChange={(e) =>
                           setSI({
@@ -868,9 +868,9 @@ const CreateScreen = () => {
                     ) && (
                       <Input
                         required
-                        label="Container Quantity"
-                        placeholder="0"
-                        type="number"
+                        label='Container Quantity'
+                        placeholder='0'
+                        type='number'
                         value={shipInfo.container_quantity}
                         onChange={(e) =>
                           setSI({
@@ -894,9 +894,9 @@ const CreateScreen = () => {
                     ) && (
                       <Input
                         required
-                        label="Quantity of Truck"
-                        placeholder="0"
-                        type="number"
+                        label='Quantity of Truck'
+                        placeholder='0'
+                        type='number'
                         value={shipInfo.quantity_of_truck}
                         onChange={(e) =>
                           setSI({
@@ -920,9 +920,9 @@ const CreateScreen = () => {
                     ) && (
                       <Input
                         required
-                        label="Volume"
-                        placeholder="0"
-                        type="number"
+                        label='Volume'
+                        placeholder='0'
+                        type='number'
                         value={shipInfo.volume}
                         onChange={(e) =>
                           setSI({
@@ -942,14 +942,14 @@ const CreateScreen = () => {
                       {items?.map((item, i) => (
                         <div
                           key={i}
-                          className="grid grid-cols-[repeat(2,minmax(0,1fr))_auto] lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] gap-3 mb-2 pb-2"
+                          className='grid grid-cols-[repeat(2,minmax(0,1fr))_auto] lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] gap-3 mb-2 pb-2'
                         >
-                          <div className="col-span-3 lg:col-span-2 group">
-                            <div className="flex items-end group">
+                          <div className='col-span-3 lg:col-span-2 group'>
+                            <div className='flex items-end group'>
                               <Input
-                                label="dimension"
-                                placeholder="0"
-                                type="number"
+                                label='dimension'
+                                placeholder='0'
+                                type='number'
                                 className={`text-center !border-r-0 !rounded-r-none focus:!shadow-none
                          group-focus-within:!border-(--input-color)
                          group-hover:!border-(--input-color) ${
@@ -959,7 +959,7 @@ const CreateScreen = () => {
                          }`}
                                 step={0.1}
                                 suffix={
-                                  <span className="text-base-content/50">
+                                  <span className='text-base-content/50'>
                                     &times;
                                   </span>
                                 }
@@ -969,11 +969,11 @@ const CreateScreen = () => {
                                 }
                               />
                               <Input
-                                placeholder="0"
-                                type="number"
+                                placeholder='0'
+                                type='number'
                                 step={0.1}
                                 suffix={
-                                  <span className="text-base-content/50">
+                                  <span className='text-base-content/50'>
                                     &times;
                                   </span>
                                 }
@@ -991,9 +991,9 @@ const CreateScreen = () => {
                                 }
                               />
                               <Input
-                                placeholder="0"
+                                placeholder='0'
                                 suffix={item.unit_dimension}
-                                type="number"
+                                type='number'
                                 className={`text-center !border-l-0 !rounded-l-none focus:!shadow-none
                          group-focus-within:!border-(--input-color)
                          group-hover:!border-(--input-color) ${
@@ -1016,7 +1016,7 @@ const CreateScreen = () => {
                               (FormState.errors[
                                 `items.${i}.width`
                               ] as string)) && (
-                              <div className="text-error text-xs font-medium leading-[1.66] pt-1">
+                              <div className='text-error text-xs font-medium leading-[1.66] pt-1'>
                                 {(FormState.errors[
                                   `items.${i}.length`
                                 ] as string) ||
@@ -1031,9 +1031,9 @@ const CreateScreen = () => {
                           </div>
 
                           <Input
-                            label="quantity"
-                            placeholder="0"
-                            type="number"
+                            label='quantity'
+                            placeholder='0'
+                            type='number'
                             value={item.quantity}
                             onChange={(e) =>
                               updateItem(i, "quantity", e.target.value)
@@ -1043,10 +1043,10 @@ const CreateScreen = () => {
                             }
                           />
                           <Input
-                            label="weight"
-                            placeholder="0"
+                            label='weight'
+                            placeholder='0'
                             suffix={item.unit_weight}
-                            type="number"
+                            type='number'
                             step={0.1}
                             value={item.weight}
                             onChange={(e) =>
@@ -1060,76 +1060,76 @@ const CreateScreen = () => {
                           {/* tombol hapus */}
                           <Button
                             onClick={() => removeItem(i)}
-                            styleType="link"
-                            className="self-center !text-error !p-0 mt-6"
+                            styleType='link'
+                            className='self-center !text-error !p-0 mt-6'
                           >
-                            <FaTrashAlt className="h-4 w-4" />
+                            <FaTrashAlt className='h-4 w-4' />
                           </Button>
                         </div>
                       ))}
 
                       <Button
                         onClick={addItem}
-                        styleType="soft"
-                        variant="secondary"
-                        size="sm"
+                        styleType='soft'
+                        variant='secondary'
+                        size='sm'
                       >
                         + Add Item
                       </Button>
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3">
+                  <div className='grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3'>
                     <DatePicker
                       required
-                      label="shipping at"
-                      mode="single"
+                      label='shipping at'
+                      mode='single'
                       prefix={
-                        <IoCalendarOutline className="h-5 w-5 text-base-content" />
+                        <IoCalendarOutline className='h-5 w-5 text-base-content' />
                       }
-                      suffix=""
+                      suffix=''
                       value={shippingAt || undefined}
                       onChange={(date) => setShippingAt(date as Dayjs)}
-                      placeholder="Pilih Tanggal"
+                      placeholder=''
                       disablePast
-                      className="flex-1"
+                      className='flex-1'
                       error={FormState.errors?.shipping_at as string}
                     />
 
                     <DatePicker
                       required
-                      label="Expired At"
-                      mode="single"
+                      label='Expired At'
+                      mode='single'
                       prefix={
-                        <IoCalendarOutline className="h-5 w-5 text-base-content" />
+                        <IoCalendarOutline className='h-5 w-5 text-base-content' />
                       }
-                      suffix=""
+                      suffix=''
                       value={expiredAt || undefined}
                       onChange={(date) => setExpiredAt(date as Dayjs)}
-                      placeholder="Pilih Tanggal"
+                      placeholder=''
                       disablePast
-                      className="flex-1"
+                      className='flex-1'
                       error={FormState.errors?.expired_at as string}
                     />
 
                     <AreaOptions
                       required
-                      label="From"
-                      placeholder="Pengambilan"
+                      label='From'
+                      placeholder='Pickup Point'
                       value={origin}
                       onChange={setOrigin}
-                      prefix={<IconDot className="h-5 w-5 text-info" />}
+                      prefix={<IconDot className='h-5 w-5 text-info' />}
                       type={areaType}
                       error={FormState.errors?.origin_id as string}
                     />
 
                     <AreaOptions
                       required
-                      label="To"
-                      placeholder="Tujuan"
+                      label='To'
+                      placeholder='Drop Point'
                       value={destination}
                       onChange={setDestination}
-                      prefix={<IconLocation className="h-5 w-5 text-accent" />}
+                      prefix={<IconLocation className='h-5 w-5 text-accent' />}
                       type={areaType}
                       error={FormState.errors?.destination_id as string}
                     />
@@ -1141,9 +1141,9 @@ const CreateScreen = () => {
                       byUnit
                     ) && (
                       <RemoteDropdown<FreightTerm>
-                        prefix={<IconSearch className="h-5 w-5" />}
+                        prefix={<IconSearch className='h-5 w-5' />}
                         label={`freight terms (${freightLabel})`}
-                        placeholder="select or search from dropdown"
+                        placeholder='select or search from dropdown'
                         value={freight}
                         onChange={setFreight}
                         onClear={() => {
@@ -1167,20 +1167,20 @@ const CreateScreen = () => {
               </div>
             </div>
           </div>
-          <div className="mb-5 flex flex-col border-t border-base-300 pt-5 gap-5 lg:gap-0">
-            <span className="text-sm leading-5">
+          <div className='mb-5 flex flex-col border-t border-base-300 pt-5 gap-5 lg:gap-0'>
+            <span className='text-sm leading-5'>
               By submitting the form, you agree to our{" "}
               <span
                 onClick={() => window.open("/privacy-policy", "_blank")}
-                className="cursor-pointer underline font-semibold"
+                className='cursor-pointer underline font-semibold'
               >
                 Terms of service and Privacy Policy
               </span>
               .
             </span>
             <Button
-              className="self-end rounded-md btn-block lg:btn-wide"
-              variant="primary"
+              className='self-end rounded-md btn-block lg:btn-wide'
+              variant='primary'
               onClick={handleSubmit}
               isLoading={createOrderRequestResult?.isLoading}
             >
