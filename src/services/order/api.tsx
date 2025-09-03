@@ -33,6 +33,20 @@ export const orderApi = createApi({
         params,
       }),
     }),
+    getOrderTracking: builder.query({
+      query: (params) => ({
+        url: `/tracking`,
+        method: "GET",
+        params,
+      }),
+    }),
+    getOrderImages: builder.query({
+      query: ({ id, params }) => ({
+        url: `/order/${id}/images`,
+        method: "GET",
+        params,
+      }),
+    }),
   }),
 });
 
@@ -42,4 +56,6 @@ export const {
   useLazyGetOrderQuery,
   useLazyShowOrderQuery,
   useLazyGetOrderBidCountQuery,
+  useLazyGetOrderTrackingQuery,
+  useLazyGetOrderImagesQuery,
 } = orderApi;

@@ -1,7 +1,9 @@
 import {
   useLazyGetOrderBidCountQuery,
   useLazyGetOrderDashboardQuery,
+  useLazyGetOrderImagesQuery,
   useLazyGetOrderQuery,
+  useLazyGetOrderTrackingQuery,
   useLazyShowOrderQuery,
 } from "./api";
 
@@ -53,6 +55,35 @@ export const useOrder = () => {
       if (import.meta.env.DEV) console.error("error:", err);
     }
   };
+
+  const [triggerGetOrderTracking, getOrderTrackingResult] =
+    useLazyGetOrderTrackingQuery();
+
+  const getOrderTracking = async (params?: object) => {
+    try {
+      await triggerGetOrderTracking(params).unwrap();
+    } catch (err) {
+      if (import.meta.env.DEV) console.error("error:", err);
+    }
+  };
+
+  const [triggerGetOrderImages, getOrderImagesResult] =
+    useLazyGetOrderImagesQuery();
+
+  const getOrderImages = async ({
+    id,
+    params,
+  }: {
+    id: string | number;
+    params?: object;
+  }) => {
+    try {
+      await triggerGetOrderImages({ id, params }).unwrap();
+    } catch (err) {
+      if (import.meta.env.DEV) console.error("error:", err);
+    }
+  };
+
   return {
     getOrderDashboard,
     getOrderDashboardResult,
@@ -62,5 +93,9 @@ export const useOrder = () => {
     getOrderBidCountResult,
     showOrderResult,
     showOrder,
+    getOrderTracking,
+    getOrderTrackingResult,
+    getOrderImages,
+    getOrderImagesResult,
   };
 };

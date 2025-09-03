@@ -8,16 +8,22 @@ import type { OrderRequest } from "@/services/types";
 import { Page } from "../../components/layout";
 import MapContainer from "../../components/maps/maps";
 
+import type { RootState } from "@/services/store";
+import { useSelector } from "react-redux";
 import { FooterAction } from "./section/footer.action";
 import TabOrderContent from "./section/tab.content";
 
 const OrderScreen = () => {
+  const Company = useSelector((state: RootState) => state.userProfile.company);
+
   const { getOrder, getOrderResult } = useOrder();
 
   const [search, setSearch] = useState<string>("");
   const [tab, setTab] = useState("active");
   const [data, setData] = useState<OrderRequest[]>([]);
   const [selectedData, setSelectedData] = useState<OrderRequest>({});
+
+  console.log(Company);
 
   const mapFocus = (order: OrderRequest) => {
     setSelectedData(order);
@@ -130,7 +136,11 @@ const OrderScreen = () => {
             selectedData={selectedData}
             render='order'
             footer={({ data }) => (
-              <FooterAction data={data} asShipper={false} onConfirm={refresh} />
+              <FooterAction
+                data={data}
+                asShipper={Company?.type === "shipper"}
+                onConfirm={refresh}
+              />
             )}
           />
         </div>

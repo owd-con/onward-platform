@@ -3,8 +3,14 @@ import type { Leg } from "@/services/types";
 import SimpleConfirmLegModal from "./action.confirm";
 import DeliveredLegModal from "./action.delivered"; // new
 import DisputedLegModal from "./action.disputed";
+import TrackingModal from "./action.tracking";
 
-export type LegAction = "depart" | "arrive" | "delivered" | "disputed";
+export type LegAction =
+  | "depart"
+  | "arrive"
+  | "delivered"
+  | "disputed"
+  | "tracking";
 
 export type ConfirmArgs = {
   orderId: string;
@@ -68,7 +74,12 @@ const useLegAction = () => {
         />
       );
     } else {
-      content = null;
+      content = (
+        <TrackingModal
+          orderId={orderId}
+          onClose={() => handleClose(modalId, fallback)}
+        />
+      );
     }
 
     if (content) {

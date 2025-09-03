@@ -39,10 +39,6 @@ export const FooterAction = ({
           return { kind: "podFinal", leg };
         }
       }
-
-      // POD status not new and not delivered => delivered/disputed choices
-
-      // if already delivered, continue to next leg
     }
     return null;
   }, [legs]);
@@ -66,7 +62,22 @@ export const FooterAction = ({
   if (asShipper) {
     return (
       <div className='flex items-center gap-4'>
-        <Button size='sm' variant='primary' styleType='outline'>
+        <Button
+          size='sm'
+          variant='primary'
+          styleType='outline'
+          onClick={() =>
+            makeLegAction({
+              orderId,
+              leg: {} as Leg,
+              action: "tracking",
+              onConfirm: async ({ orderId, legId, action }) => {
+                console.log("CONFIRM api call:", { orderId, legId, action });
+                onConfirm?.();
+              },
+            })
+          }
+        >
           <IconTracker /> Tracking
         </Button>
         <ButtonStartChat
