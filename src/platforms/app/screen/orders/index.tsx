@@ -25,8 +25,6 @@ const OrderScreen = () => {
   const [data, setData] = useState<OrderRequest[]>([]);
   const [selectedData, setSelectedData] = useState<OrderRequest>({});
 
-  console.log(Company);
-
   const mapFocus = (order: OrderRequest) => {
     setSelectedData(order);
   };
@@ -63,7 +61,7 @@ const OrderScreen = () => {
   const items: TabsItem[] = [
     {
       label: (
-        <div className="transition-all duration-300 ease-in-out peer-checked:scale-105">
+        <div className='transition-all duration-300 ease-in-out peer-checked:scale-105'>
           Active Order
         </div>
       ),
@@ -78,11 +76,11 @@ const OrderScreen = () => {
     },
     {
       label: (
-        <div className="transition-all duration-300 ease-in-out peer-checked:scale-105">
+        <div className='transition-all duration-300 ease-in-out peer-checked:scale-105'>
           Closed Order
         </div>
       ),
-      value: "closed",
+      value: "completed",
       content: (
         <TabOrderContent
           data={data}
@@ -103,30 +101,30 @@ const OrderScreen = () => {
   }, [params]);
 
   return (
-    <Page className="h-full flex flex-col min-h-0">
+    <Page className='h-full flex flex-col min-h-0'>
       <Page.Header
-        title="Orders"
-        subtitle="Monitor and manage all your ongoing order"
+        title='Orders'
+        subtitle='Monitor and manage all your ongoing order'
       />
-      <Page.Body className="flex flex-col lg:flex-row flex-1 space-y-6 lg:space-y-0 min-h-0 lg:gap-5">
-        <div className="flex flex-col w-full lg:w-1/3 lg:border border-base-300 shadow-xs bg-base-100 rounded-xl overflow-hidden">
+      <Page.Body className='flex flex-col lg:flex-row flex-1 space-y-6 lg:space-y-0 min-h-0 lg:gap-5'>
+        <div className='flex flex-col w-full lg:w-1/3 lg:border border-base-300 shadow-xs bg-base-100 rounded-xl overflow-hidden'>
           <Tabs
             value={tab}
             onChange={setTab}
             items={items}
-            tabClass="flex-1 py-2 lg:py-0 group"
-            tabWrapperClass="mx-4 mt-4"
-            variant="boxed"
-            activeClass="font-semibold"
-            contentClass="flex-1 flex flex-col min-h-0 !border-0"
+            tabClass='flex-1 py-2 lg:py-0 group'
+            tabWrapperClass='mx-4 mt-4'
+            variant='boxed'
+            activeClass='font-semibold'
+            contentClass='flex-1 flex flex-col min-h-0 !border-0'
           >
-            <div className="px-4 py-3 border-b border-base-300">
+            <div className='px-4 py-3 border-b border-base-300'>
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Cari"
-                className="!rounded-xl"
-                prefix={<IconSearch className="h-5 w-5" />}
+                placeholder='Cari'
+                className='!rounded-xl'
+                prefix={<IconSearch className='h-5 w-5' />}
                 suffix={
                   search && (
                     <Button
@@ -134,11 +132,11 @@ const OrderScreen = () => {
                         e.stopPropagation();
                         setSearch("");
                       }}
-                      variant="error"
-                      shape="circle"
-                      size="xs"
-                      styleType="soft"
-                      className="text-error hover:text-base-100 !p-0"
+                      variant='error'
+                      shape='circle'
+                      size='xs'
+                      styleType='soft'
+                      className='text-error hover:text-base-100 !p-0'
                     >
                       &times;
                     </Button>
@@ -148,12 +146,12 @@ const OrderScreen = () => {
             </div>
           </Tabs>
         </div>
-        <div className="p-4 border border-base-300 flex-1 hidden lg:block bg-base-100 rounded-xl">
+        <div className='p-4 border border-base-300 flex-1 hidden lg:block bg-base-100 rounded-xl'>
           <MapContainer
             data={data}
             result={getOrderResult}
             selectedData={selectedData}
-            render="order"
+            render='order'
             footer={({ data }) => (
               <FooterAction
                 data={data}

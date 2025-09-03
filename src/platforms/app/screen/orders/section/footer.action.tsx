@@ -59,6 +59,8 @@ export const FooterAction = ({
       },
     });
 
+  if (d?.document_status === "cancelled") return;
+
   if (asShipper) {
     return (
       <div className='flex items-center gap-4'>
@@ -71,10 +73,6 @@ export const FooterAction = ({
               orderId,
               leg: {} as Leg,
               action: "tracking",
-              onConfirm: async ({ orderId, legId, action }) => {
-                console.log("CONFIRM api call:", { orderId, legId, action });
-                onConfirm?.();
-              },
             })
           }
         >
@@ -136,6 +134,23 @@ export const FooterAction = ({
             </Button>
           </div>
         </>
+      )}
+
+      {d?.document_status === "delivered" && (
+        <Button
+          size='sm'
+          variant='primary'
+          styleType='outline'
+          onClick={() =>
+            makeLegAction({
+              orderId,
+              leg: {} as Leg,
+              action: "tracking",
+            })
+          }
+        >
+          <IconTracker /> Tracking
+        </Button>
       )}
 
       {/* Chat to shipper is always shown */}
