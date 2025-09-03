@@ -1,4 +1,4 @@
-import { Avatar, Button, FileInput, Input } from "@/components";
+import { Avatar, Button, FileInput, Input, useEnigmaUI } from "@/components";
 import type { RootState } from "@/services/store";
 import { usePresignedUploader } from "@/services/uploader/hooks";
 import { useUserProfile } from "@/services/user/profile/hooks";
@@ -11,7 +11,7 @@ const TabContentProfile = () => {
   const Form = useSelector((state: RootState) => state.form);
   const { upload, cancel, progress, isUploading, error } =
     usePresignedUploader("avatar");
-  const [url, setUrl] = useState<string | null>(null);
+  const { showToast } = useEnigmaUI();
 
   const [avatar, setAvatar] = useState<string | null>(null);
   const [fName, setFName] = useState<string>("");
@@ -19,7 +19,13 @@ const TabContentProfile = () => {
   const [email, setEmail] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
 
-  const { updateMe, updateMeResult, getMe } = useUserProfile();
+  const {
+    updateMe,
+    updateMeResult,
+    getMe,
+    patchMeVerification,
+    patchMeVerificationResult,
+  } = useUserProfile();
 
   const handleUpdate = () => {
     const payload = {
@@ -27,6 +33,7 @@ const TabContentProfile = () => {
       last_name: lName,
       email: "",
       phone,
+      avatar,
     };
 
     updateMe(payload);
@@ -37,14 +44,19 @@ const TabContentProfile = () => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    setAvatar(URL.createObjectURL(file));
+    const ext = file.name.split(".").pop() || "";
+    const fixedName = `avatar-${User?.id}.${ext}`;
 
-    try {
-      const { downloadUrl } = await upload(file);
-      setAvatar(downloadUrl);
-    } catch {
-      // error state is already handled by usePresignedUploader
-    }
+    const { downloadUrl } = await upload(file, fixedName);
+    setAvatar(downloadUrl);
+  };
+
+  const handleReqVerif = () => {
+    const payload = {
+      url: "https://onward.id/user/verification?token=%token%",
+    };
+
+    patchMeVerification(payload);
   };
 
   useEffect(() => {
@@ -52,13 +64,31 @@ const TabContentProfile = () => {
     setLName(User?.last_name ?? "");
     setEmail(User?.email ?? "");
     setPhone(User?.phone ?? "");
+    setAvatar(User?.avatar ?? "");
   }, [User]);
 
   useEffect(() => {
     if (updateMeResult.isSuccess) {
       getMe();
+      showToast({
+        message: "Data saved successfully",
+        type: "success",
+        position: "top-end",
+        duration: 5000,
+      });
     }
   }, [updateMeResult]);
+
+  useEffect(() => {
+    if (patchMeVerificationResult.isSuccess) {
+      showToast({
+        message: patchMeVerificationResult?.data?.message,
+        type: "success",
+        position: "top-end",
+        duration: 5000,
+      });
+    }
+  }, [patchMeVerificationResult]);
 
   return (
     <div className='flex-1 flex flex-col min-h-0'>
@@ -97,6 +127,7 @@ const TabContentProfile = () => {
             }
             size='md'
             label='profile Picture'
+            accept='image/*'
             hint={
               isUploading
                 ? `Uploading… ${progress}%`
@@ -150,6 +181,8 @@ const TabContentProfile = () => {
                   variant='primary'
                   styleType='link'
                   className='text-primary'
+                  onClick={handleReqVerif}
+                  isLoading={patchMeVerificationResult.isLoading}
                 >
                   Verify your email
                 </Button>

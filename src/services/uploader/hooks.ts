@@ -18,7 +18,7 @@ export const usePresignedUploader = (namespace = "uploads") => {
   const abortRef = useRef<AbortController | null>(null);
 
   const upload = useCallback(
-    async (file: File): Promise<UploadOutcome> => {
+    async (file: File, fixedName: string): Promise<UploadOutcome> => {
       setError(null);
       setProgress(0);
       setUploading(true);
@@ -28,7 +28,7 @@ export const usePresignedUploader = (namespace = "uploads") => {
         // presign now returns { upload_url, download_url, ... } directly
         const presign = await getPresign({
           namespace,
-          filename: file.name,
+          filename: fixedName,
           mime_type: file.type || "application/octet-stream",
         }).unwrap();
 

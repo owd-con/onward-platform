@@ -137,6 +137,7 @@ export interface User {
   last_login_at?: string;
   last_activity_at?: string;
   is_deleted?: boolean;
+  avatar?: string;
 }
 
 export interface Usergroup {
@@ -174,10 +175,11 @@ export interface ServiceType {
   parent_id?: string;
   name?: string;
   level?: string;
+  mode?: string;
   created_at?: string;
   updated_at?: string;
   is_deleted?: boolean;
-  alias_name?: boolean;
+  alias_name?: string;
   parent?: ServiceType;
 }
 
@@ -218,21 +220,27 @@ export interface CompanyUser {
 export interface Company {
   id?: string;
   owner_user?: CompanyUser | null;
-  service_types?: string[] | null;
+  service_types?: ServiceType[] | null;
+  operational_areas?: Area[] | null;
   type?: string;
   name?: string;
   brand?: string;
   entities?: string;
+  industry?: string;
+  address?: string;
   phone?: string;
   terms_of_payment?: number;
   files?: unknown | null;
   logo?: string;
+  region?: Area;
   account_number?: string;
   account_name?: string;
   bank_name?: string;
   created_at?: string;
   updated_at?: string;
   verified_at?: string;
+  no_npwp?: string;
+  no_siup_nib?: string;
   is_owner?: boolean;
   is_pkp?: boolean;
   is_siupjpt?: boolean;

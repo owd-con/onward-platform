@@ -15,8 +15,11 @@ export const FileInput = ({
   ghost,
   disabled,
   className,
+  hidden,
   ...rest
 }: FileInputProps) => {
+  if (hidden) return null;
+
   const sizeClass = {
     xs: "file-input-xs",
     sm: "file-input-sm",

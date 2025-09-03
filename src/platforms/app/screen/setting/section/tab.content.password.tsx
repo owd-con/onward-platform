@@ -1,4 +1,4 @@
-import { Button, Input } from "@/components";
+import { Button, Input, useEnigmaUI } from "@/components";
 import type { RootState } from "@/services/store";
 import { useUserProfile } from "@/services/user/profile/hooks";
 import { useEffect, useState } from "react";
@@ -6,6 +6,7 @@ import { useSelector } from "react-redux";
 
 const TabContentPassword = () => {
   const Form = useSelector((state: RootState) => state.form);
+  const { showToast } = useEnigmaUI();
 
   const [password, setPassword] = useState<string>("");
   const [confirmPassword, setConfirmPassword] = useState<string>("");
@@ -24,6 +25,12 @@ const TabContentPassword = () => {
   useEffect(() => {
     if (updateMePasswordResult.isSuccess) {
       getMe();
+      showToast({
+        message: updateMePasswordResult?.data?.message,
+        type: "success",
+        position: "top-end",
+        duration: 5000,
+      });
     }
   }, [updateMePasswordResult]);
 
