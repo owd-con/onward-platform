@@ -5,7 +5,6 @@ import {
   HiClipboardDocument,
   HiClipboardDocumentList,
   HiDocumentText,
-  HiMiniBuildingOffice,
   HiMiniCreditCard,
   HiRectangleGroup,
 } from "react-icons/hi2";
@@ -86,12 +85,6 @@ const AppRouter = () => {
       onClick: () => navigate("/a/billings"),
       active: !!useMatch("/a/billings/*"),
       icon: <HiMiniCreditCard size={18} />,
-    },
-    {
-      label: "Companies",
-      onClick: () => navigate("/a/companies"),
-      active: !!useMatch("/a/companies/*"),
-      icon: <HiMiniBuildingOffice size={18} />,
     },
     {
       label: "Settings",

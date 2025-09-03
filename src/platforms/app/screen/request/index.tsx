@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { HiPlus } from "react-icons/hi2";
 import { useSelector } from "react-redux";
 
@@ -8,36 +8,66 @@ import type { RootState } from "@/services/store";
 import { IconBoxWing } from "@/assets/icons";
 
 import EmptySection from "../../components/empty";
-import TabRequestContent from "./section/tab.content";
+import TabActiveContent from "./section/tab.active";
 import { Page } from "../../components/layout";
+import { useOrderBid } from "@/services/order/bid/hooks";
+import TabApproveContent from "./section/tab.approve";
+import TabAcceptedContent from "./section/tab.accepted";
+import TabCompleteContent from "./section/tab.complete";
+
+function labelIndicator(label: string, value: number) {
+  return (
+    <div className='flex items-center'>
+      <span>{label}</span>
+      <span className='badge group-checked:bg-amber-300 bg-base-content text-base-100 badge-xs ml-1'>
+        {value}
+      </span>
+    </div>
+  );
+}
 
 const RequestScreen = () => {
   const UserState = useSelector((state: RootState) => state.userProfile.user);
+  const fallback = useSelector((state: RootState) => state.utils?.fallback);
+
+
+  const { showBidCount, showBidCountResult } = useOrderBid();
 
   const [tab, setTab] = useState("active");
+
+  const approvedCount = showBidCountResult?.data?.data?.approve || 0;
+  const paendingPaymentsCount = showBidCountResult?.data?.data?.pending || 0;
 
   const items: TabsItem[] = [
     {
       label: "Request List",
       value: "active",
-      content: <TabRequestContent status="active" />,
+      content: <TabActiveContent/>,
     },
     {
-      label: "Approved Request",
+      label: labelIndicator("Approved Request", approvedCount),
       value: "approved",
-      content: <TabRequestContent status="approved" />,
+      content: <TabApproveContent/>,
     },
     {
-      label: "Pending Payments",
+      label: labelIndicator("Pending Payments", paendingPaymentsCount),
       value: "accepted",
-      content: <TabRequestContent status="accepted" />,
+      content: <TabAcceptedContent />,
     },
     {
       label: "Request History",
       value: "completed",
-      content: <TabRequestContent status="completed" />,
+      content: <TabCompleteContent />
     },
   ];
+
+  useEffect(() => {
+    showBidCount();
+  }, []);
+
+  useEffect(() => {
+    showBidCount();
+  }, [fallback]);
 
   return (
     <Page className="h-full flex flex-col min-h-0">

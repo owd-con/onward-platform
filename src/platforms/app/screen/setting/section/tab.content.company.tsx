@@ -27,7 +27,7 @@ const initialFiles: PayloadCompanyFiles = {
 const TabContentCompany = () => {
   const Company = useSelector((state: RootState) => state.userProfile.company);
   const Form = useSelector((state: RootState) => state.form);
-  const { upload, cancel, progress, isUploading, error } =
+  const { upload, progress, isUploading } =
     usePresignedUploader("company");
   const { showToast } = useEnigmaUI();
 

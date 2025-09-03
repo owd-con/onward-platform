@@ -90,7 +90,7 @@ const statusVariantMap: Record<string, BadgeVariant> = {
   disputed: "error",
   completed: "success",
   "waiting carrier approval": "warning",
-  "waiting for approval": "warning",
+  "waiting for approval": "success",
 };
 
 export function statusBadge(status: string): React.ReactNode {

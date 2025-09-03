@@ -1,31 +1,32 @@
-import { useEffect, useState, type FC } from "react";
+import { useEffect, type FC } from "react";
 import clsx from "clsx";
-import { useSelector } from "react-redux";
 
 import { fieldType } from "./helper";
 
-import type { OrderRequest, Route, ServiceCategory } from "@/services/types";
+import type { OrderRequest, Route } from "@/services/types";
 import { useOrderRequest } from "@/services/order/request/hooks";
-import { useOrderOffer } from "@/services/order/offer/hooks";
-import { usePayment } from "@/services/payment/hooks";
-import type { RootState } from "@/services/store";
 
 import { Button, Modal, useEnigmaUI } from "@/components";
-import { postedAgo } from "@/utils/common";
-import { IconSearch } from "@/assets/icons";
+import { currencyFormat, postedAgo } from "@/utils/common";
 
 import { useDrawerDetail } from "@/platforms/app/components/drawer";
 import RouteLine from "@/platforms/landing/components/ui/routeLine";
 import { modaIcon, statusBadge } from "@/platforms/app/components/utils";
-import RemoteDropdown from "@/platforms/landing/components/ui/remote-dropdown";
+import { HiChatBubbleLeftRight } from "react-icons/hi2";
+import { useNavigate } from "react-router-dom";
+import FormBank from "../form/bank";
+import { setFallback } from "@/services/utils/slice";
+import { useDispatch } from "react-redux";
+import useOfferAction from "@/platforms/app/components/drawer/request/action.offer";
 
 interface CardRequestProps {
   data: OrderRequest;
-  reload?: () => void;
+  type?: string;
   view?: string;
 }
 
-const SubmittedFooter: FC<CardRequestProps> = ({ data, reload }) => {
+const ActiveFooter: FC<CardRequestProps> = ({ data }) => {
+  const dispatch = useDispatch();
   const { openModal, closeModal } = useEnigmaUI();
 
   const {
@@ -134,16 +135,20 @@ const SubmittedFooter: FC<CardRequestProps> = ({ data, reload }) => {
   useEffect(() => {
     if (updateOrderRequestCloseResult?.isSuccess) {
       closeModal("close-request");
-      reload?.();
+      dispatch(setFallback("active"));
     }
   }, [updateOrderRequestCloseResult]);
 
   useEffect(() => {
     if (updateOrderRequestReopenResult?.isSuccess) {
       closeModal("reopen-request");
-      reload?.();
+      dispatch(setFallback("active"));
     }
   }, [updateOrderRequestReopenResult]);
+
+  useEffect(() => {
+    dispatch(setFallback(""));
+  }, []);
 
   return (
     <div className="px-4 py-2 border-t border-base-200 bg-base-200 grid grid-cols-1 lg:grid-cols-3 items-center gap-3 lg:gap-0">
@@ -191,186 +196,146 @@ const SubmittedFooter: FC<CardRequestProps> = ({ data, reload }) => {
   );
 };
 
-const AcceptedFooter: FC<CardRequestProps> = ({ data, reload }) => {
-  const { openModal, closeModal } = useEnigmaUI();
+const ApproveFooter: FC<CardRequestProps> = ({ data }) => {
+  const { makeAction } = useOfferAction();
+
   const { show } = useDrawerDetail();
-  const FormState = useSelector((state: RootState) => state.form);
-
-  const { updateOrderRequestOfferCancel, updateOrderRequestOfferCancelResult } =
-    useOrderOffer();
-
-  const { showPayment, showPaymentResult } = usePayment();
-
-  const [payment, setPayment] = useState<ServiceCategory | null>(null);
-
-  const handleClose = () => {
-    updateOrderRequestOfferCancel({ id: data.id as string });
-  };
-
-  const fetchData = (page?: number, search?: string) => {
-    showPayment({ id: data.id as string, params: { page, search } });
-  };
-
-  const handleCloseModal = () => {
-    openModal({
-      id: "cancel-request",
-      content: (
-        <Modal.Wrapper
-          open
-          onClose={() =>
-            updateOrderRequestOfferCancelResult?.isLoading
-              ? null
-              : closeModal("cancel-request")
-          }
-          closeOnOutsideClick={false}
-        >
-          <Modal.Header className="text-red-900 !font-bold leading-7">
-            Cancel this bid offer?
-          </Modal.Header>
-          <Modal.Body className="text-sm font-normal leading-5">
-            Once you cancel this bid offer, this offer will disappeared from
-            Offer List
-          </Modal.Body>
-          <Modal.Footer className="flex-1">
-            <Button
-              className="flex-1 rounded-xl"
-              variant="error"
-              onClick={() => handleClose()}
-              isLoading={updateOrderRequestOfferCancelResult?.isLoading}
-            >
-              Yes
-            </Button>
-            <Button
-              className="flex-1 rounded-xl"
-              variant="error"
-              styleType="outline"
-              onClick={() => closeModal("cancel-request")}
-              disabled={updateOrderRequestOfferCancelResult?.isLoading}
-            >
-              No
-            </Button>
-          </Modal.Footer>
-        </Modal.Wrapper>
-      ),
-    });
-  };
-
-  const handlePaymentModal = () => {
-    openModal({
-      id: "payment-request",
-      content: (
-        <Modal.Wrapper open onClose={() => closeModal("payment-request")}>
-          <Modal.Body>
-            <div className="text-lg text-primary font-bold mb-3">
-              Complete your payment
-            </div>
-            <div className="text-sm font-normal leading-5">
-              Choose your payment method to complete this request. After
-              payment, it will move to <b>Request History</b> and appear in your{" "}
-              <b>Orders</b>.
-            </div>
-            <div className="w-full">
-              <RemoteDropdown<ServiceCategory>
-                required
-                prefix={<IconSearch className="h-5 w-5" />}
-                label="payment options"
-                placeholder="select or search product from dropdown"
-                value={payment}
-                onChange={setPayment}
-                onClear={() => {
-                  setPayment(null);
-                }}
-                getLabel={(item) => item.name_en as string}
-                renderItem={(item) => (
-                  <div
-                    className={clsx(
-                      "flex place-items-center place-content-between"
-                    )}
-                  >
-                    {item.name_en}
-                  </div>
-                )}
-                fetchData={fetchData}
-                hook={showPaymentResult}
-                error={FormState.errors?.payment as string}
-              />
-            </div>
-          </Modal.Body>
-        </Modal.Wrapper>
-      ),
-    });
-  };
-
-  useEffect(() => {
-    if (updateOrderRequestOfferCancelResult?.isSuccess) {
-      closeModal("cancel-request");
-      reload?.();
-    }
-  }, [updateOrderRequestOfferCancelResult]);
 
   const statusLabel =
-    data?.status === "accepted" && !data?.is_carrier_accepted
+    data?.status === "offered" && data?.is_shipper_accepted
       ? "waiting for approval"
       : data?.status;
 
   return (
     <div className="px-4 py-2 border-t border-base-200 bg-base-200 grid grid-cols-1 lg:grid-cols-3 items-center gap-3 lg:gap-0">
-      {!data.is_carrier_accepted && (
-        <div>
-          <div className="text-xs font-semibold leading-4 text-base-content/50">
-            Bid Status:
-          </div>
-          <div>{statusBadge(statusLabel as string)}</div>
+      <div>
+        <div className="text-xs font-semibold leading-4 text-base-content/50">
+          Bid Status:
         </div>
-      )}
+        <div>{statusBadge(statusLabel as string)}</div>
+      </div>
 
+      <div
+        className="flex gap-3 place-content-end col-span-2"
+      >
+        <Button
+          size="sm"
+          className="flex-1 btn-block  rounded-full"
+          styleType="outline"
+          variant="error"
+          onClick={() =>
+            makeAction({
+              id: data?.offer?.id as string,
+              action:"cancel",
+            })
+          }
+        >
+          Cancel Bid Offer
+        </Button>
+        <Button
+          size="sm"
+          className="flex-1 btn-block rounded-full"
+          styleType="outline"
+          variant="primary"
+          onClick={() => show({ id: data?.offer?.id as string, type: "offer" })}
+        >
+          See Detail Offer
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+const AcceptedFooter: FC<CardRequestProps> = ({ data }) => {
+  const { makeAction } = useOfferAction();
+
+  const { openModal, closeModal } = useEnigmaUI();
+
+  const handlePaymentModal = () => {
+    openModal({
+      id: "payment-request",
+      content: (
+        <FormBank
+          data={data}
+          onClose={() => closeModal("payment-request")}
+        />
+      ),
+    });
+  };
+
+  return (
+    <div className="px-4 py-2 border-t border-base-200 bg-base-200 grid grid-cols-1 lg:grid-cols-3 items-center gap-3 lg:gap-0">
       <div
         className={clsx(
           "flex gap-3 place-content-end",
           data.is_carrier_accepted ? "col-span-3" : "col-span-2"
         )}
       >
-        {data.is_carrier_accepted && (
-          <Button
-            size="sm"
-            className="flex-1 btn-block rounded-full"
-            variant="primary"
-            onClick={handlePaymentModal}
-          >
-            Pay Offer
-          </Button>
-        )}
+        <Button
+          size="sm"
+          className="flex-1 btn-block rounded-full"
+          variant="primary"
+          onClick={handlePaymentModal}
+        >
+          Pay Offer
+        </Button>
         <Button
           size="sm"
           className="flex-1 btn-block  rounded-full"
           styleType="outline"
           variant="error"
-          onClick={handleCloseModal}
+          onClick={() =>
+            makeAction({
+              id: data?.offer?.id as string,
+              action:"cancel",
+            })
+          }
         >
-          Cancel Bid Offer
+          Cancel Offer
         </Button>
-        {!data.is_carrier_accepted && (
-          <Button
-            size="sm"
-            className="flex-1 btn-block rounded-full"
-            styleType="outline"
-            variant="primary"
-            onClick={() => show({ id: data.id as string, type: "request" })}
-          >
-            See Detail Offer
-          </Button>
-        )}
       </div>
     </div>
   );
 };
 
-const CardRequest: FC<CardRequestProps> = ({ data, reload, view }) => {
-  const statusLabel =
-    data?.status === "offered" && data?.is_shipper_accepted
-      ? "waiting carrier approval"
-      : data?.status;
+const CompletedFooter: FC<CardRequestProps> = ({ data }) => {
+  const navigate = useNavigate();
 
+  const { show } = useDrawerDetail();
+
+  return (
+    <div className="px-4 py-2 border-t border-base-200 bg-base-200 grid grid-cols-1 lg:grid-cols-3 items-center gap-3 lg:gap-0">
+      <div
+        className={clsx(
+          "flex gap-3 place-content-end",
+          data.is_carrier_accepted ? "col-span-3" : "col-span-2"
+        )}
+      >
+        <Button
+          size="sm"
+          className="flex-1 btn-block rounded-full"
+          variant="primary"
+          onClick={() => {
+            navigate(`/a/message?user_id=${data?.offer?.company?.owner_user?.id}`);
+          }}
+        >
+          <HiChatBubbleLeftRight /> Message Carrier
+        </Button>
+        <Button
+          size="sm"
+          className="flex-1 btn-block rounded-full"
+          styleType="outline"
+          variant="primary"
+          onClick={() => show({ id: data.id as string, type: "request" })}
+        >
+          See Detail Offer
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+const CardRequest: FC<CardRequestProps> = ({ type, data }) => {
   return (
     <div className="border shadow-xs rounded-xl border-base-300 overflow-hidden">
       <div className="p-4 flex flex-col gap-4">
@@ -378,7 +343,7 @@ const CardRequest: FC<CardRequestProps> = ({ data, reload, view }) => {
           <div className="text-xs font-semibold leading-4 text-base-content/70">
             {postedAgo(data?.created_at as string)}
           </div>
-          <div>{statusBadge(statusLabel as string)}</div>
+          <div>{statusBadge(data?.status as string)}</div>
         </div>
 
         <div className="grid grid-cols-8 items-center ">
@@ -416,7 +381,7 @@ const CardRequest: FC<CardRequestProps> = ({ data, reload, view }) => {
           />
         </div>
 
-        {(view === "accepted" || view === "approved") && (
+        {(type === "approve" || type === "accepted" || type === 'completed') && (
           <div className="border-t-2 border-base-300 pt-2 border-dashed">
             <div className="text-sm font-semibold leading-4 mb-2">
               Offered by
@@ -426,8 +391,8 @@ const CardRequest: FC<CardRequestProps> = ({ data, reload, view }) => {
                 <div className="h-9 w-9">
                   <img
                     src={
-                      data?.company?.logo !== ""
-                        ? `url(${data?.company?.logo})`
+                      data?.offer?.company?.logo !== ""
+                        ? `url(${data?.offer?.company?.logo})`
                         : "/images/no-image.png"
                     }
                     className="object-center"
@@ -437,15 +402,15 @@ const CardRequest: FC<CardRequestProps> = ({ data, reload, view }) => {
                   <div className="text-xs leading-4 font-semibold text-base-content/70">
                     Carrier:{" "}
                     <span className="text-primary">
-                      {data?.carrier?.brand !== ""
-                        ? data?.carrier?.brand
-                        : data?.carrier?.name}
+                      {data?.offer?.company?.brand !== ""
+                        ? data?.offer?.company?.brand
+                        : data?.offer?.company?.name}
                     </span>
                   </div>
                   <div className="text-xs leading-4 font-semibold text-base-content/70">
                     Entity:{" "}
                     <span className="text-base-content">
-                      {data?.carrier?.entities}
+                      {data?.offer?.company?.entities}
                     </span>
                   </div>
                 </div>
@@ -453,14 +418,14 @@ const CardRequest: FC<CardRequestProps> = ({ data, reload, view }) => {
               <div className="text-xs font-semibold leading-4 px-2">
                 <div className="text-base-content/70">Bid Amount:</div>
                 <div className="text-base-content">
-                  {/* {currencyFormat(data?.price, true, "IDR ")} */} -
+                  {currencyFormat(data?.offer?.price, true, "IDR ")}
                 </div>
               </div>
               <div className="text-xs font-semibold leading-4 px-2">
                 <div className="text-base-content/70">Terms of Payment:</div>
                 <div className="text-base-content">
-                  {(data?.carrier?.terms_of_payment as number) > 0
-                    ? `${data?.carrier?.terms_of_payment} days`
+                  {(data?.offer?.company?.terms_of_payment as number) > 0
+                    ? `${data?.offer?.company?.terms_of_payment} days`
                     : "Instant"}
                 </div>
               </div>
@@ -471,21 +436,17 @@ const CardRequest: FC<CardRequestProps> = ({ data, reload, view }) => {
               <div className="text-xs font-semibold leading-4 px-2">
                 <div className="text-base-content/70">SLA:</div>
                 <div className="text-base-content">
-                  {/* {(data?.sla as number) > 0 ? `${data?.sla} days` : "Instant"} */}
-                  Instant
+                  {`${data?.offer?.sla} Days`}
                 </div>
               </div>
             </div>
           </div>
         )}
       </div>
-      {(view === "submitted" || view === "active") && (
-        <SubmittedFooter data={data} reload={reload} />
-      )}
-
-      {(view === "accepted" || view === "approved") && (
-        <AcceptedFooter data={data} reload={reload} />
-      )}
+      {type === 'active' && <ActiveFooter data={data} />}
+      {type === 'approve' && <ApproveFooter data={data} />}
+      {type === 'accepted' && <AcceptedFooter data={data}  />}
+      {type === 'completed' && <CompletedFooter data={data} />}
     </div>
   );
 };

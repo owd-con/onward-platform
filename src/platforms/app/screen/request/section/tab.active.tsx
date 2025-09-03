@@ -7,47 +7,57 @@ import LoadingDock from "@/platforms/app/components/loading";
 import { IconBoxReceipt } from "@/platforms/app/components/vector";
 
 import type { OrderRequest } from "@/services/types";
-import { useOrderRequest } from "@/services/order/request/hooks";
+import { useOrderBid } from "@/services/order/bid/hooks";
 
 import CardRequest from "./card";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/services/store";
 
-const TabRequestContent = ({ status }: { status?: string }) => {
-  const { getOrderRequest, getOrderRequestResult } = useOrderRequest();
+const TabActiveContent = ({  }: { status?: string }) => {
+  const fallback = useSelector((state: RootState) => state.utils?.fallback);
+
+  const { getActive, getActiveResult } = useOrderBid();
 
   const [search, setSearch] = useState<string>("");
   const [data, setData] = useState<OrderRequest[]>([]);
 
   useEffect(() => {
-    if (getOrderRequestResult.isLoading) return;
+    if (getActiveResult.isLoading) return;
 
     // kalau search kosong → langsung fetch (ga usah debounce)
     if (search === "") {
-      getOrderRequest({ status });
+      getActive({});
       return;
     }
 
     // kalau ada search → pakai debounce
     const handler = setTimeout(() => {
-      getOrderRequest({ search, status });
+      getActive({ search });
     }, 500);
 
     return () => clearTimeout(handler);
   }, [search, status]);
 
   useEffect(() => {
-    if (getOrderRequestResult.isSuccess) {
-      setData(getOrderRequestResult?.data?.data);
+    if (getActiveResult.isSuccess) {
+      setData(getActiveResult?.data?.data);
     }
-  }, [getOrderRequestResult]);
+  }, [getActiveResult]);
 
-  if (getOrderRequestResult.isFetching || getOrderRequestResult.isLoading) {
+  useEffect(() => {
+    if (fallback !== "") {
+      getActive();
+    }
+  }, [fallback]);
+
+  if (getActiveResult.isFetching || getActiveResult.isLoading) {
     return <LoadingDock />;
   }
 
   const isEmpty =
-    getOrderRequestResult.isSuccess && (!data || data.length === 0);
+    getActiveResult.isSuccess && (!data || data.length === 0);
 
-  const isError = getOrderRequestResult.isError;
+  const isError = getActiveResult.isError;
 
   if (isEmpty || isError) {
     return (
@@ -90,10 +100,10 @@ const TabRequestContent = ({ status }: { status?: string }) => {
       <div className="w-full min-h-0 h-full overflow-y-auto scrollbar-hide space-y-3">
         {data?.map((d, i) => (
           <CardRequest
+            type="active"
             data={d}
             view={status}
             key={i}
-            reload={() => getOrderRequest({ search, status })}
           />
         ))}
       </div>
@@ -101,4 +111,4 @@ const TabRequestContent = ({ status }: { status?: string }) => {
   );
 };
 
-export default TabRequestContent;
+export default TabActiveContent;
