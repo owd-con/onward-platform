@@ -23,8 +23,6 @@ const OrderScreen = () => {
   const [data, setData] = useState<OrderRequest[]>([]);
   const [selectedData, setSelectedData] = useState<OrderRequest>({});
 
-  console.log(Company);
-
   const mapFocus = (order: OrderRequest) => {
     setSelectedData(order);
   };

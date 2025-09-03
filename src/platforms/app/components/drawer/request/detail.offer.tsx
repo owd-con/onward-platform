@@ -32,7 +32,6 @@ const OfferDetail = ({
 
   const requestActive = Boolean(!data?.request?.is_shipper_accepted || !data?.request?.is_carrier_accepted)
 
-  console.log(requestActive, '----------------')
 
   const selectedCarrir = Boolean(data?.request?.is_shipper_accepted);
 

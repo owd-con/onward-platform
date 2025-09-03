@@ -30,7 +30,6 @@ const RequestScreen = () => {
   const UserState = useSelector((state: RootState) => state.userProfile.user);
   const fallback = useSelector((state: RootState) => state.utils?.fallback);
 
-
   const { showBidCount, showBidCountResult } = useOrderBid();
 
   const [tab, setTab] = useState("active");
