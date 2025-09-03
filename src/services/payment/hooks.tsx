@@ -1,33 +1,37 @@
 import { useFormActions } from "@/services/form/hooks";
 import {
+  useLazyGetBankQuery,
   useLazyShowPaymentQuery,
-  useUpdatePaymentPayMutation,
-  useLazyGetPaymentQuery,
+  usePayPaymentMutation,
 } from "./api";
 
 export const usePayment = () => {
   const { failureWithTimeout } = useFormActions();
 
+  const [triggerGetBank, getBankResult] = useLazyGetBankQuery();
   const [triggerShowPayment, showPaymentResult] = useLazyShowPaymentQuery();
 
-  const showPayment = async ({
-    id,
-    params,
-  }: {
-    id: string | number;
-    params?: object;
-  }) => {
+  const getBank = async (params?: object) => {
     try {
-      await triggerShowPayment({ id, ...params }).unwrap();
+      await triggerGetBank(params).unwrap();
+    } catch (err) {
+      if (import.meta.env.DEV) {
+        console.error("error:", err);
+      }
+    }
+  };
+
+  const showPayment = async (id: string) => {
+    try {
+      await triggerShowPayment({ id}).unwrap();
     } catch (err) {
       if (import.meta.env.DEV) console.error("error:", err);
     }
   };
 
-  const [updatePaymentPayMutation, updatePaymentPayResult] =
-    useUpdatePaymentPayMutation();
+  const [payPaymentMutation, payPaymentResult] = usePayPaymentMutation();
 
-  const updatePaymentPay = async ({
+  const payPayment = async ({
     id,
     payload,
   }: {
@@ -35,27 +39,18 @@ export const usePayment = () => {
     payload?: object;
   }) => {
     try {
-      await updatePaymentPayMutation({ id, payload }).unwrap();
+      await payPaymentMutation({ id, payload }).unwrap();
     } catch (err) {
       failureWithTimeout(err);
     }
   };
 
-  const [triggerGetPayment, getPaymentResult] = useLazyGetPaymentQuery();
-
-  const getPayment = async (params?: object) => {
-    try {
-      await triggerGetPayment(params).unwrap();
-    } catch (err) {
-      if (import.meta.env.DEV) console.error("error:", err);
-    }
-  };
   return {
+    getBank,
+    getBankResult,
     showPayment,
     showPaymentResult,
-    updatePaymentPay,
-    updatePaymentPayResult,
-    getPayment,
-    getPaymentResult,
+    payPayment,
+    payPaymentResult,
   };
 };

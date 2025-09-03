@@ -5,8 +5,8 @@ import { locationApi } from "./location/api";
 import { orderApi } from "./order/api";
 import { orderBidApi } from "./order/bid/api";
 import { orderFreightApi } from "./order/freight/api";
-import { orderOfferApi } from "./order/offer/api";
 import { orderRequestApi } from "./order/request/api";
+import { orderOfferApi } from "./order/offer/api";
 import { paymentApi } from "./payment/api";
 import { pricingApi } from "./pricing/api";
 import { servicesApi } from "./services/api";
@@ -43,8 +43,8 @@ const apiMiddleware: Middleware[] = [
   servicesCategoryApi.middleware,
   orderApi.middleware,
   orderFreightApi.middleware,
-  userProfileApi.middleware,
   orderOfferApi.middleware,
+  userProfileApi.middleware,
   paymentApi.middleware,
   chatApi.middleware,
   orderBidApi.middleware,

@@ -367,3 +367,11 @@ export interface PricingOffer {
   updated_at?: string;
   request?: OrderRequest | null;
 }
+
+
+export interface Bank {
+  id: string;
+  name?: string;
+  payment_type?: string;
+  account_number?: string;
+}
