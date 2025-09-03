@@ -1,11 +1,15 @@
-import { useState } from "react";
-import { Page } from "../../components/layout";
 import { Tabs, type TabsItem } from "@/components";
-import TabContentProfile from "./section/tab.content.profile";
-import TabContentPassword from "./section/tab.content.password";
+import type { RootState } from "@/services/store";
+import { useState } from "react";
+import { useSelector } from "react-redux";
+import { Page } from "../../components/layout";
 import TabContentCompany from "./section/tab.content.company";
+import TabContentPassword from "./section/tab.content.password";
+import TabContentProfile from "./section/tab.content.profile";
+import TabContentVerification from "./section/tab.content.verification";
 
 const SettingScreen = () => {
+  const Company = useSelector((state: RootState) => state.userProfile.company);
   const [tab, setTab] = useState("profile");
 
   const items: TabsItem[] = [
@@ -19,31 +23,38 @@ const SettingScreen = () => {
       value: "company",
       content: <TabContentCompany />,
     },
+    !Company?.is_verified && Company?.verify_status === ""
+      ? {
+          label: "Verification",
+          value: "verification",
+          content: <TabContentVerification />,
+        }
+      : null,
     {
       label: "Password & Security",
       value: "password",
       content: <TabContentPassword />,
     },
-  ];
+  ].filter(Boolean) as TabsItem[];
 
   return (
-    <Page className="h-full flex flex-col min-h-0">
+    <Page className='h-full flex flex-col min-h-0'>
       <Page.Header
-        title="Settings"
-        subtitle="Verify and manage all your account & business information"
+        title='Settings'
+        subtitle='Verify and manage all your account & business information'
       />
-      <Page.Body className="flex flex-col lg:flex-row flex-1 space-y-6 lg:space-y-0 min-h-0 lg:gap-5">
-        <div className="bg-base-100 rounded-xl p-4 shadow-sm flex-1 flex min-h-0 gap-5">
+      <Page.Body className='flex flex-col lg:flex-row flex-1 space-y-6 lg:space-y-0 min-h-0 lg:gap-5'>
+        <div className='bg-base-100 rounded-xl p-4 shadow-sm flex-1 flex min-h-0 gap-5'>
           <Tabs
             value={tab}
             onChange={setTab}
             items={items}
-            tabWrapperClass="flex-col lg:flex-row"
-            tabClass="py-2 lg:py-0"
-            variant="boxed"
-            activeClass="font-semibold"
-            className="flex-1 flex flex-col min-h-0"
-            contentClass="flex-1 flex flex-col min-h-0 !border-0"
+            tabWrapperClass='flex-col lg:flex-row'
+            tabClass='py-2 lg:py-0'
+            variant='boxed'
+            activeClass='font-semibold'
+            className='flex-1 flex flex-col min-h-0'
+            contentClass='flex-1 flex flex-col min-h-0 !border-0'
           />
         </div>
       </Page.Body>

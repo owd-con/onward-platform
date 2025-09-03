@@ -53,7 +53,7 @@ const TabContentProfile = () => {
 
   const handleReqVerif = () => {
     const payload = {
-      url: "https://onward.id/user/verification?token=%token%",
+      url: "https://beta.onward.co.id/user/verification?token=%token%",
     };
 
     patchMeVerification(payload);

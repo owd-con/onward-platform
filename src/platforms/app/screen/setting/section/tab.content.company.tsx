@@ -1,8 +1,7 @@
 import { IconLocation, IconSearch } from "@/assets/icons";
-import { Avatar, Button, FileInput, Input, useEnigmaUI } from "@/components";
-import SelectDropdown, {
-  type SelectItem,
-} from "@/platforms/app/components/select-dropdown";
+import { Avatar, Button, FileInput, useEnigmaUI } from "@/components";
+import { CompanyCard } from "@/platforms/app/components/card.company";
+import { type SelectItem } from "@/platforms/app/components/select-dropdown";
 import { AreaOptions } from "@/platforms/landing/components/ui/area";
 import RemoteDropdown from "@/platforms/landing/components/ui/remote-dropdown";
 import { useCompany } from "@/services/company/hooks";
@@ -14,7 +13,6 @@ import { extractIds } from "@/utils/common";
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import { UploaderSingle } from "./file.upload";
 import type { PayloadCompany, PayloadCompanyFiles } from "./helper";
 
 const initialFiles: PayloadCompanyFiles = {
@@ -38,7 +36,6 @@ const TabContentCompany = () => {
 
   const { getServicesList, getServicesListResult } = useServices();
 
-  const [avatar, setAvatar] = useState<string | null>(null);
   const [serviceType, setServiceType] = useState<ServiceType[]>([]);
   const [operationArea, setOperationArea] = useState<Area[]>([]);
   const [files, setFiles] = useState<PayloadCompanyFiles>(initialFiles);
@@ -167,8 +164,6 @@ const TabContentCompany = () => {
 
       payload.is_siupjpt = (formCompany.is_siupjpt?.value as boolean) ?? false;
     }
-
-    payload.files = files;
 
     updateCompaniesMe(payload);
   };
@@ -310,13 +305,9 @@ const TabContentCompany = () => {
         </div>
       </div>
 
-      <div className='min-h-0 h-full overflow-y-auto scroll-container'>
-        <div
-          ref={sectionRefs.company}
-          data-id='company'
-          className='border-b-2 border-dashed border-base-300 pb-6'
-        >
-          <div className='space-y-4 w-full lg:w-4xl py-4'>
+      <div className='min-h-0 h-full'>
+        <div className='border-b-2 border-dashed border-base-300 pb-6 grid grid-cols-3'>
+          <div className='py-4 col-span-2'>
             <FileInput
               placeholder='JPG or PNG (max. 500x500px)'
               prefix={
@@ -339,272 +330,64 @@ const TabContentCompany = () => {
               }
               onChange={(e) => handleUploadLogo(e, "logo")}
             />
-            <div className='grid grid-cols-1 lg:grid-cols-2 gap-4'>
-              <Input
-                required
-                label='company name'
-                placeholder='Write your company name'
-                value={formCompany.name}
-                onChange={(e) => handleChange("name", e.target.value)}
-                error={Form.errors?.name as string}
-              />
-              <Input
-                label='Industry'
-                placeholder='Write your company legal name'
-                value={formCompany.industry}
-                onChange={(e) => handleChange("industry", e.target.value)}
-                error={Form.errors?.industry as string}
-              />
-              <Input
-                required
-                label='Business Entity'
-                placeholder='Write your company legal name'
-                value={formCompany.entities}
-                onChange={(e) => handleChange("entities", e.target.value)}
-                error={Form.errors?.entities as string}
-              />
-              <Input
-                label='company Phone number'
-                placeholder='Write your company phone number'
-                value={formCompany.phone}
-                onChange={(e) => handleChange("phone", e.target.value)}
-                error={Form.errors?.phone as string}
-              />
 
-              <div className='col-span-2 space-y-4'>
-                <AreaOptions
-                  required
-                  label='Region'
-                  placeholder='Write your company region of service'
-                  value={formCompany.region}
-                  onChange={(e) => handleChange("region", e)}
-                  prefix={<IconLocation className='h-5 w-5 text-info' />}
-                  type={"region"}
-                  error={Form.errors?.region_id as string}
-                />
-
-                <Input
-                  required
-                  label='company address'
-                  placeholder='Write your company address'
-                  type='textarea'
-                  value={formCompany.address}
-                  onChange={(e) => handleChange("address", e.target.value)}
-                  error={Form.errors?.address as string}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {Company?.type === "carrier" && (
-          <div
-            ref={sectionRefs.service}
-            data-id='service'
-            className='border-b-2 border-dashed border-base-300 pb-6'
-          >
-            <div className='py-4 border-b border-base-300'>
-              <h1 className='text-xl font-bold leading-8'>
-                Service & Operational
-              </h1>
-              <p className='text-sm font-normal leading-5 text-base-content/50'>
-                Update your company legal information.
-              </p>
-            </div>
-            <div className='space-y-4 w-full lg:w-4xl py-4'>
-              <div className='flex gap-4'>
-                <div className='flex-1'>
-                  <RemoteDropdown<ServiceType>
-                    required
-                    multi
-                    prefix={<IconSearch className='h-5 w-5' />}
-                    label='Service type'
-                    placeholder='choose your company service type'
-                    values={serviceType}
-                    onChangeMulti={(v) => setServiceType(v)}
-                    getLabel={(item) =>
-                      `${item?.name} - ${item?.mode}` as string
-                    }
-                    renderItem={(item) => (
-                      <div
-                        className={clsx(
-                          "flex place-items-center place-content-between"
+            {Company?.type === "carrier" && (
+              <div
+                ref={sectionRefs.service}
+                data-id='service'
+                className='border-t-2 border-dashed border-base-300 pb-6 mt-5'
+              >
+                <div className='py-4'>
+                  <div className='flex gap-4'>
+                    <div className='flex-1'>
+                      <RemoteDropdown<ServiceType>
+                        required
+                        multi
+                        prefix={<IconSearch className='h-5 w-5' />}
+                        label='Service type'
+                        placeholder='choose your company service type'
+                        values={serviceType}
+                        onChangeMulti={(v) => setServiceType(v)}
+                        getLabel={(item) =>
+                          `${item?.name} - ${item?.mode}` as string
+                        }
+                        renderItem={(item) => (
+                          <div
+                            className={clsx(
+                              "flex place-items-center place-content-between"
+                            )}
+                          >
+                            {item?.name}
+                            <span className='text-base-content/50'>
+                              {item?.mode}
+                            </span>
+                          </div>
                         )}
-                      >
-                        {item?.name}
-                        <span className='text-base-content/50'>
-                          {item?.mode}
-                        </span>
-                      </div>
-                    )}
-                    fetchData={fetchDataServices}
-                    hook={getServicesListResult}
-                    error={Form.errors?.service_type_ids as string}
-                  />
-                </div>
+                        fetchData={fetchDataServices}
+                        hook={getServicesListResult}
+                        error={Form.errors?.service_type_ids as string}
+                      />
+                    </div>
 
-                <div className='flex-1'>
-                  <AreaOptions
-                    multi
-                    label='Operational Areas'
-                    placeholder='choose your company Operational Areas'
-                    value={operationArea}
-                    onChange={setOperationArea}
-                    prefix={<IconLocation className='h-5 w-5 text-info' />}
-                    type={"region"}
-                    error={Form.errors?.operational_area_ids as string}
-                  />
+                    <div className='flex-1'>
+                      <AreaOptions
+                        multi
+                        label='Operational Areas'
+                        placeholder='choose your company Operational Areas'
+                        value={operationArea}
+                        onChange={setOperationArea}
+                        prefix={<IconLocation className='h-5 w-5 text-info' />}
+                        type={"region"}
+                        error={Form.errors?.operational_area_ids as string}
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
-        )}
-
-        <div
-          ref={sectionRefs.legal}
-          data-id='legal'
-          className='border-b-2 border-dashed border-base-300 pb-6'
-        >
-          <div className='py-4 border-b border-base-300'>
-            <h1 className='text-xl font-bold leading-8'>Legal Information</h1>
-            <p className='text-sm font-normal leading-5 text-base-content/50'>
-              Update your company legal information.
-            </p>
-          </div>
-          <div className='space-y-4 w-full lg:w-4xl py-4'>
-            <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-              {/* siup nib */}
-              <Input
-                label='SIUP/NIB No.'
-                placeholder='Write your company license'
-                value={formCompany.no_siup_nib}
-                onChange={(e) => handleChange("no_siup_nib", e.target.value)}
-                error={Form.errors?.no_siup_nib as string}
-              />
-
-              {/* npwp */}
-              <Input
-                label='NPWP No.'
-                placeholder='Write your company tax number'
-                value={formCompany.no_npwp}
-                onChange={(e) => handleChange("no_npwp", e.target.value)}
-                error={Form.errors?.no_npwp as string}
-              />
-
-              {/* pkp */}
-              <SelectDropdown
-                label='PKP'
-                placeholder='choose...'
-                data={selectItem}
-                value={formCompany.is_pkp}
-                onChange={(v) => handleChange("is_pkp", v)}
-                error={Form.errors?.is_pkp as string}
-                onClear={() => handleChange("is_pkp", null)}
-              />
-
-              {/* pph23 */}
-
-              <SelectDropdown
-                label='PPH23'
-                placeholder='choose...'
-                data={selectItem}
-                value={formCompany.is_pph23}
-                onChange={(v) => handleChange("is_pph23", v)}
-                error={Form.errors?.is_pph23 as string}
-                onClear={() => handleChange("is_pph23", null)}
-              />
-
-              <SelectDropdown
-                label='SIUP-JPT'
-                placeholder='choose...'
-                data={selectItem}
-                value={formCompany.is_siupjpt}
-                onChange={(v) => handleChange("is_siupjpt", v)}
-                error={Form.errors?.is_siupjpt as string}
-                onClear={() => handleChange("is_siupjpt", null)}
-                hidden={Company?.type === "shipper"}
-              />
-            </div>
-
-            <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-              <UploaderSingle
-                namespace='legal'
-                label='SIUP / NIB Document'
-                initialUrl={files?.siup_nib}
-                hint='Accept PDF / Image file, max (5Mb)'
-                accept='application/pdf,image/*'
-                onChange={(url) => handleFileChange("siup_nib", url)}
-                buildFilename={() => {
-                  return `siup-${Company?.id}`;
-                }}
-                hidden={Company?.type === "shipper"}
-              />
-
-              <UploaderSingle
-                namespace='legal'
-                label='NPWP Document'
-                initialUrl={files?.npwp}
-                hint='Accept PDF / Image file, max (5Mb)'
-                accept='application/pdf,image/*'
-                onChange={(url) => handleFileChange("npwp", url)}
-                buildFilename={() => {
-                  return `npwp-${Company?.id}`;
-                }}
-              />
-
-              <UploaderSingle
-                namespace='legal'
-                label='SP-PKP Document'
-                hint='Accept PDF file, max (5Mb)'
-                accept='application/pdf'
-                onChange={(url) => handleFileChange("pkp", url)}
-                buildFilename={() => {
-                  return `spkp-${Company?.id}`;
-                }}
-                hidden={
-                  formCompany.is_pkp === null ||
-                  formCompany.is_pkp?.value === false
-                }
-              />
-
-              <UploaderSingle
-                namespace='legal'
-                label='S-KET PP23'
-                hint='Accept PDF / Image file, max (5Mb)'
-                accept='application/pdf,image/*'
-                onChange={(url) => handleFileChange("sket23", url)}
-                buildFilename={() => {
-                  return `sket-${Company?.id}`;
-                }}
-                hidden={
-                  formCompany.is_pph23 === null ||
-                  formCompany.is_pph23?.value === false
-                }
-              />
-
-              <UploaderSingle
-                namespace='legal'
-                label='KTP/SIM'
-                hint='Accept PDF / Image file, max (5Mb)'
-                accept='application/pdf,image/*'
-                onChange={(url) => handleFileChange("sket23", url)}
-                buildFilename={() => {
-                  return `ktp-${Company?.id}`;
-                }}
-              />
-              {/* <FileInput
-                size='md'
-                label='POWER OF ATTORNEY'
-                hint='Max. 5mb'
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) {
-                    setAvatar(URL.createObjectURL(file));
-                  }
-                }}
-                hidden={Company?.type === "shipper"}
-              /> */}
-            </div>
+          <div className='pl-12 py-6'>
+            <CompanyCard />
           </div>
         </div>
       </div>

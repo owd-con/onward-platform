@@ -1,7 +1,8 @@
 import {
+  useLazyGetOrderBidCountQuery,
   useLazyGetOrderDashboardQuery,
   useLazyGetOrderQuery,
-  useLazyGetOrderBidCountQuery,
+  useLazyShowOrderQuery,
 } from "./api";
 
 export const useOrder = () => {
@@ -26,15 +27,40 @@ export const useOrder = () => {
     }
   };
 
-  
-    const [triggerGetOrderBidCount, getOrderBidCountResult] = useLazyGetOrderBidCountQuery();
+  const [triggerShowOrder, showOrderResult] = useLazyShowOrderQuery();
 
-    const getOrderBidCount = async (params?: object) => {
-      try {
-        await triggerGetOrderBidCount(params).unwrap();
-      } catch(err) {
-        if (import.meta.env.DEV) console.error("error:", err);
-      }
-    };
-  return { getOrderDashboard, getOrderDashboardResult, getOrder, getOrderResult, getOrderBidCount, getOrderBidCountResult };
+  const showOrder = async ({
+    id,
+    params,
+  }: {
+    id: string | number;
+    params?: object;
+  }) => {
+    try {
+      await triggerShowOrder({ id, params }).unwrap();
+    } catch (err) {
+      if (import.meta.env.DEV) console.error("error:", err);
+    }
+  };
+
+  const [triggerGetOrderBidCount, getOrderBidCountResult] =
+    useLazyGetOrderBidCountQuery();
+
+  const getOrderBidCount = async (params?: object) => {
+    try {
+      await triggerGetOrderBidCount(params).unwrap();
+    } catch (err) {
+      if (import.meta.env.DEV) console.error("error:", err);
+    }
+  };
+  return {
+    getOrderDashboard,
+    getOrderDashboardResult,
+    getOrder,
+    getOrderResult,
+    getOrderBidCount,
+    getOrderBidCountResult,
+    showOrderResult,
+    showOrder,
+  };
 };

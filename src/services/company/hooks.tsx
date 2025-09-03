@@ -1,15 +1,16 @@
-import { useDispatch } from "react-redux";
 import { useFormActions } from "@/services/form/hooks";
+import { useDispatch } from "react-redux";
+import { setCompany } from "../user/profile/slice";
 import {
+  useCreateCompaniesMutation,
   useLazyGetCompaniesMeQuery,
+  useLazyGetCompaniesQuery,
+  useLazyShowCompaniesQuery,
+  useRemoveCompaniesMutation,
   useUpdateCompaniesMeMutation,
   useUpdateCompaniesMutation,
-  useRemoveCompaniesMutation,
-  useCreateCompaniesMutation,
-  useLazyShowCompaniesQuery,
-  useLazyGetCompaniesQuery,
+  useVerifyCompaniesMutation,
 } from "./api";
-import { setCompany } from "../user/profile/slice";
 
 export const useCompany = () => {
   const dispatch = useDispatch();
@@ -46,6 +47,17 @@ export const useCompany = () => {
   const updateCompanies = async (payload: object) => {
     try {
       await updateCompaniesMutation(payload).unwrap();
+    } catch (err) {
+      failureWithTimeout(err);
+    }
+  };
+
+  const [verifyCompanniesMutation, verifyCompaniesResult] =
+    useVerifyCompaniesMutation();
+
+  const verifyCompanies = async (payload: object) => {
+    try {
+      await verifyCompanniesMutation(payload).unwrap();
     } catch (err) {
       failureWithTimeout(err);
     }
@@ -121,5 +133,7 @@ export const useCompany = () => {
     showCompaniesResult,
     getCompanies,
     getCompaniesResult,
+    verifyCompanies,
+    verifyCompaniesResult,
   };
 };

@@ -1,9 +1,9 @@
+import clsx from "clsx";
 import React, { type FC, type ReactNode } from "react";
 import { useSelector } from "react-redux";
-import clsx from "clsx";
 
-import type { RootState } from "@/services/store";
 import { Alert, Button } from "@/components";
+import type { RootState } from "@/services/store";
 import { useNavigate } from "react-router-dom";
 
 interface HeaderProps {
@@ -44,19 +44,19 @@ const Header: FC<HeaderProps> = ({
     >
       {!isVerify && (
         <Alert
-          className="border-s-10 !border-s-warning !text-warning-content mb-3"
-          appearance="soft"
-          variant="warning"
+          className='border-s-10 !border-s-warning !text-warning-content mb-3'
+          appearance='soft'
+          variant='warning'
           message={
             <span>
               {Profile?.user?.usergroup?.name === "carrier"
                 ? "Your business profile didn’t complete. Please "
                 : "Your profile didn’t complete. Please "}
               <Button
-                variant="secondary"
-                styleType="link"
-                className="!text-warning-content !p-0 font-bold"
-                size="sm"
+                variant='secondary'
+                styleType='link'
+                className='!text-warning-content !p-0 font-bold'
+                size='sm'
                 onClick={() => navigate("/a/settings")}
               >
                 {Profile?.user?.usergroup?.name === "carrier"
@@ -77,7 +77,7 @@ const Header: FC<HeaderProps> = ({
         )}
       >
         <div>
-          <h1 className={clsx("text-xl font-bold leading-8", titleClassName)}>
+          <h1 className={clsx("text-xl font-bold leading-8 ", titleClassName)}>
             {title}
           </h1>
           <p

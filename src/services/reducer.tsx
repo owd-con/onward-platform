@@ -15,6 +15,7 @@ import { orderBidApi } from "./order/bid/api";
 import { orderFreightApi } from "./order/freight/api";
 import { orderOfferApi } from "./order/offer/api";
 import { orderRequestApi } from "./order/request/api";
+import { orderRouteApi } from "./order/routes/api";
 import { paymentApi } from "./payment/api";
 import { pricingApi } from "./pricing/api";
 import { servicesApi } from "./services/api";
@@ -49,6 +50,7 @@ const apiReducers = {
   [orderBidApi.reducerPath]: orderBidApi.reducer,
   [companyApi.reducerPath]: companyApi.reducer,
   [uploaderApi.reducerPath]: uploaderApi.reducer,
+  [orderRouteApi.reducerPath]: orderRouteApi.reducer,
 };
 
 const sliceReducers = {
