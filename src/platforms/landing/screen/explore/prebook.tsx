@@ -569,9 +569,15 @@ const PrebookScreen = () => {
             )}
           </div>
 
-          {(data?.service?.name === "Less Container Load" ||
-            data?.service?.name === "Less Truck Load" ||
-            data?.service?.name === "Standard Cargo") && (
+          {[
+            "Less Container Load",
+            "Less Truck Load",
+            "Standard Cargo",
+          ].includes(
+            (data?.service?.level === "type"
+              ? data?.service?.name
+              : data?.service?.parent?.name) as string
+          ) && (
             <Checkbox
               size="sm"
               label="By units"
