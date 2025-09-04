@@ -24,7 +24,7 @@ const TabBidContent = () => {
 
     // kalau search kosong → langsung fetch (ga usah debounce)
     if (search === "") {
-      getPool({ status: "active" });
+      getPool();
       return;
     }
 
