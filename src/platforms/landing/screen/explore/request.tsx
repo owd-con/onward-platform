@@ -294,6 +294,7 @@ const RequestScreen = () => {
         ? null
         : {
             weight: toNum(shipInfo.weight),
+            volume: toNum(shipInfo.volume),
             container_quantity: toNum(shipInfo.container_quantity),
             quantity_of_truck: toNum(shipInfo.quantity_of_truck),
           },

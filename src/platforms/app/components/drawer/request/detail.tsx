@@ -88,6 +88,9 @@ export const RequestDetailBody = ({ data }: { data: OrderRequest }) => {
           {fieldTypeDetail(data).map((render, i) => (
             <InfoItem label={render.title} value={render.field} key={i} />
           ))}
+          {data?.freight_terms && (
+            <InfoItem label="Freight Terms" value={`${data?.freight_terms?.code} - ${data?.freight_terms?.description}`} />
+          )}
         </Section>
 
         <Section
