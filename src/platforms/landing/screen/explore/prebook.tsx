@@ -569,7 +569,9 @@ const PrebookScreen = () => {
             )}
           </div>
 
-          {data?.service?.level === "type" && (
+          {(data?.service?.name === "Less Container Load" ||
+            data?.service?.name === "Less Truck Load" ||
+            data?.service?.name === "Standard Cargo") && (
             <Checkbox
               size="sm"
               label="By units"
@@ -584,7 +586,9 @@ const PrebookScreen = () => {
               {isFieldVisible(
                 "weight",
                 data?.service?.mode as string,
-                data?.service?.parent?.name as string,
+                (data?.service?.level === "type"
+                  ? data?.service?.name
+                  : data?.service?.parent?.name) as string,
                 byUnit
               ) && (
                 <Input
@@ -607,7 +611,9 @@ const PrebookScreen = () => {
               {isFieldVisible(
                 "container_quantity",
                 data?.service?.mode as string,
-                data?.service?.parent?.name as string,
+                (data?.service?.level === "type"
+                  ? data?.service?.name
+                  : data?.service?.parent?.name) as string,
                 byUnit
               ) && (
                 <Input
@@ -633,7 +639,9 @@ const PrebookScreen = () => {
               {isFieldVisible(
                 "quantity_of_truck",
                 data?.service?.mode as string,
-                data?.service?.parent?.name as string,
+                (data?.service?.level === "type"
+                  ? data?.service?.name
+                  : data?.service?.parent?.name) as string,
                 byUnit
               ) && (
                 <Input
@@ -659,7 +667,9 @@ const PrebookScreen = () => {
               {isFieldVisible(
                 "volume",
                 data?.service?.mode as string,
-                data?.service?.parent?.name as string,
+                (data?.service?.level === "type"
+                  ? data?.service?.name
+                  : data?.service?.parent?.name) as string,
                 byUnit
               ) && (
                 <Input
@@ -832,7 +842,9 @@ const PrebookScreen = () => {
             {isFieldVisible(
               "freight_terms_id",
               data?.service?.mode as string,
-              data?.service?.parent?.name as string,
+              (data?.service?.level === "type"
+                ? data?.service?.name
+                : data?.service?.parent?.name) as string,
               byUnit
             ) && (
               <RemoteDropdown<FreightTerm>
