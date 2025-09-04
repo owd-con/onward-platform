@@ -14,6 +14,7 @@ import { Button, Divider, Loading } from "@/components";
 import { IconBoxReceipt } from "./vector";
 import EmptySection from "./empty";
 import { useSelector } from "react-redux";
+// import { useDrawerDetail } from "./drawer";
 
 const NotificationList = ({ onClose }: { onClose?: () => void }) => {
   const Auth = useSelector((state: RootState) => state.auth);
@@ -29,6 +30,7 @@ const NotificationList = ({ onClose }: { onClose?: () => void }) => {
   } = useNotification();
 
   const [data, setData] = useState<Notification[]>([]);
+  // const { show } = useDrawerDetail();
 
   const handleRead = (d: Notification) => {
     const payload = {};
@@ -36,21 +38,21 @@ const NotificationList = ({ onClose }: { onClose?: () => void }) => {
     patchNotification({ id: d?.id, payload });
 
     const url = new URL(d.link as string);
-    const path = url.pathname;
+    const path = url.pathname + url.search;
+
     navigate(path);
 
-    // const state = {
-    //   id: parts[1],
-    //   path: parts[0] === "requests" ? "request" : parts[0],
-    //   from: "notification",
-    // };
+    // emergency only
+    // const searchParams = new URLSearchParams(d.link as string);
+    // const id = searchParams.get("id");
+    // const type = url.pathname.split("/").filter(Boolean);
 
-    // navigate(d.link as string);
+    // show({ id: id as string, type: type[1] });
   };
 
   useEffect(() => {
     if (Auth?.authenticated) {
-      getNotification({order_by: '-created_at'});
+      getNotification({ order_by: "-created_at" });
     }
   }, [
     Auth,

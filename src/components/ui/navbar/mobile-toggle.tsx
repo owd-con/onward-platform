@@ -33,8 +33,13 @@ export const NavbarMobileToggle = ({ items }: NavbarMobileToggleProps) => {
           onClose={() => closeDrawer("menu")}
           className="px-5 py-10 !w-3/4"
           closeButton
+          position="left"
         >
-          <Menu items={items} className="bg-transparent w-full p-0" />
+          <Menu
+            items={items}
+            className="bg-transparent w-full p-0"
+            activeClass="bg-primary/30"
+          />
         </Drawer>
       ),
     });
