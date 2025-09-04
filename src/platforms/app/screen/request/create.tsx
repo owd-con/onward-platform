@@ -315,6 +315,7 @@ const CreateScreen = () => {
       shipping_info: byUnit
         ? null
         : {
+            volume: toNum(shipInfo.volume),
             weight: toNum(shipInfo.weight),
             container_quantity: toNum(shipInfo.container_quantity),
             quantity_of_truck: toNum(shipInfo.quantity_of_truck),
