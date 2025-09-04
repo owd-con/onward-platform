@@ -14,7 +14,7 @@ export const CompanyCard = () => {
 
   if (Company.is_verified) {
     return (
-      <div className="bg-primary-100 border border-base-300 rounded-xl p-4 shadow-sm w-full flex flex-col gap-4">
+      <div className="bg-base-100 border border-base-300 rounded-xl p-4 shadow-sm w-full flex flex-col gap-4">
         {/* Row: logo | company info */}
         <div className="flex items-center gap-3">
           <div className="h-12 w-12 shrink-0 flex items-center justify-center">

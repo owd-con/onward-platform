@@ -169,10 +169,10 @@ const AppRouter = () => {
             </div>
 
             <div
-              className="flex place-items-center place-content-between py-2 px-2 rounded-xl cursor-pointer hover:bg-base-100/20 group text-error"
+              className="flex place-items-center place-content-between py-2 px-2 text-base-100 rounded-xl cursor-pointer hover:bg-base-100/20 group bg-base-300/20"
               onClick={() => dispatch(signout())}
             >
-              <div className="flex gap-2 place-items-center text-sm group-hover:text-base-100">
+              <div className="flex gap-2 place-items-center text-sm ">
                 <HiPower size={18} />
                 Log Out
               </div>

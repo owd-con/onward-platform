@@ -58,7 +58,11 @@ export const useAuth = () => {
 
   const patchAuthVerify = async (payload: object) => {
     try {
-      await patchAuthVerifyMutation(payload).unwrap();
+      const res = await patchAuthVerifyMutation(payload).unwrap();
+      if (res?.success) {
+        getMe();
+        getCompaniesMe();
+      }
     } catch (err) {
       failureWithTimeout(err);
     }
