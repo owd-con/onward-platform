@@ -18,17 +18,17 @@ const selectThreadById = (
   id ? (state.chat?.threads?.entities[id] as ThreadItem) : undefined;
 
 const EmptyState = () => (
-  <div className='flex flex-col items-center justify-center h-full w-full text-neutral-500 space-y-3'>
+  <div className="flex flex-col items-center justify-center h-full w-full text-neutral-500 space-y-3">
     <EmptySection
-      title='Select a conversation'
-      icon={<MessageEmpty className='w-34 h-34 opacity-40' />}
+      title="Select a conversation"
+      icon={<MessageEmpty className="w-34 h-34 opacity-40" />}
     />
   </div>
 );
 
 const LoadingState = () => (
-  <div className='flex flex-col items-center justify-center h-full w-full text-neutral-500 space-y-3'>
-    <div className='text-lg'>Loading conversation…</div>
+  <div className="flex flex-col items-center justify-center h-full w-full text-neutral-500 space-y-3">
+    <div className="text-lg">Loading conversation…</div>
   </div>
 );
 
@@ -78,15 +78,15 @@ const MessageScreen = () => {
   }, []);
 
   return (
-    <div className='h-full flex'>
-      <aside className='w-80 border-r border-base-300 bg-base-100'>
+    <div className="h-full flex">
+      <aside className="w-80 border-r border-base-300 bg-base-100">
         <ThreadList
           activeThreadId={activeThreadId}
           onSelect={(id: string) => navigate(`/a/message/${id}`)}
         />
       </aside>
 
-      <main className='flex-1 flex items-stretch justify-stretch'>
+      <main className="flex-1 flex items-stretch justify-stretch">
         {rightPane}
       </main>
     </div>

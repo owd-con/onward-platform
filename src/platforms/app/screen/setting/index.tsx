@@ -50,7 +50,7 @@ const SettingScreen = () => {
         setTab(location.state.tab);
       }
     }
-  }, [location, items]);
+  }, [location]);
 
   useEffect(() => {
     if (params.size > 0) {
@@ -60,23 +60,23 @@ const SettingScreen = () => {
   }, [params]);
 
   return (
-    <Page className='h-full flex flex-col min-h-0'>
+    <Page className="h-full flex flex-col min-h-0">
       <Page.Header
-        title='Settings'
-        subtitle='Verify and manage all your account & business information'
+        title="Settings"
+        subtitle="Verify and manage all your account & business information"
       />
-      <Page.Body className='flex flex-col lg:flex-row flex-1 space-y-6 lg:space-y-0 min-h-0 lg:gap-5'>
-        <div className='bg-base-100 rounded-xl p-4 shadow-sm flex-1 flex min-h-0 gap-5'>
+      <Page.Body className="flex flex-col lg:flex-row flex-1 space-y-6 lg:space-y-0 min-h-0 lg:gap-5">
+        <div className="bg-base-100 rounded-xl p-4 shadow-sm flex-1 flex min-h-0 gap-5">
           <Tabs
             value={tab}
             onChange={setTab}
             items={items}
-            tabWrapperClass='flex-col lg:flex-row'
-            tabClass='py-2 lg:py-0'
-            variant='boxed'
-            activeClass='font-semibold'
-            className='flex-1 flex flex-col min-h-0'
-            contentClass='flex-1 flex flex-col min-h-0 !border-0'
+            tabWrapperClass="flex-col lg:flex-row"
+            tabClass="py-2 lg:py-0"
+            variant="boxed"
+            activeClass="font-semibold"
+            className="flex-1 flex flex-col min-h-0"
+            contentClass="flex-1 flex flex-col min-h-0 !border-0"
           />
         </div>
       </Page.Body>
