@@ -32,11 +32,11 @@ const TabActiveContent = ({  }: { status?: string }) => {
 
     // kalau ada search → pakai debounce
     const handler = setTimeout(() => {
-      getActive({ search });
+      getActive({ search: search });
     }, 500);
 
     return () => clearTimeout(handler);
-  }, [search, status]);
+  }, [search]);
 
   useEffect(() => {
     if (getActiveResult.isSuccess) {
@@ -55,7 +55,7 @@ const TabActiveContent = ({  }: { status?: string }) => {
   }
 
   const isEmpty =
-    getActiveResult.isSuccess && (!data || data.length === 0);
+    getActiveResult.isSuccess && (!data || data.length === 0)  && search === '';
 
   const isError = getActiveResult.isError;
 

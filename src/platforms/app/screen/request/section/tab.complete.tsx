@@ -28,7 +28,7 @@ const TabCompleteContent = ({  }: { status?: string }) => {
 
     // kalau ada search → pakai debounce
     const handler = setTimeout(() => {
-      getCompleted({ search });
+      getCompleted({ search: search });
     }, 500);
 
     return () => clearTimeout(handler);
@@ -45,7 +45,7 @@ const TabCompleteContent = ({  }: { status?: string }) => {
   }
 
   const isEmpty =
-    getCompletedResult.isSuccess && (!data || data.length === 0);
+    getCompletedResult.isSuccess && (!data || data.length === 0)  && search === '';
 
   const isError = getCompletedResult.isError;
 

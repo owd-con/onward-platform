@@ -30,7 +30,8 @@ const TabBidContent = () => {
 
     // kalau ada search → pakai debounce
     const handler = setTimeout(() => {
-      getPool({ search, status: "active" });
+      console.log(search, '-----------------')
+      getPool({ search: search});
     }, 500);
 
     return () => clearTimeout(handler);
@@ -52,7 +53,7 @@ const TabBidContent = () => {
     return <LoadingDock />;
   }
 
-  if (getPoolResult.isSuccess && (!data || data?.length === 0)) {
+  if (getPoolResult.isSuccess && (!data || data?.length === 0) && search === '') {
     return (
       <EmptySection
         icon={<IconBoxReceipt className='text-primary' />}

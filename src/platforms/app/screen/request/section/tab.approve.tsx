@@ -33,11 +33,11 @@ const TabApproveContent = ({  }: { status?: string }) => {
 
     // kalau ada search → pakai debounce
     const handler = setTimeout(() => {
-      getApprove({ search });
+      getApprove({ search: search });
     }, 500);
 
     return () => clearTimeout(handler);
-  }, [search, status]);
+  }, [search]);
 
   useEffect(() => {
     if (getApproveResult.isSuccess) {
@@ -56,7 +56,7 @@ const TabApproveContent = ({  }: { status?: string }) => {
   }
 
   const isEmpty =
-    getApproveResult.isSuccess && (!data || data.length === 0);
+    getApproveResult.isSuccess && (!data || data.length === 0)  && search === '';
 
   const isError = getApproveResult.isError;
 

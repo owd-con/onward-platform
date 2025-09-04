@@ -30,7 +30,7 @@ const TabBidContent = () => {
 
     // kalau ada search → pakai debounce
     const handler = setTimeout(() => {
-      getSubmitted({ search, status: "active" });
+      getSubmitted({ search: search });
     }, 500);
 
     return () => clearTimeout(handler);
@@ -52,7 +52,7 @@ const TabBidContent = () => {
     return <LoadingDock />;
   }
 
-  if (getSubmittedResult.isSuccess && (!data || data?.length === 0)) {
+  if (getSubmittedResult.isSuccess && (!data || data?.length === 0) && search === '') {
     return (
       <EmptySection
         icon={<IconBoxReceipt className='text-primary' />}

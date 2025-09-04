@@ -33,7 +33,7 @@ const TabAcceptedContent = ({  }: { status?: string }) => {
 
     // kalau ada search → pakai debounce
     const handler = setTimeout(() => {
-      getAccepted({ search });
+      getAccepted({ search: search });
     }, 500);
 
     return () => clearTimeout(handler);
@@ -56,7 +56,7 @@ const TabAcceptedContent = ({  }: { status?: string }) => {
   }
 
   const isEmpty =
-    getAcceptedResult.isSuccess && (!data || data.length === 0);
+    getAcceptedResult.isSuccess && (!data || data.length === 0)  && search === '';
 
   const isError = getAcceptedResult.isError;
 
