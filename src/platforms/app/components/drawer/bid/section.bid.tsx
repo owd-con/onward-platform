@@ -78,7 +78,7 @@ const SectionMyBid = ({ data, reload, onClose }: Props) => {
         </div>
       </div>
 
-      {isCompleted && (
+      {(isCompleted && data?.status === 'accepted')  && (
         <div className='flex flex-col items-center bg-base-200 border-t border-base-300 p-6 text-center'>
           <span className='badge badge-success badge-xs py-3 px-6 text-center'>
             Waiting payment from shipper
