@@ -31,6 +31,8 @@ export type VariantOptionsProps = {
 
 export type ResultPricingProps = {
   data?: Pricing;
+  hideAction?: boolean;
+  className?: string;
 };
 
 export interface RouteLineProps {

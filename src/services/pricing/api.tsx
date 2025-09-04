@@ -1,19 +1,25 @@
-import { createApi } from '@reduxjs/toolkit/query/react';
-import { baseQuery } from '../baseQuery';
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "../baseQuery";
 
 export const pricingApi = createApi({
-  reducerPath: 'pricingApi',
+  reducerPath: "pricingApi",
   baseQuery,
   endpoints: (builder) => ({
-   getPricing: builder.query({
+    getPricing: builder.query({
       query: (params) => ({
         url: `/pricing`,
-        method: 'GET',
-        params
-      })
+        method: "GET",
+        params,
+      }),
+    }),
+    showPricing: builder.query({
+      query: ({ id }) => ({
+        url: `/pricing/${id}`,
+        method: "GET",
+      }),
     }),
   }),
 });
 
 // export hooks RTK Query
-export const { useLazyGetPricingQuery } = pricingApi;
+export const { useLazyGetPricingQuery, useLazyShowPricingQuery } = pricingApi;

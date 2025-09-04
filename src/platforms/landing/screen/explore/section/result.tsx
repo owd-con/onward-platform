@@ -13,8 +13,15 @@ import type { ResultPricingProps } from "@/platforms/landing/components/ui/types
 
 import { currencyFormat } from "@/utils/common";
 import clsx from "clsx";
+import { useNavigate } from "react-router-dom";
 
-const ResultCard: React.FC<ResultPricingProps> = ({ data }) => {
+const ResultCard: React.FC<ResultPricingProps> = ({
+  data,
+  className,
+  hideAction = false,
+}) => {
+  const navigate = useNavigate();
+
   const iconMap = {
     ROAD: <IconShippingFast className="h-5 w-5" />,
     AIR: <IconPlane className="h-5 w-5" />,
@@ -28,7 +35,7 @@ const ResultCard: React.FC<ResultPricingProps> = ({ data }) => {
   }[data?.service?.mode ?? "ROAD"];
 
   return (
-    <div className="bg-base-100 p-4 rounded-sm shadow-md">
+    <div className={clsx("bg-base-100 p-4 rounded-sm shadow-md", className)}>
       <div className="flex place-items-center place-content-between">
         <div className="flex place-items-center gap-3">
           <div
@@ -44,16 +51,16 @@ const ResultCard: React.FC<ResultPricingProps> = ({ data }) => {
         <div className="flex place-items-center gap-2">
           {data?.sla && (
             <Badge appearance="soft" size="sm">
-              {data?.sla}
+              {data?.sla} Day(s)
             </Badge>
           )}
           {data?.min_weight && (
             <Badge appearance="soft" size="sm">
-              {data?.min_weight}
+              {data?.min_weight} kg
             </Badge>
           )}
           {data?.unit && (
-            <Badge appearance="soft" size="sm">
+            <Badge appearance="soft" size="sm" className="capitalize">
               {data?.unit?.replaceAll("_", " ")}
             </Badge>
           )}
@@ -68,15 +75,18 @@ const ResultCard: React.FC<ResultPricingProps> = ({ data }) => {
           <div className="text-end text-lg font-bold leading-7 mb-2">
             {currencyFormat(data?.price, true, "IDR ")}
           </div>
-          <div>
-            <Button
-              variant="primary"
-              size="lg"
-              className="rounded-xl !text-sm !leading-3.5"
-            >
-              Pre-book <IconChevronRight />
-            </Button>
-          </div>
+          {!hideAction && (
+            <div>
+              <Button
+                variant="primary"
+                size="lg"
+                className="rounded-xl !text-sm !leading-3.5"
+                onClick={() => navigate(`/explore/prebook/${data?.id}`)}
+              >
+                Pre-book <IconChevronRight />
+              </Button>
+            </div>
+          )}
         </div>
       </div>
     </div>
