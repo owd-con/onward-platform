@@ -328,7 +328,7 @@ const CompletedFooter: FC<CardRequestProps> = ({ data }) => {
           variant="primary"
           onClick={() => show({ id: data.id as string, type: "request" })}
         >
-          See Detail Offer
+          See Detail
         </Button>
       </div>
     </div>
