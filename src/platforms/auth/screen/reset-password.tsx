@@ -17,8 +17,6 @@ const ResetPassword = () => {
 
   const { createAuthPasswordReset, createAuthPasswordResetResult } = useAuth();
 
-  const redirectTo = params.get("fallback") || "/a/dashboard"; // default ke dashboard
-
   const doLost = async () => {
     const tkn = params.get("token");
     const payload = {
@@ -32,13 +30,26 @@ const ResetPassword = () => {
 
   useEffect(() => {
     if (createAuthPasswordResetResult.isSuccess) {
-      navigate(redirectTo, { replace: true });
+      navigate("/auth/login");
       showToast({
         message: createAuthPasswordResetResult?.data?.message,
         type: "success",
         position: "bottom-start",
         duration: 5000,
       });
+    }
+  }, [createAuthPasswordResetResult]);
+
+  useEffect(() => {
+    if (createAuthPasswordResetResult.isError) {
+      if (FormState.errors?.token) {
+        showToast({
+          message: FormState.errors?.token as string,
+          type: "error",
+          position: "bottom-start",
+          duration: 5000,
+        });
+      }
     }
   }, [createAuthPasswordResetResult]);
 

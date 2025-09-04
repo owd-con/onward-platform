@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { IDFlag, UKFlag } from "../vector";
+import { IDFlag, USFlag } from "../vector";
 
 export const LanguageSwitch = () => {
   const { i18n } = useTranslation();
@@ -18,7 +18,7 @@ export const LanguageSwitch = () => {
       </div>
 
       <div className="swap-on flex items-center justify-center h-5 w-5">
-        <UKFlag />
+        <USFlag />
       </div>
     </label>
   );

@@ -146,7 +146,7 @@ const LandingRouter = () => {
             <img
               src="/images/logogram.png"
               alt="onward"
-              className="h-12"
+              className="h-12 cursor-pointer"
               onClick={() => navigate("/")}
             />
           </Navbar.Brand>

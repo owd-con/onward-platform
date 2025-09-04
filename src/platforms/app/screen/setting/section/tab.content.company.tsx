@@ -300,9 +300,11 @@ const TabContentCompany = () => {
               </div>
             )}
           </div>
-          <div className="ps-0 lg:ps-12 py-6 order-first lg:order-last">
-            <CompanyCard />
-          </div>
+          {Company?.type === "carrier" && (
+            <div className="ps-0 lg:ps-12 py-6 order-first lg:order-last">
+              <CompanyCard />
+            </div>
+          )}
         </div>
       </div>
     </div>

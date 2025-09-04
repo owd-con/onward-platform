@@ -57,7 +57,14 @@ const Header: FC<HeaderProps> = ({
                 className="!text-warning-content !p-0 font-bold -mt-0.5"
                 size="sm"
                 onClick={() =>
-                  navigate("/a/settings", { state: { tab: "verification" } })
+                  navigate("/a/settings", {
+                    state: {
+                      tab:
+                        Profile?.user?.usergroup?.name === "shipper"
+                          ? "profile"
+                          : "verification",
+                    },
+                  })
                 }
               >
                 {Profile?.user?.usergroup?.name === "carrier"

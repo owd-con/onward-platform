@@ -80,7 +80,7 @@ const LoginPage = () => {
             Login
           </Button>
         </form>
-        <div className="flex items-center text-sm">
+        <div className="flex items-center text-sm place-content-between">
           <Button
             className="!p-0"
             styleType="link"
@@ -93,6 +93,19 @@ const LoginPage = () => {
             }
           >
             Forgot password?
+          </Button>
+          <Button
+            className="!p-0"
+            styleType="link"
+            onClick={() =>
+              navigate(
+                makeUrl("/auth/unified", {
+                  fallback: redirectTo,
+                })
+              )
+            }
+          >
+            Register Now
           </Button>
         </div>
       </div>

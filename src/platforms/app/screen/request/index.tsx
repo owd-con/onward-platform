@@ -132,7 +132,7 @@ const RequestScreen = () => {
                   size="sm"
                   variant="warning"
                   onClick={() =>
-                    navigate("/a/settings", { state: { tab: "verification" } })
+                    navigate("/a/settings", { state: { tab: "profile" } })
                   }
                 >
                   Verify now

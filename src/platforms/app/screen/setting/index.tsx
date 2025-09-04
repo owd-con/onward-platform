@@ -14,8 +14,6 @@ const SettingScreen = () => {
   const [tab, setTab] = useState("profile");
   const location = useLocation();
 
-  console.log(location);
-
   const items: TabsItem[] = [
     {
       label: "Profile Information",

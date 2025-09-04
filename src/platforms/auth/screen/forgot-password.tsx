@@ -4,8 +4,10 @@ import type { RootState } from "@/services/store";
 import { useEffect, useState } from "react";
 
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 const ForgotPassword = () => {
+  const navigate = useNavigate();
   const { showToast } = useEnigmaUI();
 
   const FormState = useSelector((state: RootState) => state.form);
@@ -16,7 +18,6 @@ const ForgotPassword = () => {
     const payload = {
       email: email,
       url: `${import.meta.env.VITE_APP_URL}auth/reset-password?token=%token%`,
-      //   url: "http://localhost:5173/auth/reset-password?token=%token%",
     };
 
     createAuthPasswordLost(payload);
@@ -65,6 +66,16 @@ const ForgotPassword = () => {
             Send Verification
           </Button>
         </form>
+
+        <div className="flex items-center text-sm place-content-between">
+          <Button
+            className="!p-0"
+            styleType="link"
+            onClick={() => navigate(-1)}
+          >
+            Back to Login
+          </Button>
+        </div>
       </div>
       <div className="w-2/3 hidden lg:block h-full bg-[url('/images/signin.png')] bg-no-repeat bg-center bg-cover rounded-4xl">
         <div className="p-12 space-y-5 max-w-xl">
