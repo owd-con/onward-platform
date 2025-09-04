@@ -85,7 +85,7 @@ const CardFooterWinning: FC<CardRequestProps> = ({ data }) => {
 
   const status = !isCompleted
     ? "Waiting Your Approval"
-    : "Waiting Shipper Payment";
+    : data?.status === 'accepted' ? "Waiting Shipper Payment" : data?.offer?.status;
 
   return (
     <div className='px-4 py-2 border-t border-base-200 bg-base-200 grid grid-cols-1 lg:grid-cols-3 items-center gap-3 lg:gap-0'>
