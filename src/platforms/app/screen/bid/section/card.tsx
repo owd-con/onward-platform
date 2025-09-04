@@ -84,7 +84,7 @@ const CardFooterWinning: FC<CardRequestProps> = ({ data }) => {
   );
 
   const status = !isCompleted
-    ? "Waiting Your Approval"
+    ? "waiting Your approval"
     : data?.status === 'accepted' ? "Waiting Shipper Payment" : data?.offer?.status;
 
   return (
@@ -104,6 +104,8 @@ const CardFooterWinning: FC<CardRequestProps> = ({ data }) => {
           <div className='text-xs font-semibold leading-4 text-base-content/50'>
             Bid Status:
           </div>
+          <div>{statusBadge(status as string)}</div>
+
           <div className='text-xs font-bold leading-4 text-base-content'>
             <span className='badge badge-accent text-accent-content font-normal badge-xs'>
               {status}
