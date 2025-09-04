@@ -226,7 +226,7 @@ const PrebookScreen = () => {
       shipping_at: shippingAt?.format("YYYY-MM-DD") ?? null,
       expired_at: expiredAt?.format("YYYY-MM-DD") ?? null,
 
-      vendor: {
+      offer: {
         company_id: data?.company_id,
         price: data?.price,
       },
