@@ -6,6 +6,10 @@ import {
   upsertThread,
 } from "../chat/slice";
 import type { MessageItem, ThreadItem } from "../chat/types";
+import {
+  prependNotification,
+  type NotificationItem,
+} from "../notification/slice";
 import { store } from "../store";
 
 type Envelope =
@@ -199,6 +203,12 @@ export class WsClient {
           this.typingTimers[thread_id] = undefined;
         }
         store.dispatch(setTyping({ thread_id, value: false }));
+        break;
+      }
+
+      case "notification": {
+        const n = payload as NotificationItem;
+        store.dispatch(prependNotification(n));
         break;
       }
 

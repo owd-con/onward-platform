@@ -1,11 +1,15 @@
+// services/notification/hooks.ts
 import { useFormActions } from "@/services/form/hooks";
+import { useDispatch } from "react-redux";
 import {
   useLazyGetNotificationQuery,
-  usePatchNotificationReadMutation,
   usePatchNotificationMutation,
+  usePatchNotificationReadMutation,
 } from "./api";
+import { markAllReadLocal, markReadLocal, setNotifications } from "./slice";
 
 export const useNotification = () => {
+  const dispatch = useDispatch();
   const { failureWithTimeout } = useFormActions();
 
   const [triggerGetNotification, getNotificationResult] =
@@ -13,7 +17,9 @@ export const useNotification = () => {
 
   const getNotification = async (params?: object) => {
     try {
-      await triggerGetNotification(params).unwrap();
+      const res = await triggerGetNotification(params).unwrap();
+      // assuming REST shape { success, message, data: NotificationItem[] }
+      dispatch(setNotifications(res?.data ?? []));
     } catch (err) {
       if (import.meta.env.DEV) console.error("error:", err);
     }
@@ -31,6 +37,10 @@ export const useNotification = () => {
   }) => {
     try {
       await patchNotificationMutation({ id, payload }).unwrap();
+      // optimistically mark read if payload indicates so
+      if ((payload as any)?.status === "read") {
+        dispatch(markReadLocal(String(id)));
+      }
     } catch (err) {
       failureWithTimeout(err);
     }
@@ -42,6 +52,8 @@ export const useNotification = () => {
   const patchNotificationRead = async (payload?: object) => {
     try {
       await patchNotificationReadMutation(payload).unwrap();
+      // mark all read locally
+      dispatch(markAllReadLocal());
     } catch (err) {
       failureWithTimeout(err);
     }

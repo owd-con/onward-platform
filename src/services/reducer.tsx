@@ -1,6 +1,6 @@
-import { notificationApi } from "./notification/api";
 import { combineReducers } from "@reduxjs/toolkit";
 import type { Reducer, UnknownAction } from "redux";
+import { notificationApi } from "./notification/api";
 
 import storage from "redux-persist/lib/storage";
 
@@ -11,6 +11,7 @@ import { chatReducer } from "./chat/slice";
 import { companyApi } from "./company/api";
 import { formReducer } from "./form/slice";
 import { locationApi } from "./location/api";
+import { notificationReducer } from "./notification/slice";
 import { orderApi } from "./order/api";
 import { orderBidApi } from "./order/bid/api";
 import { orderFreightApi } from "./order/freight/api";
@@ -63,6 +64,7 @@ const sliceReducers = {
   userProfile: userProfileReducer,
   chat: chatReducer,
   utils: utilsReducer,
+  notifications: notificationReducer,
 };
 
 const appReducer = combineReducers({

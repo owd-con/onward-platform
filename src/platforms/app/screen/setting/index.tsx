@@ -2,7 +2,7 @@ import { Tabs, type TabsItem } from "@/components";
 import type { RootState } from "@/services/store";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { useLocation } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { Page } from "../../components/layout";
 import TabContentCompany from "./section/tab.content.company";
 import TabContentPassword from "./section/tab.content.password";
@@ -11,10 +11,10 @@ import TabContentVerification from "./section/tab.content.verification";
 
 const SettingScreen = () => {
   const Company = useSelector((state: RootState) => state.userProfile.company);
-  const [tab, setTab] = useState("profile");
   const location = useLocation();
+  const [params] = useSearchParams();
 
-  console.log(Company);
+  const [tab, setTab] = useState("profile");
 
   const items: TabsItem[] = [
     {
@@ -51,6 +51,13 @@ const SettingScreen = () => {
       }
     }
   }, [location, items]);
+
+  useEffect(() => {
+    if (params.size > 0) {
+      const tx = params.get("status");
+      setTab(tx ?? "profile");
+    }
+  }, [params]);
 
   return (
     <Page className='h-full flex flex-col min-h-0'>

@@ -68,8 +68,11 @@ const TabContentProfile = () => {
   }, [User]);
 
   useEffect(() => {
+    getMe();
+  }, []);
+
+  useEffect(() => {
     if (updateMeResult.isSuccess) {
-      getMe();
       showToast({
         message: "Data saved successfully",
         type: "success",
