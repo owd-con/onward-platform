@@ -32,7 +32,7 @@ import {
   HiAdjustmentsVertical,
   HiBell,
   HiChatBubbleLeftRight,
-  HiCheckBadge,
+  // HiCheckBadge,
   HiClipboardDocument,
   HiClipboardDocumentList,
   HiDocumentText,
@@ -194,15 +194,9 @@ const LandingRouter = () => {
                   }
                   contentClassName="min-w-54 !p-0"
                 >
-                  <div className="px-4 py-2 border-b border-base-300">
+                  {/* <div className="px-4 py-2 border-b border-base-300">
                     <p className="text-base capitalize">
-                      Hi,{" "}
-                      <b>
-                        {Profile.user?.first_name}{" "}
-                        {Profile.user?.is_verified && (
-                          <HiCheckBadge className="text-primary" />
-                        )}
-                      </b>
+                      Hi, <b>{Profile.user?.first_name} </b>
                     </p>
                     {Profile.user?.usergroup?.name === "carrier" && (
                       <span className="flex place-items-center gap-2">
@@ -212,7 +206,7 @@ const LandingRouter = () => {
                         {Profile.company?.name}, {Profile.company?.entities}
                       </span>
                     )}
-                  </div>
+                  </div> */}
                   {dropdownMenu.map((menu, i) => {
                     if (menu.hidden) {
                       return null;

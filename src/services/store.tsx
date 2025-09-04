@@ -54,7 +54,7 @@ const apiMiddleware: Middleware[] = [
   companyApi.middleware,
   notificationApi.middleware,
   uploaderApi.middleware,
-  orderRouteApi.middleware,
+  orderRouteApi.middleware
 ];
 
 const store = configureStore({

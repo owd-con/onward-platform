@@ -15,12 +15,14 @@ import PrivacyScreen from "./doc/privacy";
 
 import { withGuard } from "@/utils/guard";
 import VerifyScreen from "./doc/verify";
+import PrebookScreen from "./explore/prebook";
 
 const GuardedRequestScreen = withGuard(RequestScreen, "/auth/unified");
 const GuardedRequestSuccessScreen = withGuard(
   RequestSuccessScreen,
   "/auth/unified"
 );
+const GuardedPrebookScreen = withGuard(PrebookScreen, "/auth/unified");
 
 const routes = [
   { path: "/", element: LandingPage },
@@ -31,6 +33,7 @@ const routes = [
   { path: "/explore", element: ExploreScreen },
   { path: "/explore/request", element: GuardedRequestScreen },
   { path: "/explore/request/success", element: GuardedRequestSuccessScreen },
+  { path: "/explore/prebook/:id", element: GuardedPrebookScreen },
   { path: "/privacy-policy", element: PrivacyScreen },
   { path: "/verification/*", element: VerifyScreen },
 ];
