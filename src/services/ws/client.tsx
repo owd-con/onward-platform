@@ -208,6 +208,8 @@ export class WsClient {
 
       case "notification": {
         const n = payload as NotificationItem;
+
+        console.log(n);
         store.dispatch(prependNotification(n));
         break;
       }
