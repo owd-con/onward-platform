@@ -7,12 +7,14 @@ import TabContentCompany from "./section/tab.content.company";
 import TabContentPassword from "./section/tab.content.password";
 import TabContentProfile from "./section/tab.content.profile";
 import TabContentVerification from "./section/tab.content.verification";
-import { useLocation } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 
 const SettingScreen = () => {
   const Company = useSelector((state: RootState) => state.userProfile.company);
-  const [tab, setTab] = useState("profile");
   const location = useLocation();
+  const [params] = useSearchParams();
+
+  const [tab, setTab] = useState("profile");
 
   const items: TabsItem[] = [
     {
@@ -44,6 +46,13 @@ const SettingScreen = () => {
       setTab(location.state?.tab);
     }
   }, [location]);
+
+  useEffect(() => {
+    if (params.size > 0) {
+      const tx = params.get("status");
+      setTab(tx ?? "profile");
+    }
+  }, [params]);
 
   return (
     <Page className="h-full flex flex-col min-h-0">
