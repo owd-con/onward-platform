@@ -161,12 +161,6 @@ const RequestScreen = () => {
   });
   const [note, setNote] = useState<string>("");
 
-  const areaType = {
-    ROAD: "",
-    SEA: "seaport",
-    AIR: "airport",
-  }[serviceOpt];
-
   const fetchData = (page?: number, search?: string) => {
     getServicesCategory({ page, search, order_by: "hs_code" });
   };
@@ -499,7 +493,7 @@ const RequestScreen = () => {
                   />
 
                   <Input
-                    label="um number"
+                    label='um number'
                     required
                     placeholder='0'
                     value={um_number ?? undefined}
@@ -978,7 +972,6 @@ const RequestScreen = () => {
                 value={origin}
                 onChange={setOrigin}
                 prefix={<IconDot className='h-5 w-5 text-info' />}
-                type={areaType}
                 error={FormState.errors?.origin_id as string}
               />
 
@@ -989,7 +982,6 @@ const RequestScreen = () => {
                 value={destination}
                 onChange={setDestination}
                 prefix={<IconLocation className='h-5 w-5 text-accent' />}
-                type={areaType}
                 error={FormState.errors?.destination_id as string}
               />
 
