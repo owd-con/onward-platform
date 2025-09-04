@@ -85,7 +85,7 @@ const CardFooterWinning: FC<CardRequestProps> = ({ data }) => {
 
   const status = !isCompleted
     ? "waiting Your approval"
-    : data?.status === 'accepted' ? "Waiting Shipper Payment" : data?.offer?.status;
+    : data?.status === 'accepted' ? "waiting shipper payment" : data?.offer?.status;
 
   return (
     <div className='px-4 py-2 border-t border-base-200 bg-base-200 grid grid-cols-1 lg:grid-cols-3 items-center gap-3 lg:gap-0'>
@@ -105,12 +105,6 @@ const CardFooterWinning: FC<CardRequestProps> = ({ data }) => {
             Bid Status:
           </div>
           <div>{statusBadge(status as string)}</div>
-
-          <div className='text-xs font-bold leading-4 text-base-content'>
-            <span className='badge badge-accent text-accent-content font-normal badge-xs'>
-              {status}
-            </span>
-          </div>
         </div>
       ) : (
         <div></div>
