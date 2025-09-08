@@ -33,6 +33,14 @@ export const fieldType = (data: OrderRequest) => {
     },
   ];
 
+  // --- All Transport ---
+  if (getServiceNameRule(data, "All Transport")) {
+    base.push(
+      { title: "Volume", field: data?.volume },
+      { title: "Weight", field: `${currencyFormat(data?.weight, false)} Kg` }
+    );
+  }
+
   // --- SEA ---
   if (serviceOpt === "SEA") {
     if (getServiceNameRule(data, "Full Container Load")) {
