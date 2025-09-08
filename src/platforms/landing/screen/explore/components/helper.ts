@@ -16,6 +16,10 @@ export const isFieldVisible = (
 ): boolean => {
   if (!serviceName) return false;
 
+  if (serviceOpt === "Automatic") {
+    return field === "volume" || field === "weight";
+  }
+
   // --- SEA ---
   if (serviceOpt === "SEA") {
     if (serviceName === "Full Container Load") {

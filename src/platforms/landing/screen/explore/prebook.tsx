@@ -50,7 +50,7 @@ const PrebookScreen = () => {
 
   // hazardous
   const [imo_class, setIC] = useState<SelectOptionValue | null>(null);
-  const [um_number, setUN] = useState<number | null>(null);
+  const [um_number, setUN] = useState<string>("");
 
   // perishable
   const [temperature_regime, setTR] = useState<number | null>(null);
@@ -447,8 +447,8 @@ const PrebookScreen = () => {
                   label="un number"
                   required
                   placeholder="0"
-                  value={um_number ?? undefined}
-                  onChange={(e) => handleChangeInput(e, setUN)}
+                  value={um_number}
+                  onChange={(e) => setUN(e?.target?.value)}
                   error={FormState.errors["category.um_number"] as string}
                 />
               </div>

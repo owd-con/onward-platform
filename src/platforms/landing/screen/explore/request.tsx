@@ -79,7 +79,7 @@ const RequestScreen = () => {
 
   // hazardous
   const [imo_class, setIC] = useState<SelectOptionValue | null>(null);
-  const [um_number, setUN] = useState<number | null>(null);
+  const [um_number, setUN] = useState<string>("");
 
   // perishable
   const [temperature_regime, setTR] = useState<number | null>(null);
@@ -354,7 +354,7 @@ const RequestScreen = () => {
     if (servicesVariantResult?.isSuccess) {
       setVD(servicesVariantResult?.data?.data);
 
-      if (servicesVariantResult?.data?.meta?.total === 0) {
+      if (servicesVariantResult?.data?.meta?.total === 0 && service?.mode !== 'Automatic') {
         setBU(true);
       } else {
         setBU(false);
@@ -497,8 +497,8 @@ const RequestScreen = () => {
                     label="un number"
                     required
                     placeholder="0"
-                    value={um_number ?? undefined}
-                    onChange={(e) => handleChangeInput(e, setUN)}
+                    value={um_number}
+                    onChange={(e) => setUN(e?.target?.value)}
                     error={FormState.errors["category.um_number"] as string}
                   />
                 </div>
@@ -702,7 +702,7 @@ const RequestScreen = () => {
                   />
                 )}
 
-                {service &&
+                {service && service?.mode !== 'Automatic' &&
                   (variantData?.length === 0 || variantData === null) && (
                     <Checkbox
                       size="sm"
