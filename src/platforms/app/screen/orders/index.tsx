@@ -18,7 +18,7 @@ const OrderScreen = () => {
   const Company = useSelector((state: RootState) => state.userProfile.company);
   const [params] = useSearchParams();
 
-  const { getOrder, getOrderResult } = useOrder();
+  const { getOrder, getOrderResult, showOrder, showOrderResult } = useOrder();
 
   const [search, setSearch] = useState<string>("");
   const [tab, setTab] = useState("active");
@@ -91,14 +91,24 @@ const OrderScreen = () => {
     },
   ];
 
+  const paramOnClick = (id: string) => {
+    showOrder({id: id});
+  }
+
   useEffect(() => {
     if (params.size > 0) {
       const tx = params.get("status");
-      // const idx = params.get("id");
+      const idx = params.get("id");
       setTab(tx ?? "active");
-      // show({ id: idx as string, type: "bid" });
+      paramOnClick(idx??"")
     }
   }, [params]);
+
+  useEffect(() => {
+    if (showOrderResult?.isSuccess) {
+      mapFocus(showOrderResult?.data?.data)
+    }
+  }, [showOrderResult, getOrderResult])
 
   return (
     <Page className="h-full flex flex-col min-h-0">

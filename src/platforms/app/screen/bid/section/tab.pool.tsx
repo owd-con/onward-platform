@@ -30,7 +30,6 @@ const TabBidContent = () => {
 
     // kalau ada search → pakai debounce
     const handler = setTimeout(() => {
-      console.log(search, '-----------------')
       getPool({ search: search});
     }, 500);
 

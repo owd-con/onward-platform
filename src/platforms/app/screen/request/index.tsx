@@ -72,9 +72,13 @@ const RequestScreen = () => {
   useEffect(() => {
     if (params.size > 0) {
       const tx = params.get("status");
+      const dx = params.get("drawer");
       const idx = params.get("id");
       setTab(tx ?? "active");
-      show({ id: idx as string, type: "request" });
+
+      if (idx) {
+        show({ id: idx as string, type: dx?? 'request' });
+      }
     }
   }, [params]);
 
