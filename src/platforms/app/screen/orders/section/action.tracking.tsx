@@ -74,16 +74,11 @@ const TrackingModal = ({
   const { getOrderTracking, getOrderTrackingResult } = useOrder();
 
   useEffect(() => {
-    getOrderTracking({ order_id: orderId });
+    getOrderTracking({ order_id: orderId, order_by: '-recorded_at' });
   }, [orderId]);
 
   const items = useMemo<TrackingLog[]>(() => {
-    const raw = (getOrderTrackingResult?.data?.data as TrackingLog[]) ?? [];
-    // sort oldest → newest (change to .reverse() for newest first)
-    return [...raw].sort(
-      (a, b) =>
-        new Date(a.recorded_at).getTime() - new Date(b.recorded_at).getTime()
-    );
+    return (getOrderTrackingResult?.data?.data as TrackingLog[]) ?? [];
   }, [getOrderTrackingResult?.data]);
 
   const isLoading =
