@@ -1,4 +1,5 @@
 import { IconPlane, IconShipFill, IconShippingFast } from "@/assets/icons";
+import { MdHdrAuto } from "react-icons/md";
 
 export const imoClass = [
   {
@@ -67,6 +68,11 @@ export const categoryOptions = [
 ];
 
 export const serviceOptions = [
+  {
+    label: "Automatic",
+    value: "Automatic",
+    icon: <MdHdrAuto className="h-5 w-5" />,
+  },
   {
     label: "ROAD",
     value: "ROAD",

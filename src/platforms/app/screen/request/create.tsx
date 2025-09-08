@@ -752,7 +752,7 @@ const CreateScreen = () => {
                       setBU(false);
                       setFreight(null);
                     }}
-                    className='!grid grid-cols-3 lg:grid-cols-3'
+                    className='!grid grid-cols-4 lg:grid-cols-4'
                     activeClassName='!border-primary !text-primary !font-semibold'
                     itemClassName={`!text-sm !rounded !font-normal gap-3 ${
                       FormState.errors?.service_id && serviceOpt === ""
