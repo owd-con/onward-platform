@@ -118,12 +118,11 @@ function TableRender<T>({
   if (StateEmpty) {
     return (
       <div className="h-[calc(100vh-260px)] w-full py-20 text-center">
-        <h3 className="text-lg font-semibold">Hasil tidak ditemukan</h3>
+        <h3 className="text-lg font-semibold">No results found</h3>
         <p className="text-sm text-gray-500">
-          Coba sesuaikan pencarian atau filter Anda untuk menemukan apa yang
-          Anda cari.
+          Try adjusting your search or filters to find what you’re looking for.
           <br />
-          Atau mungkin belum ada datanya!
+          Or maybe there’s no data yet!
         </p>
       </div>
     );
