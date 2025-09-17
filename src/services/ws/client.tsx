@@ -10,6 +10,10 @@ import {
   prependNotification,
   type NotificationItem,
 } from "../notification/slice";
+
+import { setOfferReload } from "../order/offer/slice";
+import { setRequestReload } from "../order/request/slice";
+
 import { store } from "../store";
 
 type Envelope =
@@ -211,6 +215,16 @@ export class WsClient {
 
         console.log(n);
         store.dispatch(prependNotification(n));
+        break;
+      }
+
+      case "request_created": {
+        store.dispatch(setRequestReload(true))
+        break;
+      }
+
+      case "request_bid": {
+        store.dispatch(setOfferReload(true))
         break;
       }
 

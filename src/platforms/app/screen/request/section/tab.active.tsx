@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "@/services/store";
+
 import { IconSearch } from "@/assets/icons";
 import { Button, Input } from "@/components";
 
@@ -8,12 +11,14 @@ import { IconBoxReceipt } from "@/platforms/app/components/vector";
 
 import type { OrderRequest } from "@/services/types";
 import { useOrderBid } from "@/services/order/bid/hooks";
+import { setOfferReload } from "@/services/order/offer/slice";
 
 import CardRequest from "./card";
-import { useSelector } from "react-redux";
-import type { RootState } from "@/services/store";
 
 const TabActiveContent = ({  }: { status?: string }) => {
+  const dispatch = useDispatch();
+
+  const reloadOffer = useSelector((state: RootState) => state.offer?.reload);
   const fallback = useSelector((state: RootState) => state.utils?.fallback);
 
   const { getActive, getActiveResult } = useOrderBid();
@@ -49,6 +54,14 @@ const TabActiveContent = ({  }: { status?: string }) => {
       getActive();
     }
   }, [fallback]);
+
+  useEffect(() => {
+    if (reloadOffer) {
+      getActive();
+
+      dispatch(setOfferReload(false));
+    }
+  }, [reloadOffer]);
 
   if (getActiveResult.isFetching || getActiveResult.isLoading) {
     return <LoadingDock />;

@@ -1,6 +1,10 @@
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+
 import type { RootState } from "@/services/store";
 import type { OrderRequest } from "@/services/types";
-import { useEffect, useState } from "react";
+import { useOrderBid } from "@/services/order/bid/hooks";
+import { setRequestReload } from "@/services/order/request/slice";
 
 import EmptySection from "@/platforms/app/components/empty";
 import LoadingDock from "@/platforms/app/components/loading";
@@ -9,11 +13,13 @@ import { IconBoxReceipt } from "@/platforms/app/components/vector";
 import { IconSearch } from "@/assets/icons";
 import { Button, Input } from "@/components";
 
-import { useOrderBid } from "@/services/order/bid/hooks";
-import { useSelector } from "react-redux";
 import CardRequest from "./card";
 
 const TabBidContent = () => {
+  const dispatch = useDispatch();
+
+  const reloadBid = useSelector((state: RootState) => state.request?.reload);
+
   const fallback = useSelector((state: RootState) => state.utils?.fallback);
   const { getPool, getPoolResult } = useOrderBid();
   const [data, setData] = useState<OrderRequest[]>([]);
@@ -47,6 +53,14 @@ const TabBidContent = () => {
       getPool();
     }
   }, [fallback]);
+
+  useEffect(() => {
+    if (reloadBid) {
+      getPool();
+
+      dispatch(setRequestReload(false));
+    }
+  }, [reloadBid])
 
   if (getPoolResult.isFetching || getPoolResult.isLoading) {
     return <LoadingDock />;

@@ -31,6 +31,8 @@ import { userProfileApi } from "./user/profile/api";
 import { userProfileReducer } from "./user/profile/slice";
 import { usergroupApi } from "./usergroup/api";
 import { utilsReducer } from "./utils/slice";
+import { requestReducer } from "./order/request/slice";
+import { offerReducer } from "./order/offer/slice";
 
 // gabungkan semua API slice reducers
 const apiReducers = {
@@ -65,6 +67,8 @@ const sliceReducers = {
   chat: chatReducer,
   utils: utilsReducer,
   notifications: notificationReducer,
+  request: requestReducer,
+  offer: offerReducer,
 };
 
 const appReducer = combineReducers({

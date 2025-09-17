@@ -1,4 +1,8 @@
 import { type FC, useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "@/services/store";
+import { setOfferReload } from "@/services/order/offer/slice";
+
 import { HiChatBubbleLeftRight, HiCheck, HiXMark } from "react-icons/hi2";
 
 import type { OrderRequest, PricingOffer } from "@/services/types";
@@ -213,6 +217,10 @@ export const RequestOffersList = ({
 };
 
 const RequestOffer: FC<Props> = ({ data }) => {
+  const dispatch = useDispatch();
+
+  const reloadOffer = useSelector((state: RootState) => state.offer?.reload);
+
   const { showOrderRequestBid, showOrderRequestBidResult } = useOrderBid();
 
   const onLoad = () => {
@@ -224,6 +232,16 @@ const RequestOffer: FC<Props> = ({ data }) => {
       onLoad();
     }
   }, []);
+
+  useEffect(() => {
+    if (reloadOffer) {
+      onLoad();
+
+      dispatch(setOfferReload(false));
+    }
+  }, [reloadOffer]);
+
+
 
   const { isLoading, isError, data: detail } = showOrderRequestBidResult;
 
