@@ -1,60 +1,12 @@
-import { useState, useEffect, useRef, type ReactNode } from "react";
-import { Button, Dropdown, Input } from "@/components";
+/* eslint-disable react-hooks/exhaustive-deps */
+import { useState, useEffect, useRef } from "react";
 import clsx from "clsx";
 
-type RemoteMetaBase = {
-  page?: number;
-  has_next?: boolean;
-};
+import { Button, Dropdown, Input } from "@/components";
 
-type RemoteMetaDefault = RemoteMetaBase & {
-  total_pages: number;
-};
+import type { RemoteSelectProps } from "./types";
 
-type AsyncState<D> = {
-  data?: D;
-  isLoading: boolean;
-  isSuccess: boolean;
-  isError: boolean;
-};
-
-type PaginatedPayload<T, M extends RemoteMetaBase = RemoteMetaDefault> = {
-  data: T[];
-  meta: M;
-};
-
-type RemoteDropdownProps<T, M extends RemoteMetaBase = RemoteMetaDefault> = {
-  label?: string;
-
-  /** Single mode */
-  value?: T | null;
-  onChange?: (value: T) => void;
-
-  /** Multi mode */
-  multi?: boolean;
-  values?: T[];
-  onChangeMulti?: (values: T[]) => void;
-
-  onClear?: () => void;
-  placeholder?: string;
-  suffix?: ReactNode;
-  prefix?: ReactNode;
-  error?: string;
-  required?: boolean;
-
-  renderItem?: (item: T) => ReactNode;
-  getLabel?: (item: T) => string;
-
-  fetchData?: (page?: number, search?: string) => void;
-  hook?: AsyncState<PaginatedPayload<T, M>>;
-  data?: T[];
-
-  className?: string;
-  dropdownClassName?: string;
-  contentClassName?: string;
-};
-
-const RemoteDropdown = <T,>({
+export const RemoteSelect = <T,>({
   label,
   value,
   values = [],
@@ -72,7 +24,10 @@ const RemoteDropdown = <T,>({
   data = [],
   error,
   required,
-}: RemoteDropdownProps<T>) => {
+  hidden = false,
+  inputClassName,
+  disabled,
+}: RemoteSelectProps<T>) => {
   const [open, setOpen] = useState(false);
   const [currentData, setCurrentData] = useState<T[]>([]);
   const [page, setPage] = useState(1);
@@ -143,15 +98,18 @@ const RemoteDropdown = <T,>({
     }
   };
 
+  if (hidden) return null;
+
   return (
     <div className="w-full">
       <Dropdown
+        disabled={disabled}
         trigger={
           <Input
             required={required}
             label={label}
             placeholder={placeholder}
-            className="flex-1"
+            className={clsx("flex-1", inputClassName)}
             value={
               multi
                 ? search
@@ -178,6 +136,7 @@ const RemoteDropdown = <T,>({
             }
             onFocus={() => setOpen(true)}
             onChange={(e) => handleInputChange(e.target.value)}
+            disabled={disabled}
           />
         }
         open={open}
@@ -243,5 +202,3 @@ const RemoteDropdown = <T,>({
     </div>
   );
 };
-
-export default RemoteDropdown;

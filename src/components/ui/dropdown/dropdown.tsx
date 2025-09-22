@@ -18,6 +18,7 @@ const Dropdown: DropdownComponent = ({
   contentClassName,
   open: controlledOpen,
   onOpenChange,
+  disabled,
 }: DropdownProps) => {
   const isControlled = controlledOpen !== undefined;
   const [internalOpen, setInternalOpen] = useState(false);
@@ -25,17 +26,20 @@ const Dropdown: DropdownComponent = ({
 
   const ref = useRef<HTMLDivElement>(null);
   useOutsideClick(ref, () => {
+    if (disabled) return;
     if (!isControlled) setInternalOpen(false);
     onOpenChange?.(false);
   });
 
   const toggle = () => {
+    if (disabled) return;
     const next = !open;
     if (!isControlled) setInternalOpen(next);
     onOpenChange?.(next);
   };
 
   const handleSelect = (val: string) => {
+    if (disabled) return;
     onChange?.(val);
     if (!isControlled) setInternalOpen(false);
     onOpenChange?.(false);
@@ -56,19 +60,28 @@ const Dropdown: DropdownComponent = ({
   return (
     <div
       ref={ref}
-      tabIndex={0}
-      className={clsx("dropdown", positionClass[position], className)}
+      tabIndex={disabled ? -1 : 0}
+      aria-disabled={disabled}
+      className={clsx(
+        "dropdown",
+        positionClass[position],
+        disabled && "cursor-not-allowed pointer-events-none",
+        className
+      )}
     >
-      <div onClick={toggle} className="cursor-pointer">
+      <div
+        onClick={toggle}
+        className={clsx("cursor-pointer", disabled && "pointer-events-none")}
+      >
         {trigger}
       </div>
-      {open && (
+      {open && !disabled && (
         <ul
-          className={`dropdown-content menu rounded-box bg-base-100 z-[2] w-auto p-2 shadow-md ${
-            contentClassName ?? ""
-          }`}
+          className={clsx(
+            "dropdown-content menu rounded-box bg-base-100 z-[2] w-auto p-2 shadow-md",
+            contentClassName
+          )}
         >
-          {/* langsung render children */}
           {typeof children === "function"
             ? children({ select: handleSelect, selected: value })
             : children}

@@ -10,7 +10,13 @@ import {
   IconTelegramAlt,
 } from "@/assets/icons";
 
-import { Button, Checkbox, Divider, Dropdown } from "@/components";
+import {
+  Button,
+  Checkbox,
+  Divider,
+  Dropdown,
+  RemoteSelect,
+} from "@/components";
 import { usePricing } from "@/services/pricing/hooks";
 import { useServices } from "@/services/services/hooks";
 import type {
@@ -22,8 +28,7 @@ import type {
   ShippingVariant,
 } from "@/services/types";
 
-import VariantOptions from "../../components/ui/variant";
-import { AreaOptions } from "../../components/ui/area";
+import { AreaOptions } from "@/shared/components";
 import ResultCard from "./section/result";
 
 const ExploreScreen = () => {
@@ -181,13 +186,15 @@ const ExploreScreen = () => {
                   <div className="font-bold text-sm leading-5 mb-2">
                     Variants
                   </div>
-                  <VariantOptions
-                    data={service?.variants}
+                  <RemoteSelect<ShippingVariant>
+                    required
+                    placeholder="select or search from dropdown"
                     value={variant}
                     onChange={setVariant}
-                    onClear={() => {
-                      setVariant(null);
-                    }}
+                    onClear={() => setVariant(null)}
+                    getLabel={(item) => item?.variant ?? ""}
+                    renderItem={(item) => item?.variant}
+                    data={service?.variants}
                   />
                 </>
               )}

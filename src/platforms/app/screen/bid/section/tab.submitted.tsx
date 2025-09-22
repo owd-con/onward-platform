@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import EmptySection from "@/platforms/app/components/empty";
 import LoadingDock from "@/platforms/app/components/loading";
-import { IconBoxReceipt } from "@/platforms/app/components/vector";
+import { IconBoxReceipt } from "@/shared/vector";
 
 import { IconSearch } from "@/assets/icons";
 import { Button, Input } from "@/components";
@@ -52,25 +52,29 @@ const TabBidContent = () => {
     return <LoadingDock />;
   }
 
-  if (getSubmittedResult.isSuccess && (!data || data?.length === 0) && search === '') {
+  if (
+    getSubmittedResult.isSuccess &&
+    (!data || data?.length === 0) &&
+    search === ""
+  ) {
     return (
       <EmptySection
-        icon={<IconBoxReceipt className='text-primary' />}
-        title='You don’t have any submitted bid'
+        icon={<IconBoxReceipt className="text-primary" />}
+        title="You don’t have any submitted bid"
         show={getSubmittedResult?.isSuccess && (data?.length === 0 || !data)}
       />
     );
   }
 
   return (
-    <div className='flex-1 flex flex-col min-h-0'>
-      <div className='my-3'>
+    <div className="flex-1 flex flex-col min-h-0">
+      <div className="my-3">
         <Input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder='Cari'
-          className='!rounded-xl'
-          prefix={<IconSearch className='h-5 w-5' />}
+          placeholder="Cari"
+          className="!rounded-xl"
+          prefix={<IconSearch className="h-5 w-5" />}
           suffix={
             search && (
               <Button
@@ -78,11 +82,11 @@ const TabBidContent = () => {
                   e.stopPropagation();
                   setSearch("");
                 }}
-                variant='error'
-                shape='circle'
-                size='xs'
-                styleType='soft'
-                className='text-error hover:text-base-100 !p-0'
+                variant="error"
+                shape="circle"
+                size="xs"
+                styleType="soft"
+                className="text-error hover:text-base-100 !p-0"
               >
                 &times;
               </Button>
@@ -91,9 +95,9 @@ const TabBidContent = () => {
         />
       </div>
 
-      <div className='flex-1 w-full min-h-0 overflow-y-auto scrollbar-hide space-y-3'>
+      <div className="flex-1 w-full min-h-0 overflow-y-auto scrollbar-hide space-y-3">
         {data?.map((d, i) => (
-          <CardRequest type='submitted' data={d} view={"active"} key={i} />
+          <CardRequest type="submitted" data={d} view={"active"} key={i} />
         ))}
       </div>
     </div>

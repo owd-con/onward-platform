@@ -1,12 +1,12 @@
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 
-export const currencyFormat = (
+export function currencyFormat(
   value: string | number | null | undefined,
   usingText = true,
   prefix: string = "Rp",
   nullText = "-"
-): string => {
+): string {
   const p = usingText ? prefix : "";
 
   const num =
@@ -15,7 +15,7 @@ export const currencyFormat = (
   if (isNaN(num as number)) return nullText;
 
   return `${p}${new Intl.NumberFormat("id-ID").format(num as number)}`;
-};
+}
 
 export function dateFormat(
   v?: string | Date | dayjs.Dayjs | null,
@@ -40,7 +40,16 @@ export function dateFormat(
 export function postedAgo(date: string | Date): string {
   dayjs.extend(relativeTime);
 
-  return `Posted ${dayjs(date).fromNow()}`;
+  const d = dayjs(date);
+  const now = dayjs();
+
+  const diffHours = now.diff(d, "hour");
+
+  if (diffHours < 24) {
+    return `Posted ${d.fromNow()}`;
+  } else {
+    return dateFormat(d, "DD MMM YYYY HH:mm");
+  }
 }
 
 type ItemWithId = { id?: string } | string | undefined;

@@ -1,9 +1,12 @@
 import { IconLocation, IconSearch } from "@/assets/icons";
-import { Avatar, Button, FileInput, useEnigmaUI } from "@/components";
+import {
+  Avatar,
+  Button,
+  FileInput,
+  RemoteSelect,
+  useEnigmaUI,
+} from "@/components";
 import { CompanyCard } from "@/platforms/app/components/card.company";
-import { type SelectItem } from "@/platforms/app/components/select-dropdown";
-import { AreaOptions } from "@/platforms/landing/components/ui/area";
-import RemoteDropdown from "@/platforms/landing/components/ui/remote-dropdown";
 import { useCompany } from "@/services/company/hooks";
 import { useServices } from "@/services/services/hooks";
 import type { RootState } from "@/services/store";
@@ -14,6 +17,12 @@ import clsx from "clsx";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import type { PayloadCompany } from "./helper";
+import { AreaOptions } from "@/shared/components";
+
+type SelectItem = {
+  label: string;
+  value: string | boolean;
+};
 
 const TabContentCompany = () => {
   const Company = useSelector((state: RootState) => state.userProfile.company);
@@ -254,7 +263,7 @@ const TabContentCompany = () => {
                 <div className="py-4">
                   <div className="flex flex-col lg:flex-row gap-4">
                     <div className="flex-1">
-                      <RemoteDropdown<ServiceType>
+                      <RemoteSelect<ServiceType>
                         required
                         multi
                         prefix={<IconSearch className="h-5 w-5" />}

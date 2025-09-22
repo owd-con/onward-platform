@@ -1,9 +1,9 @@
 import { IconPlane, IconShipFill, IconShippingFast } from "@/assets/icons";
 import { Badge, type BadgeVariant } from "@/components";
 import clsx from "clsx";
-import type React from "react";
+import type { ReactNode } from "react";
 
-export function modaIcon(moda: string, size: "sm" | "lg"): React.ReactNode {
+export function modaIcon(moda: string, size: "sm" | "lg"): ReactNode {
   const sizeClass = {
     sm: "w-10 h-10",
     lg: "w-19 h-19",
@@ -91,10 +91,10 @@ const statusVariantMap: Record<string, BadgeVariant> = {
   completed: "success",
   "waiting carrier approval": "warning",
   "waiting for approval": "success",
-  "waiting shipper payment": "success"
+  "waiting shipper payment": "success",
 };
 
-export function statusBadge(status: string): React.ReactNode {
+export function statusBadge(status: string): ReactNode {
   const normalized = status.toLowerCase();
   const variant = statusVariantMap[normalized] || "default";
   const label = normalized.replace(/_/g, " ");

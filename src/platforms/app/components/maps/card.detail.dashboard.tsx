@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { modaIcon, statusBadge } from "@/platforms/app/components/utils";
-import RouteLine from "@/platforms/landing/components/ui/routeLine";
 import type { PricingOffer, Route } from "@/services/types";
 import { postedAgo } from "@/utils/common";
 import clsx from "clsx";
 import type { FC } from "react";
 import { fieldType } from "../../screen/request/section/helper";
 import type { CardOrderRequestProps } from "./helper";
+import { RouteLine } from "@/shared/components";
 
 const CardOrderRequest: FC<CardOrderRequestProps> = ({ data }) => {
   function isPricingOffer(item: any): item is PricingOffer {

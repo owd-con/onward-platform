@@ -397,6 +397,7 @@ export interface PricingOffer {
   created_by?: string;
   updated_at?: string;
   request?: OrderRequest | null;
+  is_pinned?: boolean;
 }
 
 // ---------- Notification ----------

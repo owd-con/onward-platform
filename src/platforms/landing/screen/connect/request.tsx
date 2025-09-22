@@ -1,11 +1,10 @@
-import { Button, Divider, Input } from "@/components";
+import { Button, Divider, Input, RemoteSelect } from "@/components";
 import type { RootState } from "@/services/store";
 import { useSubscribe } from "@/services/subscribe/hooks";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import SuccessSection from "./section/success";
-import SelectDropdown from "../../components/ui/select-dropdown";
 
 type Type = { label: string; value: string };
 
@@ -75,7 +74,7 @@ const ConnectRequestScreen = () => {
               onChange={(e) => setCompany(e.target.value)}
               error={FormState?.errors?.company_name as string | undefined}
             />
-            <SelectDropdown<Type>
+            <RemoteSelect<Type>
               label="Company Type"
               data={[
                 { label: "Cargo", value: "cargo" },

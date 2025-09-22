@@ -1,11 +1,19 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import clsx from "clsx";
-import type { Dayjs } from "dayjs";
 import { useEffect, useState } from "react";
+import clsx from "clsx";
+import { useSelector } from "react-redux";
+import type { Dayjs } from "dayjs";
 import { useTranslation } from "react-i18next";
-import { FaTrashAlt } from "react-icons/fa";
 import { useNavigate, useSearchParams } from "react-router-dom";
+
+import { FaTrashAlt } from "react-icons/fa";
+import { HiDocumentCheck } from "react-icons/hi2";
+import {
+  IoCalendarOutline,
+  IoDocumentText,
+  IoShieldCheckmark,
+} from "react-icons/io5";
 
 import {
   IconCustomsClearance,
@@ -19,13 +27,8 @@ import {
   DatePicker,
   Input,
   RadioButtons,
+  RemoteSelect,
 } from "@/components";
-import { HiDocumentCheck } from "react-icons/hi2";
-import {
-  IoCalendarOutline,
-  IoDocumentText,
-  IoShieldCheckmark,
-} from "react-icons/io5";
 
 import { useServicesCategory } from "@/services/services/category/hooks";
 import { useServices } from "@/services/services/hooks";
@@ -35,16 +38,15 @@ import type {
   ServiceCategory,
   ServiceType,
 } from "@/services/types";
-
 import { useOrderFreight } from "@/services/order/freight/hooks";
 import { useOrderRequest } from "@/services/order/request/hooks";
 import type { RootState } from "@/services/store";
-import { useSelector } from "react-redux";
-import { AreaOptions } from "../../components/ui/area";
-import RemoteDropdown from "../../components/ui/remote-dropdown";
-import { isFieldVisible, SERVICE_MAPPING, toNum } from "./components/helper";
+
 import { categoryOptions, imoClass, serviceOptions } from "./components/option";
-import type { LocationType, SelectOptionValue } from "./components/types";
+
+import { AreaOptions } from "@/shared/components";
+import type { LocationType, SelectOptionValue } from "@/shared/types";
+import { isFieldVisible, SERVICE_MAPPING, toNum } from "@/shared/helper";
 
 const RequestScreen = () => {
   const { i18n } = useTranslation();
@@ -354,7 +356,10 @@ const RequestScreen = () => {
     if (servicesVariantResult?.isSuccess) {
       setVD(servicesVariantResult?.data?.data);
 
-      if (servicesVariantResult?.data?.meta?.total === 0 && service?.mode !== 'Automatic') {
+      if (
+        servicesVariantResult?.data?.meta?.total === 0 &&
+        service?.mode !== "Automatic"
+      ) {
         setBU(true);
       } else {
         setBU(false);
@@ -420,7 +425,7 @@ const RequestScreen = () => {
           <div className="mb-5 flex flex-col space-y-5">
             <div className="text-base font-bold leading-7">Cargo details</div>
             <div className="flex flex-col space-y-5">
-              <RemoteDropdown<ServiceCategory>
+              <RemoteSelect<ServiceCategory>
                 required
                 prefix={<IconSearch className="h-5 w-5" />}
                 label="category (HS Code)"
@@ -476,7 +481,7 @@ const RequestScreen = () => {
 
               {type === "hazardous" && (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                  <RemoteDropdown<SelectOptionValue>
+                  <RemoteSelect<SelectOptionValue>
                     required
                     label="imo class"
                     placeholder="select or search from dropdown"
@@ -652,7 +657,7 @@ const RequestScreen = () => {
 
             {serviceOpt !== "" && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-2">
-                <RemoteDropdown<ServiceType>
+                <RemoteSelect<ServiceType>
                   required
                   prefix={<IconSearch className="h-5 w-5" />}
                   label="service"
@@ -679,7 +684,7 @@ const RequestScreen = () => {
                 />
 
                 {variantData?.length > 0 && (
-                  <RemoteDropdown<ServiceType>
+                  <RemoteSelect<ServiceType>
                     prefix={<IconSearch className="h-5 w-5" />}
                     label="Container Type"
                     placeholder="select or search from dropdown"
@@ -702,7 +707,8 @@ const RequestScreen = () => {
                   />
                 )}
 
-                {service && service?.mode !== 'Automatic' &&
+                {service &&
+                  service?.mode !== "Automatic" &&
                   (variantData?.length === 0 || variantData === null) && (
                     <Checkbox
                       size="sm"
@@ -992,7 +998,7 @@ const RequestScreen = () => {
                 service?.name,
                 byUnit
               ) && (
-                <RemoteDropdown<FreightTerm>
+                <RemoteSelect<FreightTerm>
                   prefix={<IconSearch className="h-5 w-5" />}
                   label={`freight terms (${freightLabel})`}
                   placeholder="select or search from dropdown"

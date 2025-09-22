@@ -128,28 +128,15 @@ export const orderBidApi = createApi({
         body: {},
       }),
     }),
-  }),
+     updateOrderBidPin: builder.mutation({
+        query: ({ id, ...payload }) => ({
+          url: `/order/bid/${id}/pin`,
+          method: 'PUT',
+          body: payload
+        })
+      }),
+}),
 });
 
 // export hooks RTK Query
-export const {
-  useLazyGetPoolQuery,
-  useLazyGetSubmittedQuery,
-  useLazyGetWinningQuery,
-  useLazyGetActiveQuery,
-  useLazyGetApproveQuery,
-  useLazyGetAcceptedQuery,
-  useLazyGetCompletedQuery,
-
-  useLazyShowOrderRequestBidQuery,
-  useCreateOrderRequestBidMutation,
-
-  useLazyShowBidDetailQuery,
-  useLazyShowBidCountQuery,
-  useUpdateBidMutation,
-  useUpdateBidAcceptMutation,
-  useUpdateBidRejectMutation,
-  useUpdateBidCancelMutation,
-  useUpdateBidResponseMutation,
-  useRemoveBidMutation,
-} = orderBidApi;
+export const { useLazyGetPoolQuery, useLazyGetSubmittedQuery, useLazyGetWinningQuery, useLazyGetActiveQuery, useLazyGetApproveQuery, useLazyGetAcceptedQuery, useLazyGetCompletedQuery, useLazyShowOrderRequestBidQuery, useCreateOrderRequestBidMutation, useLazyShowBidCountQuery, useLazyShowBidDetailQuery, useUpdateBidMutation, useUpdateBidAcceptMutation, useUpdateBidRejectMutation, useUpdateBidCancelMutation, useUpdateBidResponseMutation, useRemoveBidMutation, useUpdateOrderBidPinMutation } = orderBidApi;

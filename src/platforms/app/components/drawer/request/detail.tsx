@@ -3,16 +3,12 @@ import clsx from "clsx";
 
 import { postedAgo } from "@/utils/common";
 import type { OrderRequest, Route } from "@/services/types";
-import RouteLine from "@/platforms/landing/components/ui/routeLine";
 
 import { modaIcon, statusBadge } from "../../utils";
 import { fieldCargo, fieldTypeDetail } from "./helper";
+import { RouteLine } from "@/shared/components";
 
-export const RequestDetailHeader = ({
-  data,
-}: {
-  data: OrderRequest;
-}) => {
+export const RequestDetailHeader = ({ data }: { data: OrderRequest }) => {
   return (
     <div className="px-6 flex flex-col gap-4 border-b border-base-200 pb-4">
       <div className="py-2 rounded-xl space-y-2">
@@ -89,7 +85,10 @@ export const RequestDetailBody = ({ data }: { data: OrderRequest }) => {
             <InfoItem label={render.title} value={render.field} key={i} />
           ))}
           {data?.freight_terms && (
-            <InfoItem label="Freight Terms" value={`${data?.freight_terms?.code} - ${data?.freight_terms?.description}`} />
+            <InfoItem
+              label="Freight Terms"
+              value={`${data?.freight_terms?.code} - ${data?.freight_terms?.description}`}
+            />
           )}
         </Section>
 

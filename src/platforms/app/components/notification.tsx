@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 
 import { Button, Divider, Loading } from "@/components";
 import EmptySection from "./empty";
-import { IconBoxReceipt } from "./vector";
+import { IconBoxReceipt } from "@/shared/vector";
 
 import type { RootState } from "@/services/store";
 import type { Notification } from "@/services/types";
@@ -58,6 +58,7 @@ const NotificationList = ({ onClose }: { onClose?: () => void }) => {
       // relative or invalid absolute → treat as SPA path
       navigate(link);
     }
+    onClose?.();
   };
 
   const handleRead = (d: Notification) => {
@@ -69,8 +70,8 @@ const NotificationList = ({ onClose }: { onClose?: () => void }) => {
   const renderContent = () => {
     if (getNotificationResult.isLoading || getNotificationResult.isFetching) {
       return (
-        <div className='text-center text-base-content/70 py-3'>
-          Loading <Loading variant='dots' />
+        <div className="text-center text-base-content/70 py-3">
+          Loading <Loading variant="dots" />
         </div>
       );
     }
@@ -82,7 +83,7 @@ const NotificationList = ({ onClose }: { onClose?: () => void }) => {
       return (
         <EmptySection
           icon={<IconBoxReceipt />}
-          title='you dont have any notification'
+          title="you dont have any notification"
         />
       );
     }
@@ -98,15 +99,15 @@ const NotificationList = ({ onClose }: { onClose?: () => void }) => {
             )}
             onClick={() => handleRead(d as unknown as Notification)}
           >
-            <div className='space-y-1 w-full'>
-              <div className='font-semibold text-sm leading-7 flex gap-2 place-items-center'>
+            <div className="space-y-1 w-full">
+              <div className="font-semibold text-sm leading-7 flex gap-2 place-items-center">
                 {d.status === "unread" && (
-                  <div className='h-2 w-2 bg-primary rounded-full' />
+                  <div className="h-2 w-2 bg-primary rounded-full" />
                 )}
                 {d.title}
               </div>
-              <div className='text-xs leading-5'>{d.message}</div>
-              <div className='text-end text-xs font-semibold leading-5 text-base-content/50'>
+              <div className="text-xs leading-5">{d.message}</div>
+              <div className="text-end text-xs font-semibold leading-5 text-base-content/50">
                 {dateFormat(d.created_at)}
               </div>
             </div>
@@ -117,24 +118,24 @@ const NotificationList = ({ onClose }: { onClose?: () => void }) => {
   };
 
   return (
-    <div className='flex flex-col flex-1 h-full min-h-0'>
-      <div className='flex place-items-center place-content-between px-4 py-3 border-b border-base-300'>
-        <div className='font-bold capitalize flex place-items-center gap-2 text-sm'>
+    <div className="flex flex-col flex-1 h-full min-h-0">
+      <div className="flex place-items-center place-content-between px-4 py-3 border-b border-base-300">
+        <div className="font-bold capitalize flex place-items-center gap-2 text-sm">
           {onClose && (
             <>
-              <Button shape='circle' size='xs' onClick={() => onClose?.()}>
+              <Button shape="circle" size="xs" onClick={() => onClose?.()}>
                 <HiArrowLeft />
               </Button>
-              <Divider direction='horizontal' className='!w-2 !m-0' />
+              <Divider direction="horizontal" className="!w-2 !m-0" />
             </>
           )}
-          <HiBell className='h-5 w-5' /> notification
+          <HiBell className="h-5 w-5" /> notification
         </div>
 
         <Button
-          size='sm'
-          variant='primary'
-          styleType='soft'
+          size="sm"
+          variant="primary"
+          styleType="soft"
           isLoading={patchNotificationReadResult?.isLoading}
           onClick={() => patchNotificationRead({})}
           disabled={items.length === 0}
@@ -143,7 +144,7 @@ const NotificationList = ({ onClose }: { onClose?: () => void }) => {
         </Button>
       </div>
 
-      <div className='flex-1 h-full min-h-0 overflow-auto scrollbar-hide'>
+      <div className="flex-1 h-full min-h-0 overflow-auto scrollbar-hide">
         {renderContent()}
       </div>
     </div>

@@ -1,38 +1,52 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
-import { IconSearch } from "@/assets/icons";
-import { Button, Input } from "@/components";
 
 import EmptySection from "@/platforms/app/components/empty";
 import LoadingDock from "@/platforms/app/components/loading";
-import { IconBoxReceipt } from "@/platforms/app/components/vector";
+import { IconBoxReceipt } from "@/shared/vector";
 
 import type { OrderRequest } from "@/services/types";
 import { useOrderBid } from "@/services/order/bid/hooks";
 
 import CardRequest from "./card";
+import RequestFilters from "../components/filters/filter";
+import { useRequestFilters } from "../components/filters/useRequestFilter";
 
-const TabCompleteContent = ({  }: { status?: string }) => {
+const TabCompleteContent = ({ status }: { status?: string }) => {
+  const filters = useRequestFilters();
+  const { search, moda, service, serviceType } = filters;
+
   const { getCompleted, getCompletedResult } = useOrderBid();
-
-  const [search, setSearch] = useState<string>("");
   const [data, setData] = useState<OrderRequest[]>([]);
 
-  useEffect(() => {
-    if (getCompletedResult.isLoading) return;
+  const buildPayload = () => {
+    const payload: Record<string, any> = {};
 
-    // kalau search kosong → langsung fetch (ga usah debounce)
-    if (search === "") {
-      getCompleted({});
-      return;
+    if (search?.trim()) {
+      payload.search = search.trim();
+    }
+    if (moda?.value) {
+      payload.moda = moda.value;
+    }
+    if (serviceType?.id ?? service?.id) {
+      payload.service_id = serviceType?.id ?? service?.id;
     }
 
-    // kalau ada search → pakai debounce
-    const handler = setTimeout(() => {
-      getCompleted({ search: search });
-    }, 500);
+    return payload;
+  };
 
-    return () => clearTimeout(handler);
-  }, [search, status]);
+  useEffect(() => {
+    const payload = buildPayload();
+
+    if (payload.search) {
+      const handler = setTimeout(() => {
+        getCompleted(Object.keys(payload).length ? payload : undefined);
+      }, 500);
+      return () => clearTimeout(handler);
+    }
+
+    getCompleted(Object.keys(payload).length ? payload : undefined);
+  }, [search, service, moda, serviceType]);
 
   useEffect(() => {
     if (getCompletedResult.isSuccess) {
@@ -40,12 +54,10 @@ const TabCompleteContent = ({  }: { status?: string }) => {
     }
   }, [getCompletedResult]);
 
-  if (getCompletedResult.isFetching || getCompletedResult.isLoading) {
-    return <LoadingDock />;
-  }
-
   const isEmpty =
-    getCompletedResult.isSuccess && (!data || data.length === 0)  && search === '';
+    getCompletedResult.isSuccess &&
+    (!data || data.length === 0) &&
+    search === "";
 
   const isError = getCompletedResult.isError;
 
@@ -60,41 +72,22 @@ const TabCompleteContent = ({  }: { status?: string }) => {
 
   return (
     <div className="flex-1 flex flex-col min-h-0">
-      <div className="my-3">
-        <Input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Cari"
-          className="!rounded-xl"
-          prefix={<IconSearch className="h-5 w-5" />}
-          suffix={
-            search && (
-              <Button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSearch("");
-                }}
-                variant="error"
-                shape="circle"
-                size="xs"
-                styleType="soft"
-                className="text-error hover:text-base-100 !p-0"
-              >
-                &times;
-              </Button>
-            )
-          }
-        />
-      </div>
+      <RequestFilters filters={filters} />
 
       <div className="w-full min-h-0 h-full overflow-y-auto scrollbar-hide space-y-3">
-        {data?.map((d, i) => (
-          <CardRequest
-            type="completed"
-            data={d}
-            view={status}
-            key={i}
+        {isEmpty || isError ? (
+          <EmptySection
+            icon={<IconBoxReceipt className="text-primary" />}
+            title="You don’t have any completed request"
           />
+        ) : null}
+
+        {getCompletedResult.isLoading || getCompletedResult.isFetching ? (
+          <LoadingDock />
+        ) : null}
+
+        {data?.map((d, i) => (
+          <CardRequest type="completed" data={d} view={status} key={i} />
         ))}
       </div>
     </div>

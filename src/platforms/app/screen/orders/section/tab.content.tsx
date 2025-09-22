@@ -1,6 +1,6 @@
 import EmptySection from "@/platforms/app/components/empty";
 import LoadingDock from "@/platforms/app/components/loading";
-import { IconBoxReceipt } from "@/platforms/app/components/vector";
+import { IconBoxReceipt } from "@/shared/vector";
 import CardOrder from "./card";
 import type { TabContentProps } from "../../dashboard/section/helper";
 import type { FC } from "react";

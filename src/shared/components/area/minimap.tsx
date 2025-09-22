@@ -1,7 +1,9 @@
-import mapboxgl from "mapbox-gl";
-import "mapbox-gl/dist/mapbox-gl.css";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useRef, useState } from "react";
 import { FaMapMarker } from "react-icons/fa";
+
+import mapboxgl from "mapbox-gl";
+import "mapbox-gl/dist/mapbox-gl.css";
 import Map, { type MapRef, Marker } from "react-map-gl/mapbox";
 
 type Pt = {
@@ -155,7 +157,7 @@ const MiniMap: React.FC<MiniMapProps> = ({
   return (
     <div
       style={{ width, height, position: "relative" }}
-      className='rounded-lg overflow-hidden border border-base-200 shadow bg-base-100'
+      className="rounded-lg overflow-hidden border border-base-200 shadow bg-base-100"
     >
       <Map
         ref={mapRef}
@@ -166,7 +168,7 @@ const MiniMap: React.FC<MiniMapProps> = ({
           pitch: 60,
         }}
         mapboxAccessToken={MAPBOX_TOKEN}
-        mapStyle='mapbox://styles/envioid/cl84ds0fu000r15mmxg7eamsj'
+        mapStyle="mapbox://styles/envioid/cl84ds0fu000r15mmxg7eamsj"
         attributionControl={false}
         dragPan={false}
         scrollZoom={false}
@@ -188,22 +190,21 @@ const MiniMap: React.FC<MiniMapProps> = ({
               key={p.id}
               longitude={p.lon}
               latitude={p.lat}
-              anchor='center'
+              anchor="center"
             >
               <div
                 className={`marker-wrap ${isActive ? "is-active" : "is-idle"}`}
                 style={
                   {
-                    // @ts-ignore CSS vars for this marker
                     "--active": activeColor,
                     "--idle": idleColor,
                   } as React.CSSProperties
                 }
               >
                 {/* pulse behind the pin */}
-                <span className='pulse-dot' />
+                <span className="pulse-dot" />
                 {/* pin */}
-                <FaMapMarker className='pin' size={20} />
+                <FaMapMarker className="pin" size={20} />
               </div>
             </Marker>
           );

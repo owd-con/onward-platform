@@ -26,6 +26,7 @@ export interface DropdownProps {
   contentClassName?: string;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  disabled?: boolean;
 }
 
 export interface DropdownItemProps {

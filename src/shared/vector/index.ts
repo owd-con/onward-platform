@@ -12,3 +12,5 @@ export { default as RestApi } from "./api.svg?react";
 export { default as IDFlag } from "./id.svg?react";
 export { default as UKFlag } from "./gb.svg?react";
 export { default as USFlag } from "./us.svg?react";
+export { default as IconLineArrow } from "./line.svg?react";
+export { default as IconBoxReceipt } from "./box.svg?react";

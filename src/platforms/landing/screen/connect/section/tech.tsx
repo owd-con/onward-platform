@@ -5,7 +5,7 @@ import {
   Vector1,
   Vector2,
   Vector3,
-} from "@/platforms/landing/components/vector";
+} from "@/shared/vector";
 import { useTranslation } from "react-i18next";
 
 const TechSection = () => {

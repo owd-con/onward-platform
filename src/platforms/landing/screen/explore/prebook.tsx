@@ -1,16 +1,27 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { usePricing } from "@/services/pricing/hooks";
-import type { FreightTerm, Pricing, ServiceCategory } from "@/services/types";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import ResultCard from "./section/result";
 import type { Dayjs } from "dayjs";
-import type { LocationType, SelectOptionValue } from "./components/types";
-import type { RootState } from "@/services/store";
 import { useSelector } from "react-redux";
-import RemoteDropdown from "../../components/ui/remote-dropdown";
-import { IconCustomsClearance, IconSearch } from "@/assets/icons";
 import { useTranslation } from "react-i18next";
+import clsx from "clsx";
+import {
+  IoCalendarOutline,
+  IoDocumentText,
+  IoShieldCheckmark,
+} from "react-icons/io5";
+import { HiArrowLeft, HiDocumentCheck } from "react-icons/hi2";
+import { FaTrashAlt } from "react-icons/fa";
+
+import type { RootState } from "@/services/store";
+import { useOrderFreight } from "@/services/order/freight/hooks";
+import { useOrderRequest } from "@/services/order/request/hooks";
+import { usePricing } from "@/services/pricing/hooks";
+import { useServicesCategory } from "@/services/services/category/hooks";
+import type { FreightTerm, Pricing, ServiceCategory } from "@/services/types";
+
+import { IconCustomsClearance, IconSearch } from "@/assets/icons";
+
 import {
   Button,
   Checkbox,
@@ -18,20 +29,14 @@ import {
   Divider,
   Input,
   RadioButtons,
+  RemoteSelect,
 } from "@/components";
+
+import { isFieldVisible, SERVICE_MAPPING, toNum } from "@/shared/helper";
+import type { LocationType, SelectOptionValue } from "@/shared/types";
+
 import { categoryOptions, imoClass } from "./components/option";
-import clsx from "clsx";
-import { useOrderRequest } from "@/services/order/request/hooks";
-import { useServicesCategory } from "@/services/services/category/hooks";
-import {
-  IoCalendarOutline,
-  IoDocumentText,
-  IoShieldCheckmark,
-} from "react-icons/io5";
-import { HiArrowLeft, HiDocumentCheck } from "react-icons/hi2";
-import { isFieldVisible, SERVICE_MAPPING, toNum } from "./components/helper";
-import { FaTrashAlt } from "react-icons/fa";
-import { useOrderFreight } from "@/services/order/freight/hooks";
+import ResultCard from "./section/result";
 
 const PrebookScreen = () => {
   const FormState = useSelector((state: RootState) => state.form);
@@ -372,7 +377,7 @@ const PrebookScreen = () => {
 
           {/* form */}
           <div className="flex flex-col space-y-5">
-            <RemoteDropdown<ServiceCategory>
+            <RemoteSelect<ServiceCategory>
               required
               prefix={<IconSearch className="h-5 w-5" />}
               label="category (HS Code)"
@@ -426,7 +431,7 @@ const PrebookScreen = () => {
 
             {type === "hazardous" && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                <RemoteDropdown<SelectOptionValue>
+                <RemoteSelect<SelectOptionValue>
                   required
                   label="imo class"
                   placeholder="select or search from dropdown"
@@ -853,7 +858,7 @@ const PrebookScreen = () => {
                 : data?.service?.parent?.name) as string,
               byUnit
             ) && (
-              <RemoteDropdown<FreightTerm>
+              <RemoteSelect<FreightTerm>
                 prefix={<IconSearch className="h-5 w-5" />}
                 label={`freight terms (${freightLabel})`}
                 placeholder="select or search from dropdown"

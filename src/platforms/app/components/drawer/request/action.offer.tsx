@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { Button, Modal, useEnigmaUI } from "@/components";
 import EmptySection from "../../empty";
 import { MessageEmpty } from "@/assets/icons";
@@ -16,23 +17,23 @@ const SuccessBox = ({
 }: {
   title: string;
   message: string;
-  action: string
+  action: string;
   onClose: () => void;
 }) => (
   <>
-    <Modal.Body className='text-sm font-normal leading-5'>
+    <Modal.Body className="text-sm font-normal leading-5">
       <EmptySection
-        title=''
+        title=""
         action={
-          <div className='text-center'>
-            <h1 className='text-primary font-semibold'>{title}</h1>
-            <p className='text-xs py-4 whitespace-pre-line'>{message}</p>
-            <Button variant='success' size='xs' onClick={onClose}>
+          <div className="text-center">
+            <h1 className="text-primary font-semibold">{title}</h1>
+            <p className="text-xs py-4 whitespace-pre-line">{message}</p>
+            <Button variant="success" size="xs" onClick={onClose}>
               {action}
             </Button>
           </div>
         }
-        icon={<MessageEmpty className='w-34 h-34 opacity-40' />}
+        icon={<MessageEmpty className="w-34 h-34 opacity-40" />}
       />
     </Modal.Body>
   </>
@@ -41,7 +42,7 @@ const SuccessBox = ({
 const AcceptOfferModal = ({
   id,
   onClose,
-  onSuccess
+  onSuccess,
 }: {
   id: string;
   onClose: () => void;
@@ -67,33 +68,33 @@ const AcceptOfferModal = ({
     >
       {updateBidAcceptResult.isSuccess ? (
         <SuccessBox
-          title='Offer selected!'
-          message='We’ve notified the carrier. Waiting for their approval before moving to the next step.'
+          title="Offer selected!"
+          message="We’ve notified the carrier. Waiting for their approval before moving to the next step."
           action="Back to Offer list"
           onClose={handleOnSucced}
         />
       ) : (
         <>
-          <Modal.Header className='text-green-900 !font-bold leading-7'>
+          <Modal.Header className="text-green-900 !font-bold leading-7">
             Confirm this bid selection?
           </Modal.Header>
-          <Modal.Body className='text-sm font-normal leading-5'>
+          <Modal.Body className="text-sm font-normal leading-5">
             This carrier must approve your selection. If rejected, you can
             select another offer.
           </Modal.Body>
-          <Modal.Footer className='flex-1'>
+          <Modal.Footer className="flex-1">
             <Button
-              className='flex-1 rounded-xl'
-              variant='secondary'
+              className="flex-1 rounded-xl"
+              variant="secondary"
               onClick={() => updateBidAccept({ id })}
               isLoading={updateBidAcceptResult.isLoading}
             >
               Select Offer
             </Button>
             <Button
-              className='flex-1 rounded-xl'
-              variant='secondary'
-              styleType='outline'
+              className="flex-1 rounded-xl"
+              variant="secondary"
+              styleType="outline"
               onClick={onClose}
               disabled={updateBidAcceptResult.isLoading}
             >
@@ -103,13 +104,13 @@ const AcceptOfferModal = ({
         </>
       )}
     </Modal.Wrapper>
-  )
-}
+  );
+};
 
 const RejectOfferModal = ({
   id,
   onClose,
-  onSuccess
+  onSuccess,
 }: {
   id: string;
   onClose: () => void;
@@ -129,32 +130,33 @@ const RejectOfferModal = ({
     >
       {updateBidRejectResult.isSuccess ? (
         <SuccessBox
-          title='Offer rejected!'
-          message='We’ve notified the carrier about this rejected.'
+          title="Offer rejected!"
+          message="We’ve notified the carrier about this rejected."
           action="Back to Offer list"
           onClose={handleOnSucced}
         />
       ) : (
         <>
-          <Modal.Header className='text-red-900 !font-bold leading-7'>
+          <Modal.Header className="text-red-900 !font-bold leading-7">
             Reject this bid offer?
           </Modal.Header>
-          <Modal.Body className='text-sm font-normal leading-5'>
-            Once you reject this bid offer, this offer will disappeared from Offer List
+          <Modal.Body className="text-sm font-normal leading-5">
+            Once you reject this bid offer, this offer will disappeared from
+            Offer List
           </Modal.Body>
-          <Modal.Footer className='flex-1'>
+          <Modal.Footer className="flex-1">
             <Button
-              className='flex-1 rounded-xl'
-              variant='error'
+              className="flex-1 rounded-xl"
+              variant="error"
               onClick={() => updateBidReject({ id })}
               isLoading={updateBidRejectResult.isLoading}
             >
               Yes
             </Button>
             <Button
-              className='flex-1 rounded-xl'
-              variant='error'
-              styleType='outline'
+              className="flex-1 rounded-xl"
+              variant="error"
+              styleType="outline"
               onClick={onClose}
               disabled={updateBidRejectResult.isLoading}
             >
@@ -164,13 +166,13 @@ const RejectOfferModal = ({
         </>
       )}
     </Modal.Wrapper>
-  )
-}
+  );
+};
 
 const CancelOfferModal = ({
   id,
   onClose,
-  onSuccess
+  onSuccess,
 }: {
   id: string;
   onClose: () => void;
@@ -198,32 +200,33 @@ const CancelOfferModal = ({
     >
       {updateBidCancelResult.isSuccess ? (
         <SuccessBox
-          title='Offer cancelled!'
-          message='We’ve notified the carrier about this cancelation.'
+          title="Offer cancelled!"
+          message="We’ve notified the carrier about this cancelation."
           action="Back to Offer list"
           onClose={handleOnSucced}
         />
       ) : (
         <>
-          <Modal.Header className='text-red-900 !font-bold leading-7'>
+          <Modal.Header className="text-red-900 !font-bold leading-7">
             Cancel this bid offer?
           </Modal.Header>
-          <Modal.Body className='text-sm font-normal leading-5'>
-            Once you cancel this bid offer, this offer will disappeared from Offer List
+          <Modal.Body className="text-sm font-normal leading-5">
+            Once you cancel this bid offer, this offer will disappeared from
+            Offer List
           </Modal.Body>
-          <Modal.Footer className='flex-1'>
+          <Modal.Footer className="flex-1">
             <Button
-              className='flex-1 rounded-xl'
-              variant='error'
+              className="flex-1 rounded-xl"
+              variant="error"
               onClick={() => updateBidCancel({ id })}
               isLoading={updateBidCancelResult.isLoading}
             >
               Yes
             </Button>
             <Button
-              className='flex-1 rounded-xl'
-              variant='error'
-              styleType='outline'
+              className="flex-1 rounded-xl"
+              variant="error"
+              styleType="outline"
               onClick={onClose}
               disabled={updateBidCancelResult.isLoading}
             >
@@ -233,8 +236,8 @@ const CancelOfferModal = ({
         </>
       )}
     </Modal.Wrapper>
-  )
-}
+  );
+};
 
 const useOfferAction = () => {
   const { openModal, closeModal } = useEnigmaUI();
@@ -288,6 +291,6 @@ const useOfferAction = () => {
   };
 
   return { makeAction };
-}
+};
 
 export default useOfferAction;

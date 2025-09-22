@@ -1,10 +1,6 @@
 import { IconLocation, IconSearch } from "@/assets/icons";
-import { Button, Input, useEnigmaUI } from "@/components";
-import SelectDropdown, {
-  type SelectItem,
-} from "@/platforms/app/components/select-dropdown";
-import { AreaOptions } from "@/platforms/landing/components/ui/area";
-import RemoteDropdown from "@/platforms/landing/components/ui/remote-dropdown";
+import { Button, Input, RemoteSelect, useEnigmaUI } from "@/components";
+
 import { useCompany } from "@/services/company/hooks";
 import { useServices } from "@/services/services/hooks";
 import type { RootState } from "@/services/store";
@@ -15,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { UploaderSingle } from "./file.upload";
 import type { PayloadCompany, PayloadCompanyFiles } from "./helper";
+import { AreaOptions } from "@/shared/components";
 
 const industries: SelectItem[] = [
   { label: "Agricultural Product", value: "Agricultural Product" },
@@ -46,6 +43,11 @@ const initialFiles: PayloadCompanyFiles = {
   pkp: null,
   sket23: null,
   power_of_attorney: null,
+};
+
+type SelectItem = {
+  label: string;
+  value: string | boolean;
 };
 
 const TabContentCompany = () => {
@@ -303,11 +305,13 @@ const TabContentCompany = () => {
             </div>
 
             <div className="col-span-2 lg:col-span-1 w-full">
-              <SelectDropdown
+              <RemoteSelect
                 label="Industry"
                 placeholder="choose..."
                 data={industries}
                 value={selectedIndustry}
+                renderItem={(item) => item.label}
+                getLabel={(item) => item.label}
                 onChange={(v) => handleChange("industry", v.value as string)}
                 error={Form.errors?.industry as string}
                 onClear={() => handleChange("industry", null)}
@@ -315,10 +319,12 @@ const TabContentCompany = () => {
             </div>
 
             <div className="col-span-2 lg:col-span-1">
-              <SelectDropdown
+              <RemoteSelect
                 label="Business Entity"
                 placeholder="choose..."
                 data={businessEntities}
+                renderItem={(item) => item.label}
+                getLabel={(item) => item.label}
                 value={selectedEntities}
                 onChange={(v) => handleChange("entities", v.value as string)}
                 error={Form.errors?.entities as string}
@@ -380,7 +386,7 @@ const TabContentCompany = () => {
             <div className="space-y-4 w-full lg:w-4xl py-4">
               <div className="flex flex-col lg:flex-row gap-4">
                 <div className="flex-1">
-                  <RemoteDropdown<ServiceType>
+                  <RemoteSelect<ServiceType>
                     required
                     multi
                     prefix={<IconSearch className="h-5 w-5" />}
@@ -458,11 +464,13 @@ const TabContentCompany = () => {
               />
 
               {/* pkp */}
-              <SelectDropdown
+              <RemoteSelect
                 label="PKP"
                 placeholder="choose..."
                 data={selectItem}
                 value={formCompany.is_pkp}
+                getLabel={(item) => item.label}
+                renderItem={(item) => item.label}
                 onChange={(v) => handleChange("is_pkp", v)}
                 error={Form.errors?.is_pkp as string}
                 onClear={() => handleChange("is_pkp", null)}
@@ -470,21 +478,25 @@ const TabContentCompany = () => {
 
               {/* pph23 */}
 
-              <SelectDropdown
+              <RemoteSelect
                 label="PPH23"
                 placeholder="choose..."
                 data={selectItem}
                 value={formCompany.is_pph23}
+                getLabel={(item) => item.label}
+                renderItem={(item) => item.label}
                 onChange={(v) => handleChange("is_pph23", v)}
                 error={Form.errors?.is_pph23 as string}
                 onClear={() => handleChange("is_pph23", null)}
               />
 
-              <SelectDropdown
+              <RemoteSelect
                 label="SIUP-JPT"
                 placeholder="choose..."
                 data={selectItem}
                 value={formCompany.is_siupjpt}
+                renderItem={(item) => item.label}
+                getLabel={(item) => item.label}
                 onChange={(v) => handleChange("is_siupjpt", v)}
                 error={Form.errors?.is_siupjpt as string}
                 onClear={() => handleChange("is_siupjpt", null)}

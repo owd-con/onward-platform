@@ -10,7 +10,6 @@ import { Button, Modal, useEnigmaUI } from "@/components";
 import { currencyFormat, postedAgo } from "@/utils/common";
 
 import { useDrawerDetail } from "@/platforms/app/components/drawer";
-import RouteLine from "@/platforms/landing/components/ui/routeLine";
 import { modaIcon, statusBadge } from "@/platforms/app/components/utils";
 import { HiChatBubbleLeftRight } from "react-icons/hi2";
 import { useNavigate } from "react-router-dom";
@@ -18,6 +17,7 @@ import FormBank from "../form/bank";
 import { setFallback } from "@/services/utils/slice";
 import { useDispatch } from "react-redux";
 import useOfferAction from "@/platforms/app/components/drawer/request/action.offer";
+import { RouteLine } from "@/shared/components";
 
 interface CardRequestProps {
   data: OrderRequest;
@@ -170,7 +170,7 @@ const ActiveFooter: FC<CardRequestProps> = ({ data }) => {
           onClick={handleCloseModal}
           hidden={data.status === "closed"}
         >
-          Closed Request
+          Close Request
         </Button>
         <Button
           size="sm"
@@ -215,9 +215,7 @@ const ApproveFooter: FC<CardRequestProps> = ({ data }) => {
         <div>{statusBadge(statusLabel as string)}</div>
       </div>
 
-      <div
-        className="flex gap-3 place-content-end col-span-2"
-      >
+      <div className="flex gap-3 place-content-end col-span-2">
         <Button
           size="sm"
           className="flex-1 btn-block  rounded-full"
@@ -226,7 +224,7 @@ const ApproveFooter: FC<CardRequestProps> = ({ data }) => {
           onClick={() =>
             makeAction({
               id: data?.offer?.id as string,
-              action:"cancel",
+              action: "cancel",
             })
           }
         >
@@ -255,19 +253,16 @@ const AcceptedFooter: FC<CardRequestProps> = ({ data }) => {
     openModal({
       id: "payment-request",
       content: (
-        <FormBank
-          data={data}
-          onClose={() => closeModal("payment-request")}
-        />
+        <FormBank data={data} onClose={() => closeModal("payment-request")} />
       ),
     });
   };
 
   return (
-    <div className="px-4 py-2 border-t border-base-200 bg-base-200 grid grid-cols-1 lg:grid-cols-3 items-center gap-3 lg:gap-0">
+    <div className="px-4 py-2 border-t border-base-200 bg-base-200 grid grid-cols-1 lg:grid-cols-3 items-center gap-3 lg:gap-0 ">
       <div
         className={clsx(
-          "flex gap-3 place-content-end",
+          "flex gap-3 place-content-end w-1/2 ms-auto",
           data.is_carrier_accepted ? "col-span-3" : "col-span-2"
         )}
       >
@@ -287,7 +282,7 @@ const AcceptedFooter: FC<CardRequestProps> = ({ data }) => {
           onClick={() =>
             makeAction({
               id: data?.offer?.id as string,
-              action:"cancel",
+              action: "cancel",
             })
           }
         >
@@ -316,7 +311,9 @@ const CompletedFooter: FC<CardRequestProps> = ({ data }) => {
           className="flex-1 btn-block rounded-full"
           variant="primary"
           onClick={() => {
-            navigate(`/a/message?user_id=${data?.offer?.company?.owner_user?.id}`);
+            navigate(
+              `/a/message?user_id=${data?.offer?.company?.owner_user?.id}`
+            );
           }}
         >
           <HiChatBubbleLeftRight /> Message Carrier
@@ -381,7 +378,9 @@ const CardRequest: FC<CardRequestProps> = ({ type, data }) => {
           />
         </div>
 
-        {(type === "approve" || type === "accepted" || type === 'completed') && (
+        {(type === "approve" ||
+          type === "accepted" ||
+          type === "completed") && (
           <div className="border-t-2 border-base-300 pt-2 border-dashed">
             <div className="text-sm font-semibold leading-4 mb-2">
               Offered by
@@ -443,10 +442,10 @@ const CardRequest: FC<CardRequestProps> = ({ type, data }) => {
           </div>
         )}
       </div>
-      {type === 'active' && <ActiveFooter data={data} />}
-      {type === 'approve' && <ApproveFooter data={data} />}
-      {type === 'accepted' && <AcceptedFooter data={data}  />}
-      {type === 'completed' && <CompletedFooter data={data} />}
+      {type === "active" && <ActiveFooter data={data} />}
+      {type === "approve" && <ApproveFooter data={data} />}
+      {type === "accepted" && <AcceptedFooter data={data} />}
+      {type === "completed" && <CompletedFooter data={data} />}
     </div>
   );
 };

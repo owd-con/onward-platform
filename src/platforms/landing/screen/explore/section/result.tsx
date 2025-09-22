@@ -8,12 +8,11 @@ import {
 } from "@/assets/icons";
 import { Badge, Button } from "@/components";
 
-import RouteLine from "@/platforms/landing/components/ui/routeLine";
-import type { ResultPricingProps } from "@/platforms/landing/components/ui/types";
-
 import { currencyFormat } from "@/utils/common";
 import clsx from "clsx";
 import { useNavigate } from "react-router-dom";
+import type { ResultPricingProps } from "@/shared/types";
+import { RouteLine } from "@/shared/components";
 
 const ResultCard: React.FC<ResultPricingProps> = ({
   data,
