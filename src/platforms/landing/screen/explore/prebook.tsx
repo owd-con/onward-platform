@@ -35,7 +35,7 @@ import {
 import { isFieldVisible, SERVICE_MAPPING, toNum } from "@/shared/helper";
 import type { LocationType, SelectOptionValue } from "@/shared/types";
 
-import { categoryOptions, imoClass } from "./components/option";
+import { categoryOptions, imoClass } from "@/shared/components";
 import ResultCard from "./section/result";
 
 const PrebookScreen = () => {

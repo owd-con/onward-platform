@@ -62,7 +62,7 @@ export const useOrderRequest = () => {
     payload: object;
   }) => {
     try {
-      await updateOrderRequestMutation({ id, payload }).unwrap();
+      await updateOrderRequestMutation({ id, ...payload }).unwrap();
     } catch (err) {
       failureWithTimeout(err);
     }

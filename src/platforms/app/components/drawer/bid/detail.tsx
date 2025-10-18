@@ -2,11 +2,12 @@ import clsx from "clsx";
 import React from "react";
 
 import type { OrderRequest, Route, User } from "@/services/types";
-import { postedAgo } from "@/utils/common";
+import { currencyFormat, postedAgo } from "@/utils/common";
 import { RouteLine } from "@/shared/components";
 
 import { fieldCargo, fieldTypeDetail } from "./helper";
 import { modaIcon, statusBadge } from "../../utils";
+import AssociatedServices from "@/shared/components/associated";
 
 export const RequestDetailHeader = ({
   data,
@@ -58,10 +59,13 @@ export const RequestDetailHeader = ({
             </div>
             <div className={clsx("px-3 py-1 border-s border-base-300")}>
               <div className="text-xs font-semibold leading-4 text-base-content/50">
-                Bussiness
+                {/* Bussiness */}
+                Bottom Price
               </div>
-              <div className="text-xs font-bold leading-4 text-base-content">
-                {data?.company?.entities || "-"}
+              <div className="text-xs font-bold leading-4 text-error">
+                {/* {data?.company?.entities || "-"} */}
+
+                {currencyFormat(data?.price_quote, true, "IDR")}
               </div>
             </div>
             <div className={clsx("px-3 py-1 border-s border-base-300")}>
@@ -92,14 +96,26 @@ export const RequestDetailBody = ({ data }: { data: OrderRequest }) => {
           ))}
         </Section>
 
-        <Section
-          title="Cargo Information"
-          className="grid grid-cols-2 lg:grid-cols-1"
-        >
-          {fieldCargo(data).map((render, i) => (
-            <InfoItem label={render.title} value={render.field} key={i} />
-          ))}
-        </Section>
+        <div>
+          <Section
+            title="Cargo Information"
+            className="grid grid-cols-2 lg:grid-cols-1"
+          >
+            {fieldCargo(data).map((render, i) => (
+              <InfoItem label={render.title} value={render.field} key={i} />
+            ))}
+          </Section>
+
+          <Section
+            title="Associated Services"
+            className="grid grid-cols-2 lg:grid-cols-1"
+          >
+            <AssociatedServices
+              className="flex-col !place-items-start"
+              services={data?.associated_services}
+            />
+          </Section>
+        </div>
       </div>
 
       <Section title="Route">

@@ -68,3 +68,11 @@ export function capitalizeFirst(str: string) {
   if (!str) return "";
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
+
+export function findByKeyValue<T, K extends keyof T>(
+  array: readonly T[],
+  key: K,
+  value: T[K]
+): T | undefined {
+  return array.find((item) => item[key] === value);
+}

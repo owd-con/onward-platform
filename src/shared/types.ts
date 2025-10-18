@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { ReactNode } from "react";
 import type {
   Area,
@@ -50,11 +51,19 @@ export interface InputSliderProps {
 
 export type SelectOptionValue = {
   id?: string | number;
-  value?: string;
+  value?: string | number;
   label?: string;
   label_id?: string;
   label_en?: string;
+  class?: number;
+  category?: string;
+  un?: string;
+  description?: string;
 };
 
 export type LocationType = "region" | "airport" | "seaport";
 export type ServiceType = "DTD" | "DTP" | "PTD" | "PTP";
+
+export type FormRequestRef = {
+  buildPayload: () => any;
+};

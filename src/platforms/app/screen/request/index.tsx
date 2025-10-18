@@ -3,13 +3,11 @@ import { HiPlus } from "react-icons/hi2";
 import { useSelector } from "react-redux";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
-import { Alert, Button, Tabs, type TabsItem } from "@/components";
-import { IconBoxWing } from "@/assets/icons";
+import { Button, Tabs, type TabsItem } from "@/components";
 
 import type { RootState } from "@/services/store";
 import { useOrderBid } from "@/services/order/bid/hooks";
 
-import EmptySection from "../../components/empty";
 import { Page } from "../../components/layout";
 import { useDrawerDetail } from "../../components/drawer";
 import { labelIndicator } from "../../components/utils";
@@ -20,7 +18,6 @@ import TabAcceptedContent from "./section/tab.accepted";
 import TabCompleteContent from "./section/tab.complete";
 
 const RequestScreen = () => {
-  const UserState = useSelector((state: RootState) => state.userProfile.user);
   const navigate = useNavigate();
   const [params] = useSearchParams();
 
@@ -77,7 +74,7 @@ const RequestScreen = () => {
       setTab(tx ?? "active");
 
       if (idx) {
-        show({ id: idx as string, type: dx?? 'request' });
+        show({ id: idx as string, type: dx ?? "request" });
       }
     }
   }, [params]);
@@ -110,47 +107,6 @@ const RequestScreen = () => {
             className="flex-1 flex flex-col min-h-0"
             contentClass="flex-1 flex flex-col min-h-0 !border-0"
           />
-        </div>
-        <div className="bg-base-100 rounded-xl p-4 shadow-sm w-full lg:w-md lg:h-fit space-y-4">
-          <div className="border-b-2 border-base-300 border-dashed pb-4">
-            <div className="text-xl font-bold leading-8">
-              Reminders & Updates
-            </div>
-            <p className="text-sm font-normal leading-5 text-base-content/50">
-              Stay informed with the latest actions you need to take
-            </p>
-          </div>
-
-          <div>
-            {!UserState?.is_verified ? (
-              <Alert
-                className="!border-warning !text-warning-content mb-3"
-                appearance="soft"
-                title="Verify your email"
-                variant="warning"
-                message="Please verify your email to create shipment requests and manage orders."
-              >
-                <Button
-                  className="rounded-2xl"
-                  shape="block"
-                  size="sm"
-                  variant="warning"
-                  onClick={() =>
-                    navigate("/a/settings", { state: { tab: "profile" } })
-                  }
-                >
-                  Verify now
-                </Button>
-              </Alert>
-            ) : (
-              <EmptySection
-                icon={
-                  <IconBoxWing className="[--color-1:theme(colors.gray.500)] [--color-2:theme(colors.gray.300)] [--color-3:theme(colors.gray.700)]" />
-                }
-                title="It’s empty now"
-              />
-            )}
-          </div>
         </div>
       </Page.Body>
     </Page>

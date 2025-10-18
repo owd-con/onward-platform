@@ -52,6 +52,7 @@ export const RemoteSelect = <T,>({
     };
   }, []);
 
+  // Sync ke hook kalau ada
   useEffect(() => {
     if (hook && hook.isSuccess && hook.data) {
       const res = hook.data;
@@ -62,10 +63,15 @@ export const RemoteSelect = <T,>({
       setCurrentData((prev) => (page === 1 ? newData : [...prev, ...newData]));
       setPage(page);
       setHasNext(hasNext);
-    } else {
-      setCurrentData(data);
     }
   }, [hook?.data, hook?.isSuccess]);
+
+  // Sync ke data lokal kalau gak pakai hook
+  useEffect(() => {
+    if (!hook) {
+      setCurrentData(data);
+    }
+  }, [data, hook]);
 
   useEffect(() => {
     if (open && hook) fetchData?.(1, search);

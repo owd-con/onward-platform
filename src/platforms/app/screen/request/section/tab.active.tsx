@@ -1,27 +1,33 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "@/services/store";
 
 import EmptySection from "@/platforms/app/components/empty";
 import LoadingDock from "@/platforms/app/components/loading";
 import { IconBoxReceipt } from "@/shared/vector";
 
-import type { OrderRequest } from "@/services/types";
+import type { OrderRequest, ServiceType } from "@/services/types";
 import { useOrderBid } from "@/services/order/bid/hooks";
-import type { RootState } from "@/services/store";
+import { setOfferReload } from "@/services/order/offer/slice";
 
 import CardRequest from "./card";
-
-import RequestFilters from "../components/filters/filter";
-import { useRequestFilters } from "../components/filters/useRequestFilter";
+import RequestFilters from "@/shared/components/filter";
 
 const TabActiveContent = () => {
+  const dispatch = useDispatch();
+  const reloadOffer = useSelector((state: RootState) => state.offer?.reload);
   const fallback = useSelector((state: RootState) => state.utils?.fallback);
-  const filters = useRequestFilters();
-  const { search, moda, service, serviceType } = filters;
 
   const [data, setData] = useState<OrderRequest[]>([]);
   const { getActive, getActiveResult } = useOrderBid();
+
+  // filters state
+  const [search, setSearch] = useState("");
+  const [moda, setModa] = useState<any>(null);
+  const [service, setService] = useState<ServiceType | null>(null);
+  const [variantData, setVD] = useState<ServiceType[]>([]);
+  const [serviceType, setServiceType] = useState<ServiceType | null>(null);
 
   const buildPayload = () => {
     const payload: Record<string, any> = {};
@@ -64,13 +70,33 @@ const TabActiveContent = () => {
     }
   }, [fallback]);
 
-  const isEmpty = getActiveResult.isSuccess && (!data || data.length === 0);
+  useEffect(() => {
+    if (reloadOffer) {
+      getActive();
+
+      dispatch(setOfferReload(false));
+    }
+  }, [reloadOffer]);
+
+  const isEmpty =
+    getActiveResult.isSuccess && (!data || data.length === 0) && search === "";
 
   const isError = getActiveResult.isError;
 
   return (
     <div className="flex-1 flex flex-col min-h-0">
-      <RequestFilters filters={filters} />
+      <RequestFilters
+        search={search}
+        setSearch={setSearch}
+        moda={moda}
+        setModa={setModa}
+        service={service}
+        setService={setService}
+        serviceType={serviceType}
+        setServiceType={setServiceType}
+        variantData={variantData}
+        setVD={setVD}
+      />
 
       <div className="w-full min-h-0 h-full overflow-y-auto scrollbar-hide space-y-3">
         {isEmpty || isError ? (

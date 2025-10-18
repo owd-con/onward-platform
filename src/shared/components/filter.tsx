@@ -1,30 +1,78 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { IconSearch } from "@/assets/icons";
 import { Button, Input, RemoteSelect } from "@/components";
 import { serviceOptions } from "@/shared/components/option";
 import type { ServiceType } from "@/services/types";
-import type { RequestFiltersHook } from "./useRequestFilter";
+import { useEffect } from "react";
+import { useServices } from "@/services/services/hooks";
 
-interface Props {
-  filters: RequestFiltersHook;
+export interface RequestFiltersProps {
+  search: string;
+  setSearch: (v: string) => void;
+  moda: any;
+  setModa: (v: any) => void;
+  service: ServiceType | null;
+  setService: (v: ServiceType | null) => void;
+  serviceType: ServiceType | null;
+  setServiceType: (v: ServiceType | null) => void;
+  variantData: ServiceType[];
+  setVD: (v: ServiceType[]) => void;
 }
 
-const RequestFilters = ({ filters }: Props) => {
+const RequestFilters = ({
+  search,
+  setSearch,
+  moda,
+  setModa,
+  service,
+  setService,
+  serviceType,
+  setServiceType,
+  variantData,
+  setVD,
+}: RequestFiltersProps) => {
   const {
-    search,
-    setSearch,
-    moda,
-    setModa,
-    service,
-    setService,
-    serviceType,
-    setServiceType,
-    variantData,
-    setVD,
-    fetchDataServices,
-    fetchDataServiceDetail,
-    servicesTypeResult,
-    servicesVariantResult,
-  } = filters;
+    getServicesList: getServicesListType,
+    getServicesListResult: servicesTypeResult,
+  } = useServices();
+
+  const {
+    getServicesList: getServicesListVariant,
+    getServicesListResult: servicesVariantResult,
+  } = useServices();
+
+  const fetchDataServices = (page?: number, search?: string) => {
+    if (!moda) return;
+    getServicesListType({
+      level: "type",
+      mode: moda?.value,
+      page,
+      search,
+      order_by: "name",
+    });
+  };
+
+  const fetchDataServiceDetail = (page?: number, search?: string) => {
+    if (!service) return;
+    getServicesListVariant({
+      level: "variant",
+      parent_id: service.id,
+      page,
+      search,
+      order_by: "name",
+    });
+  };
+
+  useEffect(() => {
+    fetchDataServiceDetail(1);
+  }, [service]);
+
+  useEffect(() => {
+    if (servicesVariantResult?.isSuccess) {
+      const newData = servicesVariantResult.data?.data ?? [];
+      setVD(newData);
+    }
+  }, [servicesVariantResult]);
 
   return (
     <div className="my-3 flex gap-3">
@@ -84,7 +132,6 @@ const RequestFilters = ({ filters }: Props) => {
         onChange={(e) => {
           setService(e);
           setServiceType(null);
-          setVD([]);
         }}
         onClear={() => {
           setService(null);
@@ -93,31 +140,31 @@ const RequestFilters = ({ filters }: Props) => {
         }}
         hidden={!moda}
         fetchData={fetchDataServices}
+        hook={servicesTypeResult}
         getLabel={(item) => item?.name ?? ""}
         renderItem={(item) => (
           <div className="flex place-items-center place-content-between">
             {item?.name}
           </div>
         )}
-        hook={servicesTypeResult}
       />
 
       {/* Variant */}
       <RemoteSelect<ServiceType>
         placeholder="Type"
         inputClassName="!rounded-xl"
-        hidden={!variantData || variantData?.length === 0}
+        hidden={!service || variantData.length === 0}
         value={serviceType}
         onChange={setServiceType}
         onClear={() => setServiceType(null)}
         fetchData={fetchDataServiceDetail}
         hook={servicesVariantResult}
+        getLabel={(item) => item?.name ?? ""}
         renderItem={(item) => (
           <div className="flex place-items-center place-content-between">
             {item?.name}
           </div>
         )}
-        getLabel={(item) => item?.name ?? ""}
       />
     </div>
   );

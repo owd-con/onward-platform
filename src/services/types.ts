@@ -371,6 +371,7 @@ export interface OrderRequest {
   delivered_at?: string;
   routes?: Leg[] | null;
   offer?: PricingOffer | null;
+  price_quote?: number;
 }
 
 export interface FreightTerm {
