@@ -106,99 +106,87 @@ const AppRouter = () => {
   }, [Auth]);
 
   return (
-    <div className='flex w-full min-h-screen h-auto lg:h-screen lg:overflow-hidden '>
-      <aside className='w-64 bg-secondary border-r border-white hidden lg:flex flex-col space-y-5'>
-        <div className='flex flex-col items-center mt-4'>
-          <div className='bg-primary shadow rounded-full p-2 h-10 w-10'>
+    <div className="flex w-full min-h-screen h-auto lg:h-screen lg:overflow-hidden ">
+      <aside className="w-64 bg-secondary border-r border-white hidden lg:flex flex-col space-y-5 z-[30]">
+        <div className="flex flex-col items-center mt-4">
+          <div className="bg-primary shadow rounded-full p-2 h-10 w-10">
             <img
               src={Logo}
-              alt='Logo'
-              className='object-center cursor-pointer'
+              alt="Logo"
+              className="object-center cursor-pointer"
               onClick={() => navigate("/")}
             />
           </div>
         </div>
 
-        <div className='flex flex-1'>
+        <div className="flex flex-1">
           <Menu
             items={menuOverview}
-            className='bg-transparent text-base-100 w-full gap-1'
-            inactiveClass='py-2'
-            activeClass='bg-base-200/10 py-2'
-            size='md'
+            className="bg-transparent text-base-100 w-full gap-1"
+            inactiveClass="py-2"
+            activeClass="bg-base-200/10 py-2"
+            size="md"
           />
         </div>
 
-        <div className='flex flex-col p-3 '>
-          <div className='space-y-1 mb-3 border-t border-base-100/20 pt-2'>
-            {/* <Dropdown
-              open={true}
-              position="top"
-              trigger={
-
-              }
-              contentClassName="min-w-100 w-full min-h-64 h-full !p-0 overflow-hidden flex-1"
-              className="w-full"
-            >
-              <NotificationList />
-            </Dropdown> */}
-
+        <div className="flex flex-col p-3 ">
+          <div className="space-y-1 mb-3 border-t border-base-100/20 pt-2">
             <div
-              className='flex place-items-center place-content-between py-2 px-2 hover:bg-base-200/10 rounded-xl cursor-pointer w-full'
+              className="flex place-items-center place-content-between py-2 px-2 hover:bg-base-200/10 rounded-xl cursor-pointer w-full"
               onClick={() => setOpen(!open)}
             >
-              <div className='flex gap-2 place-items-center text-base-100 text-sm'>
+              <div className="flex gap-2 place-items-center text-base-100 text-sm">
                 <HiBell size={18} />
                 Notification
               </div>
               {counterNotification > 0 && (
-                <Badge variant='error' size='sm'>
+                <Badge variant="error" size="sm">
                   {counterNotification}
                 </Badge>
               )}
             </div>
 
             <div
-              className='flex place-items-center place-content-between py-2 px-2 hover:bg-base-200/10 rounded-xl cursor-pointer'
+              className="flex place-items-center place-content-between py-2 px-2 hover:bg-base-200/10 rounded-xl cursor-pointer"
               onClick={() => navigate("/a/message")}
             >
-              <div className='flex gap-2 place-items-center text-base-100 text-sm'>
+              <div className="flex gap-2 place-items-center text-base-100 text-sm">
                 <HiChatBubbleLeftRight size={18} />
                 Messages
               </div>
               {counterMessage > 0 && (
-                <Badge variant='error' size='sm'>
+                <Badge variant="error" size="sm">
                   {counterMessage}
                 </Badge>
               )}
             </div>
 
             <div
-              className='flex place-items-center place-content-between py-2 px-2 text-base-100 rounded-xl cursor-pointer hover:bg-base-100/20 group bg-base-300/20'
+              className="flex place-items-center place-content-between py-2 px-2 text-base-100 rounded-xl cursor-pointer hover:bg-base-100/20 group bg-base-300/20"
               onClick={() => dispatch(signout())}
             >
-              <div className='flex gap-2 place-items-center text-sm '>
+              <div className="flex gap-2 place-items-center text-sm ">
                 <HiPower size={18} />
                 Log Out
               </div>
             </div>
           </div>
-          <div className='flex place-items-center px-4 py-2 bg-base-100/5 rounded-xl text-base-100 gap-3 w-full'>
+          <div className="flex place-items-center px-4 py-2 bg-base-100/5 rounded-xl text-base-100 gap-3 w-full">
             <Avatar
               placeholder={!Profile?.user?.avatar}
-              size='sm'
-              mask='circle'
-              status='online'
-              className='capitalize !text-base-100'
+              size="sm"
+              mask="circle"
+              status="online"
+              className="capitalize !text-base-100"
               src={Profile?.user?.avatar}
             >
               {Profile?.user?.username?.[0] ?? ""}
             </Avatar>
             <div>
-              <div className='font-bold text-base leading-6 capitalize'>
+              <div className="font-bold text-base leading-6 capitalize">
                 {Profile?.user?.first_name} {Profile?.user?.last_name}
               </div>
-              <div className='font-normal text-sm leading-5 capitalize'>
+              <div className="font-normal text-sm leading-5 capitalize">
                 {Profile?.user?.usergroup?.name}
               </div>
             </div>
@@ -206,72 +194,72 @@ const AppRouter = () => {
         </div>
       </aside>
 
-      <main className='bg-base-200 w-full flex-1 min-h-screen h-auto lg:h-screen relative'>
+      <main className="bg-base-200 w-full flex-1 min-h-screen h-auto lg:h-screen relative">
         <aside
           className={`
-    absolute h-full bg-base-100 z-[999]
+    absolute left-0 top-0 h-full w-80 bg-base-100 z-[20]
     shadow-[2px_0_4px_-2px_rgba(0,0,0,0.3)]
-    transition-all duration-300 ease-in-out overflow-hidden
-    ${open ? "w-80" : "w-0"}
+    transition-transform duration-300 ease-in-out overflow-hidden
+    ${open ? "translate-x-0" : "-translate-x-full"}
   `}
         >
           <NotificationList onClose={() => setOpen(!open)} />
         </aside>
 
-        <Navbar className='flex lg:hidden bg-secondary'>
-          <div className='flex w-full items-center !text-base-100'>
+        <Navbar className="flex lg:hidden bg-secondary">
+          <div className="flex w-full items-center !text-base-100">
             <Navbar.MobileToggle items={menuOverview} />
             <Navbar.Brand>
-              <div className='bg-primary shadow rounded-full p-2 h-10 w-10'>
-                <img src={Logo} alt='Logo' className='object-center' />
+              <div className="bg-primary shadow rounded-full p-2 h-10 w-10">
+                <img src={Logo} alt="Logo" className="object-center" />
               </div>
             </Navbar.Brand>
-            <Navbar.Actions className='gap-3'>
+            <Navbar.Actions className="gap-3">
               <Dropdown
-                position='end'
+                position="end"
                 trigger={
                   <Avatar
-                    status='online'
-                    className='uppercase'
+                    status="online"
+                    className="uppercase"
                     placeholder={!Profile?.user?.avatar}
-                    size='xs'
-                    mask='circle'
-                    variant='primary'
+                    size="xs"
+                    mask="circle"
+                    variant="primary"
                     src={Profile?.user?.avatar}
                   >
                     {Profile?.user?.username?.[0] ?? ""}
                   </Avatar>
                 }
-                contentClassName='min-w-46 !p-0'
+                contentClassName="min-w-46 !p-0"
               >
                 <div
-                  className='py-3 px-4 flex place-items-center place-content-between !text-base-content hover:bg-base-200 cursor-pointer'
+                  className="py-3 px-4 flex place-items-center place-content-between !text-base-content hover:bg-base-200 cursor-pointer"
                   onClick={() => setOpen(!open)}
                 >
-                  <div className='flex gap-2 place-items-center text-sm'>
+                  <div className="flex gap-2 place-items-center text-sm">
                     <HiBell size={18} />
                     Notification
                   </div>
                 </div>
                 <div
-                  className='py-3 px-4 flex place-items-center place-content-between !text-base-content hover:bg-base-200 cursor-pointer'
+                  className="py-3 px-4 flex place-items-center place-content-between !text-base-content hover:bg-base-200 cursor-pointer"
                   onClick={() => navigate("/a/message")}
                 >
-                  <div className='flex gap-2 place-items-center text-sm'>
+                  <div className="flex gap-2 place-items-center text-sm">
                     <HiChatBubbleLeftRight size={18} />
                     Messages
                   </div>
                   {counterMessage > 0 && (
-                    <Badge variant='error' size='sm'>
+                    <Badge variant="error" size="sm">
                       {counterMessage}
                     </Badge>
                   )}
                 </div>
                 <div
-                  className='py-3 px-4 flex place-items-center place-content-between !text-base-content hover:bg-base-200 cursor-pointer'
+                  className="py-3 px-4 flex place-items-center place-content-between !text-base-content hover:bg-base-200 cursor-pointer"
                   onClick={() => dispatch(signout())}
                 >
-                  <div className='flex gap-2 place-items-center text-sm text-error'>
+                  <div className="flex gap-2 place-items-center text-sm text-error">
                     <HiPower size={18} />
                     Log Out
                   </div>
@@ -288,7 +276,7 @@ const AppRouter = () => {
             }
             return <Route key={i} path={r.path} element={<r.element />} />;
           })}
-          <Route path='*' element={<Navigate to='/a/dashboard' replace />} />
+          <Route path="*" element={<Navigate to="/a/dashboard" replace />} />
         </Routes>
       </main>
     </div>

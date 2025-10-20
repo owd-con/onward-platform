@@ -1,3 +1,4 @@
+import { invoiceApi } from './invoice/api';
 import { combineReducers } from "@reduxjs/toolkit";
 import type { Reducer, UnknownAction } from "redux";
 import { notificationApi } from "./notification/api";
@@ -36,7 +37,7 @@ import { offerReducer } from "./order/offer/slice";
 
 // gabungkan semua API slice reducers
 const apiReducers = {
-  [tableApi.reducerPath]: tableApi.reducer,
+[tableApi.reducerPath]: tableApi.reducer,
   [locationApi.reducerPath]: locationApi.reducer,
   [servicesApi.reducerPath]: servicesApi.reducer,
   [pricingApi.reducerPath]: pricingApi.reducer,
@@ -56,6 +57,7 @@ const apiReducers = {
   [notificationApi.reducerPath]: notificationApi.reducer,
   [uploaderApi.reducerPath]: uploaderApi.reducer,
   [orderRouteApi.reducerPath]: orderRouteApi.reducer,
+  [invoiceApi.reducerPath]: invoiceApi.reducer
 };
 
 const sliceReducers = {

@@ -52,6 +52,21 @@ export function postedAgo(date: string | Date): string {
   }
 }
 
+export function updateAt(date: string | Date): string {
+  dayjs.extend(relativeTime);
+
+  const d = dayjs(date);
+  const now = dayjs();
+
+  const diffHours = now.diff(d, "hour");
+
+  if (diffHours < 24) {
+    return `Last updated at ${d.fromNow()}`;
+  } else {
+    return dateFormat(d, "DD MMM YYYY HH:mm");
+  }
+}
+
 type ItemWithId = { id?: string } | string | undefined;
 
 export function extractIds(items: ItemWithId[]): string[] {

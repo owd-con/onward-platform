@@ -117,7 +117,7 @@ function TableRender<T>({
 
   if (StateEmpty) {
     return (
-      <div className="h-[calc(100vh-260px)] w-full py-20 text-center">
+      <div className="h-[calc(100vh-390px)] w-full py-20 text-center">
         <h3 className="text-lg font-semibold">No results found</h3>
         <p className="text-sm text-gray-500">
           Try adjusting your search or filters to find what you’re looking for.
@@ -129,7 +129,7 @@ function TableRender<T>({
   }
 
   return (
-    <div className="table-responsive m-0 flex h-[calc(100vh-260px)] flex-col">
+    <div className="table-responsive m-0 flex h-[calc(100vh-390px)] flex-col">
       <div className="flex-1 overflow-auto">
         <table
           className="table-hover table-vcenter card-table datatable table-striped table"
