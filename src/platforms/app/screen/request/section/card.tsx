@@ -370,6 +370,12 @@ const CompletedFooter: FC<CardRequestProps> = ({ data }) => {
   };
 
   useEffect(() => {
+    if (updateOrderRequestResult?.isSuccess) {
+      handleReopen();
+    }
+  }, [updateOrderRequestResult]);
+
+  useEffect(() => {
     if (updateOrderRequestReopenResult?.isSuccess) {
       closeModal("reopen-request");
       dispatch(setFallback("active"));

@@ -322,7 +322,7 @@ const FormRequest = forwardRef<
       freight_terms_id: freight?.id ?? "",
 
       // shipping option
-      by_units: byUnit,
+      by_units: container?.id ? byUnit : false,
       shipping_info: byUnit
         ? null
         : {
