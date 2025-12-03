@@ -259,4 +259,4 @@ function baseWsUrlNoTrailing(url: string) {
   return url.replace(/\/+$/, "");
 }
 
-export const ws = new WsClient("wss://api-dev.onward.co.id/ws");
+export const ws = new WsClient("wss://api.onward.co.id/ws");
