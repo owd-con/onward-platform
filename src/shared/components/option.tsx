@@ -60,6 +60,86 @@ export const imoClass = [
   },
 ];
 
+export const unNumbers = [
+  {
+    class: 2,
+    category: "Gas (Gas)",
+    un: "UN 3501",
+    description: "Chemical under pressure, flammable",
+    value: 3501,
+  },
+  {
+    class: 2,
+    category: "Gas (Gas)",
+    un: "UN 3502",
+    description: "Chemical under pressure, toxic",
+    value: 3502,
+  },
+  {
+    class: 3,
+    category: "Cairan Mudah Terbakar",
+    un: "UN 3528",
+    description: "Engine, internal combustion, flammable liquid powered",
+    value: 3528,
+  },
+  {
+    class: 4,
+    category: "Padatan Mudah Terbakar",
+    un: "UN 3541",
+    description: "Articles containing flammable solid",
+    value: 3541,
+  },
+  {
+    class: 4,
+    category: "Mudah Menyala Sendiri",
+    un: "UN 3542",
+    description: "Contains self-reactive substance",
+    value: 3542,
+  },
+  {
+    class: 4,
+    category: "Menghasilkan Gas Mudah Terbakar saat Kontak Air",
+    un: "UN 3401",
+    description: "Alkali metal amalgam, solid",
+    value: 3401,
+  },
+  {
+    class: 5,
+    category: "Oksidator & Peroksida Organik",
+    un: "UN 3101",
+    description: "Organic peroxide type B, liquid",
+    value: 3101,
+  },
+  {
+    class: 6,
+    category: "Zat Beracun & Infeksius",
+    un: "UN 3410",
+    description: "4-Chloro-o-toluidine hydrochloride solution",
+    value: 3410,
+  },
+  {
+    class: 8,
+    category: "Korosif",
+    un: "UN 3412",
+    description: "Chloroacetophenone, liquid",
+    value: 3412,
+  },
+  {
+    class: 9,
+    category: "Lain-lain",
+    un: "UN 3509",
+    description: "Packaging, discarded, empty, uncleaned",
+    value: 3509,
+  },
+  {
+    class: 9,
+    category: "Lain-lain",
+    un: "UN 3536",
+    description: "Lithium batteries installed in cargo transport unit",
+    value: 3536,
+  },
+];
+
 export const categoryOptions = [
   { label: "Hazardous Cargo", value: "hazardous" },
   { label: "Perishable Cargo", value: "perishable" },

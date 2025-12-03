@@ -1,11 +1,14 @@
-import { Button, Dropdown, Input, Loading } from "@/components";
-import { useLocation } from "@/services/location/hooks";
 import React, { useEffect, useMemo, useState } from "react";
+import clsx from "clsx";
+
+import { useLocation } from "@/services/location/hooks";
 import type { Area } from "@/services/types";
+
+import { Button, Dropdown, Input, Loading } from "@/components";
+
+import MiniMap from "./minimap";
 import type { AreaOptionsProps } from "./types";
 import { getAreaContextLabel, getAreaIcon, getLatLon } from "./helper";
-import MiniMap from "./minimap";
-import clsx from "clsx";
 
 const AreaOptions: React.FC<AreaOptionsProps> = ({
   value,
@@ -132,7 +135,7 @@ const AreaOptions: React.FC<AreaOptionsProps> = ({
         contentClassName="px-0 !z-50"
       >
         {!loading && data.length === 0 && query !== "" && (
-          <div className="px-3 py-4 text-sm text-base-content/50 text-center">
+          <div className="px-3 py-4 text-sm text-base-content/50 text-center w-full">
             No locations found. Try another search.
           </div>
         )}

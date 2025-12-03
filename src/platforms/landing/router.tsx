@@ -22,7 +22,6 @@ import {
   useMatch,
   useNavigate,
 } from "react-router-dom";
-import { LanguageSwitch } from "./components/ui/languageSwitch";
 import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "@/services/store";
 import { signout } from "@/services/auth/slice";
@@ -32,7 +31,6 @@ import {
   HiAdjustmentsVertical,
   HiBell,
   HiChatBubbleLeftRight,
-  // HiCheckBadge,
   HiClipboardDocument,
   HiClipboardDocumentList,
   HiDocumentText,
@@ -42,6 +40,7 @@ import {
 } from "react-icons/hi2";
 import { ws } from "@/services/ws/client";
 import NotificationList from "../app/components/notification";
+import { LanguageSwitch } from "@/shared/components";
 
 interface RouteConfig<T = unknown> {
   path: string;

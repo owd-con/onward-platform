@@ -2,10 +2,7 @@ import { HiPlus } from "react-icons/hi2";
 
 import { Button } from "@/components";
 import LoadingDock from "@/platforms/app/components/loading";
-import {
-  IconBoxReceipt,
-  IconLineArrow,
-} from "@/platforms/app/components/vector";
+import { IconBoxReceipt, IconLineArrow } from "@/shared/vector";
 import EmptySection from "../../../components/empty";
 import type { TabContentProps } from "./helper";
 import type { OrderRequest } from "@/services/types";

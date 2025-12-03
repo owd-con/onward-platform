@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { MessageEmpty } from "@/assets/icons";
 import { Button, Modal, useEnigmaUI } from "@/components";
 import { useOrderBid } from "@/services/order/bid/hooks";
@@ -18,19 +19,19 @@ const SuccessBox = ({
   onClose: () => void;
 }) => (
   <>
-    <Modal.Body className='text-sm font-normal leading-5'>
+    <Modal.Body className="text-sm font-normal leading-5">
       <EmptySection
-        title=''
+        title=""
         action={
-          <div className='text-center'>
-            <h1 className='text-primary font-semibold'>{title}</h1>
-            <p className='text-xs py-4 whitespace-pre-line'>{message}</p>
-            <Button variant='success' size='xs' onClick={onClose}>
+          <div className="text-center">
+            <h1 className="text-primary font-semibold">{title}</h1>
+            <p className="text-xs py-4 whitespace-pre-line">{message}</p>
+            <Button variant="success" size="xs" onClick={onClose}>
               Go to back to bids
             </Button>
           </div>
         }
-        icon={<MessageEmpty className='w-34 h-34 opacity-40' />}
+        icon={<MessageEmpty className="w-34 h-34 opacity-40" />}
       />
     </Modal.Body>
   </>
@@ -64,32 +65,32 @@ const CancelBidModal = ({
     >
       {removeBidResult.isSuccess ? (
         <SuccessBox
-          title='Bid canceled'
-          message='Your bid offer has been cancelled'
+          title="Bid canceled"
+          message="Your bid offer has been cancelled"
           onClose={handleOnSucced}
         />
       ) : (
         <>
-          <Modal.Header className='text-red-900 !font-bold leading-7'>
+          <Modal.Header className="text-red-900 !font-bold leading-7">
             Cancel this bid offer?
           </Modal.Header>
-          <Modal.Body className='text-sm font-normal leading-5'>
+          <Modal.Body className="text-sm font-normal leading-5">
             Once you cancel this bid offer, the shipper cannot see and choose
             your previous offer.
           </Modal.Body>
-          <Modal.Footer className='flex-1'>
+          <Modal.Footer className="flex-1">
             <Button
-              className='flex-1 rounded-xl'
-              variant='error'
+              className="flex-1 rounded-xl"
+              variant="error"
               onClick={() => removeBid({ id })}
               isLoading={removeBidResult.isLoading}
             >
               Yes
             </Button>
             <Button
-              className='flex-1 rounded-xl'
-              variant='error'
-              styleType='outline'
+              className="flex-1 rounded-xl"
+              variant="error"
+              styleType="outline"
               onClick={onClose}
               disabled={removeBidResult.isLoading}
             >
@@ -152,7 +153,7 @@ const ResponseModal = ({
       ) : (
         <>
           <Modal.Header className={headerClass}>{title}</Modal.Header>
-          <Modal.Body className='text-sm font-normal leading-5'>
+          <Modal.Body className="text-sm font-normal leading-5">
             {isApprove ? (
               <>
                 After your approval, the shipper will pay first, then it will
@@ -166,9 +167,9 @@ const ResponseModal = ({
               </>
             )}
           </Modal.Body>
-          <Modal.Footer className='flex-1'>
+          <Modal.Footer className="flex-1">
             <Button
-              className='flex-1 rounded-xl'
+              className="flex-1 rounded-xl"
               variant={isApprove ? "success" : "error"}
               onClick={() => updateBidResponse({ id, payload: { status } })}
               isLoading={updateBidResponseResult.isLoading}
@@ -176,9 +177,9 @@ const ResponseModal = ({
               Yes
             </Button>
             <Button
-              className='flex-1 rounded-xl'
+              className="flex-1 rounded-xl"
               variant={isApprove ? "success" : "error"}
-              styleType='outline'
+              styleType="outline"
               onClick={onClose}
               disabled={updateBidResponseResult.isLoading}
             >
@@ -218,14 +219,14 @@ const useBiddingAction = () => {
       approve: () => (
         <ResponseModal
           id={id}
-          variant='approve'
+          variant="approve"
           onClose={() => handleClose("response_modal", fallback)}
         />
       ),
       reject: () => (
         <ResponseModal
           id={id}
-          variant='reject'
+          variant="reject"
           onClose={() => handleClose("response_modal", fallback)}
         />
       ),

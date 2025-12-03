@@ -1,18 +1,15 @@
 import React from "react";
 import clsx from "clsx";
 
-import { postedAgo } from "@/utils/common";
+import { currencyFormat, postedAgo } from "@/utils/common";
 import type { OrderRequest, Route } from "@/services/types";
-import RouteLine from "@/platforms/landing/components/ui/routeLine";
 
 import { modaIcon, statusBadge } from "../../utils";
 import { fieldCargo, fieldTypeDetail } from "./helper";
+import { RouteLine } from "@/shared/components";
+import AssociatedServices from "@/shared/components/associated";
 
-export const RequestDetailHeader = ({
-  data,
-}: {
-  data: OrderRequest;
-}) => {
+export const RequestDetailHeader = ({ data }: { data: OrderRequest }) => {
   return (
     <div className="px-6 flex flex-col gap-4 border-b border-base-200 pb-4">
       <div className="py-2 rounded-xl space-y-2">
@@ -54,10 +51,13 @@ export const RequestDetailHeader = ({
             </div>
             <div className={clsx("px-3 py-1 border-s border-base-300")}>
               <div className="text-xs font-semibold leading-4 text-base-content/50">
-                Bussiness
+                {/* Bussiness */}
+                Bottom Price
               </div>
-              <div className="text-xs font-bold leading-4 text-base-content">
-                {data?.company?.entities || "-"}
+
+              <div className="text-xs font-bold leading-4 text-error">
+                {/* {data?.company?.entities || "-"} */}
+                {currencyFormat(data?.price_quote, true, "IDR")}
               </div>
             </div>
             <div className={clsx("px-3 py-1 border-s border-base-300")}>
@@ -89,18 +89,33 @@ export const RequestDetailBody = ({ data }: { data: OrderRequest }) => {
             <InfoItem label={render.title} value={render.field} key={i} />
           ))}
           {data?.freight_terms && (
-            <InfoItem label="Freight Terms" value={`${data?.freight_terms?.code} - ${data?.freight_terms?.description}`} />
+            <InfoItem
+              label="Freight Terms"
+              value={`${data?.freight_terms?.code} - ${data?.freight_terms?.description}`}
+            />
           )}
         </Section>
 
-        <Section
-          title="Cargo Information"
-          className="grid grid-cols-2 lg:grid-cols-1"
-        >
-          {fieldCargo(data).map((render, i) => (
-            <InfoItem label={render.title} value={render.field} key={i} />
-          ))}
-        </Section>
+        <div>
+          <Section
+            title="Cargo Information"
+            className="grid grid-cols-2 lg:grid-cols-1"
+          >
+            {fieldCargo(data).map((render, i) => (
+              <InfoItem label={render.title} value={render.field} key={i} />
+            ))}
+          </Section>
+
+          <Section
+            title="Associated Services"
+            className="grid grid-cols-2 lg:grid-cols-1"
+          >
+            <AssociatedServices
+              className="flex-col !place-items-start"
+              services={data?.associated_services}
+            />
+          </Section>
+        </div>
 
         {isCarrierWinner && (
           <Section

@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { modaIcon, statusBadge } from "@/platforms/app/components/utils";
-import RouteLine from "@/platforms/landing/components/ui/routeLine";
 import type { PricingOffer, Route } from "@/services/types";
-import { postedAgo } from "@/utils/common";
+import { updateAt } from "@/utils/common";
 import clsx from "clsx";
 import type { FC } from "react";
 import { fieldType } from "../../screen/request/section/helper";
 import type { CardOrderRequestProps } from "./helper";
+import { RouteLine } from "@/shared/components";
 
 const CardOrderRequest: FC<CardOrderRequestProps> = ({ data }) => {
   function isPricingOffer(item: any): item is PricingOffer {
@@ -26,7 +26,7 @@ const CardOrderRequest: FC<CardOrderRequestProps> = ({ data }) => {
       <div className="p-4 flex flex-col gap-4">
         <div className="flex place-items-center place-content-between">
           <div className="text-xs font-semibold leading-4 text-base-content/70">
-            {postedAgo(data?.created_at as string)}
+            {updateAt(data?.updated_at as string)}
           </div>
           <div>{statusBadge(statusLabel as string)}</div>
         </div>

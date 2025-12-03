@@ -4,13 +4,44 @@ import { useEffect, useMemo } from "react";
 import createReceivableConfig from "./component/config.receivable";
 import createPayableConfig from "./component/config.payable";
 import { useCompany } from "@/services/company/hooks";
+import { useInvoice } from "@/services/invoice/hooks";
+import CountCard from "../../components/countCard";
+import { FaCashRegister, FaReceipt, FaWallet } from "react-icons/fa";
+import { currencyFormat } from "@/utils/common";
 
 const BillingScreen = () => {
   const { getCompaniesMe, getCompaniesMeResult } = useCompany();
 
+  const { getInvoicePayableWallet, getInvoicePayableWalletResult } =
+    useInvoice();
+
   useEffect(() => {
     getCompaniesMe();
   }, []);
+
+  useEffect(() => {
+    getInvoicePayableWallet();
+  }, []);
+
+  const wallet = getInvoicePayableWalletResult?.data?.data;
+
+  const stats = [
+    {
+      icon: <FaWallet size={30} className="text-base-content/80" />,
+      title: "Total Payable",
+      count: wallet?.total_payable ?? 0,
+    },
+    {
+      icon: <FaCashRegister size={30} className="text-base-content/80" />,
+      title: "Total Charges",
+      count: currencyFormat(wallet?.total_charges ?? 0, true, "IDR"),
+    },
+    {
+      icon: <FaReceipt size={30} className="text-base-content/80" />,
+      title: "Total Paid",
+      count: currencyFormat(wallet?.total_paid ?? 0, true, "IDR"),
+    },
+  ];
 
   // tentukan type company
   const companyType = getCompaniesMeResult?.data?.data?.type;
@@ -62,7 +93,20 @@ const BillingScreen = () => {
         action={<Table.Tools downloadable />}
       />
       <Page.Body>
-        <div className="bg-base-100 rounded-xl shadow-sm  w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-3 w-full gap-2 lg:gap-5 mb-5">
+          {stats.map((s, i) => {
+            return (
+              <CountCard
+                key={i}
+                icon={s.icon}
+                title={s.title}
+                count={s.count}
+              />
+            );
+          })}
+        </div>
+
+        <div className="bg-base-100 rounded-xl shadow-sm w-full">
           <Table.Render />
           <Table.Pagination />
         </div>

@@ -17,6 +17,7 @@ import {
   useUpdateBidMutation,
   useUpdateBidRejectMutation,
   useUpdateBidResponseMutation,
+  useUpdateOrderBidPinMutation,
 } from "./api";
 
 export const useOrderBid = () => {
@@ -224,6 +225,22 @@ export const useOrderBid = () => {
     }
   };
 
+  const [updateOrderBidPinMutation, updateOrderBidPinResult] =
+    useUpdateOrderBidPinMutation();
+
+  const updateOrderBidPin = async ({
+    id,
+    payload,
+  }: {
+    id?: string | number;
+    payload?: object;
+  }) => {
+    try {
+      await updateOrderBidPinMutation({ id, payload }).unwrap();
+    } catch (err) {
+      failureWithTimeout(err);
+    }
+  };
   return {
     // lists
     getPool,
@@ -239,36 +256,28 @@ export const useOrderBid = () => {
     getAccepted,
     getAcceptedResult,
     getCompleted,
-    getCompletedResult,
-
-    // request-scoped
+    getCompletedResult, // request-scoped
     showOrderRequestBid,
-    showOrderRequestBidResult,
-
-    // carrier
+    showOrderRequestBidResult, // carrier
     createOrderRequestBid,
-    createOrderRequestBidResult,
-
-    // bid-scoped
+    createOrderRequestBidResult, // bid-scoped
     showBidDetail,
     showBidDetailResult,
     showBidCount,
     showBidCountResult,
     updateBid,
-    updateBidResult,
-
-    // shipper
+    updateBidResult, // shipper
     updateBidAccept,
     updateBidAcceptResult,
     updateBidReject,
     updateBidRejectResult,
     updateBidCancel,
-    updateBidCancelResult,
-
-    // carrier
+    updateBidCancelResult, // carrier
     updateBidResponse,
     updateBidResponseResult,
     removeBid,
     removeBidResult,
+    updateOrderBidPin,
+    updateOrderBidPinResult,
   };
 };

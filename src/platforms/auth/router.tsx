@@ -14,7 +14,7 @@ import {
   useMatch,
   useNavigate,
 } from "react-router-dom";
-import { LanguageSwitch } from "../landing/components/ui/languageSwitch";
+import { LanguageSwitch } from "@/shared/components";
 
 interface RouteConfig<T = unknown> {
   path: string;

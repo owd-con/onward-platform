@@ -1,10 +1,10 @@
-import { MdVerified } from "react-icons/md";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { MdVerified } from "react-icons/md";
 
+import type { RootState } from "@/services/store";
 import { IconWarning } from "@/assets/icons";
 import { Avatar, Badge, Button } from "@/components";
-import type { RootState } from "@/services/store";
-import { useNavigate } from "react-router-dom";
 
 export const CompanyCard = () => {
   const navigate = useNavigate();

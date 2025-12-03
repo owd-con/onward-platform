@@ -66,21 +66,6 @@ const MapContainer: FC<MapContentProps> = ({
   // Build arc objects whenever data changes
   const arcs = useMemo(() => {
     const items =
-      // data?.map((order) => ({
-      //   id: order.id ?? "",
-      //   code: order.code ?? "",
-      //   origin: order.origin?.alias_name ?? "",
-      //   destination: order.destination?.alias_name ?? "",
-      //   mode: order.service?.mode ?? "",
-      //   source: [order.origin?.longitude ?? 0, order.origin?.latitude ?? 0] as [
-      //     number,
-      //     number
-      //   ],
-      //   target: [
-      //     order.destination?.longitude ?? 0,
-      //     order.destination?.latitude ?? 0,
-      //   ] as [number, number],
-      // })) ?? [];
       data?.map((item) => {
         const d = isPricingOffer(item) ? item.request : item;
 
@@ -253,7 +238,7 @@ const MapContainer: FC<MapContentProps> = ({
         map.fitBounds(bounds, {
           padding: { top: 160, bottom: 160, left: 160, right: 160 },
           maxZoom: 12,
-          duration: 800,
+          duration: 4000,
           pitch: DEFAULT_VIEW.pitch,
         });
 
@@ -292,7 +277,7 @@ const MapContainer: FC<MapContentProps> = ({
       center: DEFAULT_VIEW.center,
       zoom: DEFAULT_VIEW.zoom,
       pitch: DEFAULT_VIEW.pitch,
-      duration: 800,
+      duration: 4000,
     });
 
     if (deckRef.current) {
@@ -303,15 +288,15 @@ const MapContainer: FC<MapContentProps> = ({
   }, [selectedData]);
 
   return (
-    <div ref={mapContainer} className='w-full h-full overflow-hidden'>
+    <div ref={mapContainer} className="w-full h-full overflow-hidden">
       {render === "dashboard" && dataActive?.id && (
-        <div className='absolute z-50 bottom-2 translate-x-1/4 opacity-80'>
+        <div className="absolute z-50 bottom-2 translate-x-1/4 opacity-80">
           <CardOrderRequest data={dataActive ?? {}} />
         </div>
       )}
 
       {render === "order" && selectedData?.id && (
-        <div className='absolute z-50 bottom-2 opacity-80 flex-1 flex w-full p-6'>
+        <div className="absolute z-50 bottom-2 opacity-80 flex-1 flex w-full p-6">
           <CardOrderDetail data={dataActive ?? {}} footer={footer} />
         </div>
       )}

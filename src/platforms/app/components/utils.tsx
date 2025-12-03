@@ -1,9 +1,10 @@
 import { IconPlane, IconShipFill, IconShippingFast } from "@/assets/icons";
 import { Badge, type BadgeVariant } from "@/components";
 import clsx from "clsx";
-import type React from "react";
+import type { ReactNode } from "react";
+import { MdBrightnessAuto } from "react-icons/md";
 
-export function modaIcon(moda: string, size: "sm" | "lg"): React.ReactNode {
+export function modaIcon(moda: string, size: "sm" | "lg"): ReactNode {
   const sizeClass = {
     sm: "w-10 h-10",
     lg: "w-19 h-19",
@@ -15,11 +16,23 @@ export function modaIcon(moda: string, size: "sm" | "lg"): React.ReactNode {
   }[size];
 
   switch (moda) {
+    case "AUTOMATIC":
+      return (
+        <div
+          className={clsx(
+            "flex place-items-center place-content-center rounded-xl bg-indigo-600",
+            sizeClass
+          )}
+        >
+          <MdBrightnessAuto className={clsx("text-white", iconSizeClass)} />
+        </div>
+      );
+
     case "AIR":
       return (
         <div
           className={clsx(
-            "flex place-items-center place-content-center rounded bg-accent",
+            "flex place-items-center place-content-center rounded-xl bg-accent",
             sizeClass
           )}
         >
@@ -31,7 +44,7 @@ export function modaIcon(moda: string, size: "sm" | "lg"): React.ReactNode {
       return (
         <div
           className={clsx(
-            "flex place-items-center place-content-center rounded bg-info",
+            "flex place-items-center place-content-center rounded-xl bg-info",
             sizeClass
           )}
         >
@@ -43,7 +56,7 @@ export function modaIcon(moda: string, size: "sm" | "lg"): React.ReactNode {
       return (
         <div
           className={clsx(
-            "flex place-items-center place-content-center rounded bg-primary",
+            "flex place-items-center place-content-center rounded-xl bg-primary",
             sizeClass
           )}
         >
@@ -57,7 +70,7 @@ export function modaIcon(moda: string, size: "sm" | "lg"): React.ReactNode {
       return (
         <div
           className={clsx(
-            "flex place-items-center place-content-center rounded bg-primary",
+            "flex place-items-center place-content-center rounded-xl bg-primary",
             sizeClass
           )}
         >
@@ -74,7 +87,7 @@ const statusVariantMap: Record<string, BadgeVariant> = {
   active: "info",
   offered: "accent",
   accepted: "success",
-  closed: "error",
+  closed: "default",
   new: "default",
   pending: "default",
   on_pickup: "accent",
@@ -87,14 +100,14 @@ const statusVariantMap: Record<string, BadgeVariant> = {
   process: "info",
   cancelled: "error",
   rejected: "error",
-  disputed: "error",
+  disputed: "default",
   completed: "success",
   "waiting carrier approval": "warning",
   "waiting for approval": "success",
-  "waiting shipper payment": "success"
+  "waiting shipper payment": "success",
 };
 
-export function statusBadge(status: string): React.ReactNode {
+export function statusBadge(status: string): ReactNode {
   const normalized = status.toLowerCase();
   const variant = statusVariantMap[normalized] || "default";
   const label = normalized.replace(/_/g, " ");

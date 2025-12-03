@@ -129,6 +129,8 @@ export const fieldTypeDetail = (data: OrderRequest) => {
     }
   }
 
+  base.push({ title: "Request Note", field: data?.note });
+
   return base;
 };
 

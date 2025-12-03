@@ -17,9 +17,27 @@ import { useNavigate } from "react-router-dom";
 import useOfferAction from "./action.offer";
 import OfferDetail from "./detail.offer";
 
+import { FaRegStar, FaStar } from "react-icons/fa";
+
 type Props = {
   data: OrderRequest;
   onClose: () => void;
+};
+
+const Swap = ({
+  pinned,
+  onChange,
+}: {
+  pinned?: boolean;
+  onChange: () => void;
+}) => {
+  return (
+    <label className="swap swap-rotate cursor-pointer">
+      <input type="checkbox" checked={pinned} onChange={onChange} />
+      <FaRegStar className="swap-off fill-current" size={20} />
+      <FaStar className="swap-on fill-warning" size={20} />
+    </label>
+  );
 };
 
 export const RequestOffersList = ({
@@ -33,6 +51,13 @@ export const RequestOffersList = ({
   const { makeAction } = useOfferAction();
 
   const [view, setView] = useState<"" | "detailOffer">("");
+  const { updateOrderBidPin, updateOrderBidPinResult } = useOrderBid();
+
+  useEffect(() => {
+    if (updateOrderBidPinResult.isSuccess) {
+      onReload();
+    }
+  }, [updateOrderBidPinResult.isSuccess]);
 
   if (view === "detailOffer") {
     return (
@@ -109,6 +134,12 @@ export const RequestOffersList = ({
 
             {isActive && (
               <>
+                <Swap
+                  pinned={data?.is_pinned}
+                  onChange={() => {
+                    updateOrderBidPin({ id: data?.id });
+                  }}
+                />
                 <Button
                   styleType="outline"
                   variant="error"

@@ -11,12 +11,12 @@ import {
 } from "@/assets/icons";
 import { Button } from "@/components";
 import { useTranslation } from "react-i18next";
-import { Line1, Line2, Line3, Line4, Line5 } from "../../../components/vector";
 
 import GridFX from "../../home/component/gridFx";
 import { useNavigate } from "react-router-dom";
+import { Line1, Line2, Line3, Line4, Line5 } from "@/shared/vector";
 
-export const orbVars = (
+const orbVars = (
   opts: Partial<{
     amp: [number, number];
     driftX: [number, number];
@@ -39,13 +39,13 @@ export const orbVars = (
 
   return {
     // TS needs string values for custom props:
-    ["--amp" as any]: `${amp}px`,
-    ["--driftX" as any]: `${driftX}px`,
-    ["--driftY" as any]: `${driftY}px`,
-    ["--rot" as any]: `${rot}deg`,
-    ["--dur" as any]: `${dur}s`,
-    ["--delay" as any]: `${delay}s`,
-    ["--glow" as any]: glow,
+    ["--amp" as string]: `${amp}px`,
+    ["--driftX" as string]: `${driftX}px`,
+    ["--driftY" as string]: `${driftY}px`,
+    ["--rot" as string]: `${rot}deg`,
+    ["--dur" as string]: `${dur}s`,
+    ["--delay" as string]: `${delay}s`,
+    ["--glow" as string]: glow,
   } as React.CSSProperties;
 };
 

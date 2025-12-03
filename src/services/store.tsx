@@ -1,3 +1,4 @@
+import { invoiceApi } from './invoice/api';
 import { notificationApi } from "./notification/api";
 import { authApi } from "./auth/api";
 import { chatApi } from "./chat/api";
@@ -54,7 +55,8 @@ const apiMiddleware: Middleware[] = [
   companyApi.middleware,
   notificationApi.middleware,
   uploaderApi.middleware,
-  orderRouteApi.middleware
+  orderRouteApi.middleware,
+  invoiceApi.middleware
 ];
 
 const store = configureStore({

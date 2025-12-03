@@ -1,9 +1,9 @@
 import clsx from "clsx";
 import React from "react";
 import type { Area, Route } from "@/services/types";
-import type { RouteLineProps } from "./types";
 import { Tooltip } from "@/components";
 import { IconAirport, IconAnchor, IconBuildingFill } from "@/assets/icons";
+import type { RouteLineProps } from "../types";
 
 // 🔹 warna garis berdasarkan tipe area
 function getLineColor(fromType?: Area["type"], toType?: Area["type"]) {
@@ -161,7 +161,7 @@ function renderDot(
   );
 }
 
-const RouteLine: React.FC<RouteLineProps> = ({ routes = [] }) => {
+export const RouteLine: React.FC<RouteLineProps> = ({ routes = [] }) => {
   if (routes.length < 2) {
     // kalau kurang dari 2, cukup render titik tunggal
     return (
@@ -194,5 +194,3 @@ const RouteLine: React.FC<RouteLineProps> = ({ routes = [] }) => {
     </div>
   );
 };
-
-export default RouteLine;

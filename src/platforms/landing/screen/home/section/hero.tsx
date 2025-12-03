@@ -16,7 +16,7 @@ import { makeUrl } from "@/utils/url";
 
 import GridFX from "../component/gridFx";
 
-import { AreaOptions } from "@/platforms/landing/components/ui/area";
+import { AreaOptions } from "@/shared/components";
 import type { Area } from "@/services/types";
 
 const HeroSection = () => {
@@ -28,7 +28,7 @@ const HeroSection = () => {
 
   return (
     <GridFX
-      className='grid-background'
+      className="grid-background"
       spacing={55} // grid alignment (same as your CSS grid)
       dotSize={10} // dot diameter in px
       density={10} // how many active dots at once
@@ -36,60 +36,60 @@ const HeroSection = () => {
       minSpeed={50} // dot speed in px/sec
       maxSpeed={500}
     >
-      <div className='bg-gradient-to-b from-base-100/20 to-primary/10 min-h-screen py-20'>
-        <div className='z-50 relative space-y-5 mx-auto w-full lg:w-4xl flex flex-col place-items-center place-content-center'>
-          <div className='bg-base-100 px-3 py-1 rounded-full shadow'>
-            <div className='flex gap-2 text-transparent bg-clip-text bg-gradient-to-b from-base-100 to-primary place-items-center'>
-              <IconTruck className='h-6 w-6 [--color1:theme(colors.green.200)] [--color2:theme(colors.green.600)]' />
+      <div className="bg-gradient-to-b from-base-100/20 to-primary/10 min-h-screen py-20">
+        <div className="z-50 relative space-y-5 mx-auto w-full lg:w-4xl flex flex-col place-items-center place-content-center">
+          <div className="bg-base-100 px-3 py-1 rounded-full shadow">
+            <div className="flex gap-2 text-transparent bg-clip-text bg-gradient-to-b from-base-100 to-primary place-items-center">
+              <IconTruck className="h-6 w-6 [--color1:theme(colors.green.200)] [--color2:theme(colors.green.600)]" />
               {t("hero.tagline")}
             </div>
           </div>
-          <div className='text-3xl lg:text-5xl font-bold text-center'>
+          <div className="text-3xl lg:text-5xl font-bold text-center">
             {t("hero.headline")}
           </div>
-          <div className='text-base lg:text-lg font-normal w-xs lg:w-2xl mx-auto text-center text-[theme(colors.gray.500)]'>
+          <div className="text-base lg:text-lg font-normal w-xs lg:w-2xl mx-auto text-center text-[theme(colors.gray.500)]">
             {t("hero.subtext")}
           </div>
 
-          <div className='px-2 lg:px-0 mt-10'>
-            <div className='bg-base-100 px-2 py-4 border border-base-300 rounded-2xl outline-8 outline-base-300/50 shadow-lg w-[calc(100vw-20px)] lg:w-3xl '>
-              <div className='px-4 py-2 pb-0 flex place-items-center gap-3 lg:gap-5'>
-                <Button variant='accent' className='rounded-full w-1/2 lg:w-40'>
-                  Book <IconSend className='h-4 w-4' />
+          <div className="px-2 lg:px-0 mt-10">
+            <div className="bg-base-100 px-2 py-4 border border-base-300 rounded-2xl outline-8 outline-base-300/50 shadow-lg w-[calc(100vw-20px)] lg:w-3xl ">
+              <div className="px-4 py-2 pb-0 flex place-items-center gap-3 lg:gap-5">
+                <Button variant="accent" className="rounded-full w-1/2 lg:w-40">
+                  Book <IconSend className="h-4 w-4" />
                 </Button>
 
                 <Button
-                  variant='error'
-                  styleType='outline'
-                  className='rounded-full w-1/2 lg:w-40'
+                  variant="error"
+                  styleType="outline"
+                  className="rounded-full w-1/2 lg:w-40"
                   onClick={() => navigate("/explore/request")}
                 >
-                  Request <IconTracker className='h-4 w-4' />
+                  Request <IconTracker className="h-4 w-4" />
                 </Button>
               </div>
-              <div className='relative flex px-4 lg:flex-row flex-col gap-2 place-items-center border-base-content/10 py-2 pt-3 mt-4 border-dashed border-t-2 before:h-4 before:w-2 before:bg-base-content/10 before:-top-2.5 before:-left-2 before:rounded-r-full before:absolute after:h-4 after:w-2 after:bg-base-content/10 after:-top-2.5 after:-right-2 after:rounded-l-full after:absolute'>
-                <div className='flex w-full flex-col lg:flex-row flex-1 place-items-center gap-2'>
+              <div className="relative flex px-4 lg:flex-row flex-col gap-2 place-items-center border-base-content/10 py-2 pt-3 mt-4 border-dashed border-t-2 before:h-4 before:w-2 before:bg-base-content/10 before:-top-2.5 before:-left-2 before:rounded-r-full before:absolute after:h-4 after:w-2 after:bg-base-content/10 after:-top-2.5 after:-right-2 after:rounded-l-full after:absolute">
+                <div className="flex w-full flex-col lg:flex-row flex-1 place-items-center gap-2">
                   <AreaOptions
-                    placeholder='Origin'
+                    placeholder="Origin"
                     value={origin}
                     onChange={setOrigin}
-                    prefix={<IconDot className='h-5 w-5 text-info' />}
+                    prefix={<IconDot className="h-5 w-5 text-info" />}
                   />
-                  <IconSyncAll className='h-4 w-4 text-base-300/50 hidden lg:block' />
+                  <IconSyncAll className="h-4 w-4 text-base-300/50 hidden lg:block" />
                   <AreaOptions
-                    placeholder='Destination'
+                    placeholder="Destination"
                     value={destination}
                     onChange={setDestination}
-                    prefix={<IconLocation className='h-5 w-5 text-accent' />}
+                    prefix={<IconLocation className="h-5 w-5 text-accent" />}
                   />
                 </div>
-                <div className='flex w-full lg:w-16'>
+                <div className="flex w-full lg:w-16">
                   <Button
-                    size='lg'
-                    variant='primary'
-                    className='shadow-lg'
+                    size="lg"
+                    variant="primary"
+                    className="shadow-lg"
                     disabled={!origin || !destination}
-                    shape='block'
+                    shape="block"
                     onClick={() => {
                       navigate(
                         makeUrl("/explore", {
@@ -105,7 +105,7 @@ const HeroSection = () => {
                       );
                     }}
                   >
-                    <IconSearch className='h-6 w-6' />
+                    <IconSearch className="h-6 w-6" />
                   </Button>
                 </div>
               </div>
