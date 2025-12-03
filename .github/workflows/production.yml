@@ -1,4 +1,4 @@
-name: develop release
+name: production release
 
 on:
   push:
